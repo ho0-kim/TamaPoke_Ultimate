@@ -51,7 +51,13 @@ Optional asset collection tools such as `pack_pmd.py`, `gen_avatars.py`, `gen_ba
 
 ## Player guide
 
-Open `web/guide/index.html` directly to read offline. Use the local server in the [README](../README.md) for USB installation.
+Open `web/guide/index.html` directly to read offline. To test USB installation locally, run the following command from the repository root and open [the local installer](http://127.0.0.1:8000/) in desktop Chrome or Edge.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+On pushes to `main`, the [Pages workflow](../.github/workflows/pages.yml) checks the installer and guide, extracts the packs and publishes only `web/`. Keep site links relative to support the project subdirectory.
 
 - `python3 tools/gen_guide.py` rebuilds the device labels, region names, minigames, moves, learnsets and evolution references. Run it after changing the corresponding firmware tables or the labels referenced by the site.
 - `bash tools/make_screens.sh` captures all eight languages with disposable emulator saves. It requires SDL2.
