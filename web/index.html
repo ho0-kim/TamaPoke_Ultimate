@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TamaPoke Ultimate</title>
+<link rel="icon" href="sprout.svg">
+<link rel="stylesheet" href="site.css">
+<body id="install">
+<header></header>
+<div class="layout">
+  <aside><nav></nav></aside>
+  <main>
+    <p class="warning" id="unsupported"></p>
+    <section id="flash">
+      <p id="hardware">Waveshare ESP32-S3-Touch-AMOLED · <span id="fwver"></span> · DEX <span id="dexn"></span></p>
+      <div class="row">
+        <label><input type="radio" name="board" value="175" checked> Round 1.75″ / 1.75-G</label>
+        <label><input type="radio" name="board" value="206"> Watch 2.06″ (β)</label>
+      </div>
+      <p class="warning" id="erase"></p>
+      <p><label><input id="nopetsave" type="checkbox"> <span id="confirmSave"></span></label></p>
+      <p class="warning" id="installhint" style="display:none"></p>
+      <esp-web-install-button id="installer" manifest="manifest.json">
+        <button class="primary" slot="activate" id="activate"></button>
+        <span slot="unsupported" id="noSerial"></span>
+        <span slot="not-allowed">HTTPS / localhost</span>
+      </esp-web-install-button>
+    </section>
+    <section id="packs">
+      <div class="row"><button class="primary" id="connect"></button></div>
+      <div class="row">
+      <button id="auto" data-region="kanto" disabled>⬇️ Kanto sprites (~40 MB)</button>
+      <button id="autoj" data-region="johto" disabled>⬇️ Johto (~27 MB)</button>
+      <button id="autoh" data-region="hoenn" disabled>⬇️ Hoenn (~38 MB)</button>
+      <button id="autos" data-region="sinnoh" disabled>⬇️ Sinnoh (~33 MB)</button>
+      <button id="autou" data-region="unova" disabled>⬇️ Unova (~45 MB)</button>
+      <button id="autok" data-region="kalos" disabled>⬇️ Kalos (~22 MB)</button>
+      <button id="autoa" data-region="alola" disabled>⬇️ Alola (~30 MB)</button>
+      <button id="autog" data-region="galar" disabled>⬇️ Galar (~30 MB)</button>
+      <button id="autop" data-region="paldea" disabled>⬇️ Paldea (~38 MB)</button>
+      <button id="autob" data-region="scenery" disabled>⬇️ Scenery (~0.8 MB, optional)</button>
+      <button id="autom" data-region="mega" disabled>⬇️ Mega forms (~12 MB, optional)</button>
+      <button id="autoha" data-region="habitats" disabled>⬇️ Backgrounds (~21 MB, recommended)</button>
+      </div>
+      <p><label><span id="manual"></span> <input id="files" type="file" accept=".bin" multiple disabled></label></p>
+      <p><a href="#packs" id="sendover"></a></p>
+      <p><code>python3 tools/unpack_sd.py</code> → <code>tools/sdcard/mons</code> → microSD <code>/mons</code></p>
+      <div class="bar" id="bar"><div></div></div>
+      <pre id="log" role="status"></pre>
+    </section>
+    <section id="backup">
+      <div class="row"><button class="primary" id="petsave"></button><button id="petload"></button>
+        <input id="petfile" type="file" accept=".txt" hidden>
+      </div>
+      <div class="row" id="petgorow" hidden><button id="petgo"></button></div>
+      <pre id="savelog" role="status"></pre>
+    </section>
+    <section id="network">
+      <div id="profiles"></div>
+      <p class="warning" id="privacy"></p>
+      <p><label><input id="wgeo" type="checkbox"> <span id="share"></span></label></p>
+      <p><label><input id="wny" type="checkbox" checked> <span id="snow"></span></label></p>
+      <div class="row">
+        <button id="wsend" class="primary"></button><button id="wenable"></button>
+        <button id="wdisable"></button><button id="wforget"></button>
+      </div>
+      <pre id="wifilog" role="status"></pre>
+    </section>
+    <section id="gift">
+      <p><input id="dname" maxlength="20" autocomplete="off"></p>
+      <p><textarea id="dmsg" rows="3" cols="24" maxlength="64"></textarea></p>
+      <div class="row"><button id="dsend" class="primary"></button><button id="dclear"></button></div>
+      <pre id="deplog" role="status"></pre>
+    </section>
+  </main>
+</div>
+<script src="game.js"></script>
+<script src="site.js"></script>
+<script src="install.js"></script>
+<script src="status.js"></script>
+<script type="module" src="vendor/esp-web-tools@10.4.0/install-button.js"
+        integrity="sha384-9XfyvAabgkISlB/Xb3OpshGKpZx0TOt5Mmu78SeiNU3so/p4o2s9m66vy6Utdnom" crossorigin="anonymous"></script>
+<script src="wifi.js"></script>
+<script src="savefile.js"></script>
+<script>
+// The firmware version and Pokedex size come from the manifest the installer flashes
+// from, so this page never carries its own copy of either number.
+function loadManifestInfo(file) {
+  fetch(file).then((r) => r.json()).then((m) => {
+    if (m.version) document.getElementById('fwver').textContent = 'firmware v' + m.version;
+    if (m.dex_count) document.getElementById('dexn').textContent = m.dex_count;
+  }).catch(() => {});
+}
+loadManifestInfo('manifest.json');
+// The board chooser: the same page installs the round ball or the watch, each from its own manifest.
+for (const r of document.querySelectorAll('input[name="board"]')) r.onchange = () => {
+  const file = r.value === '206' ? 'manifest-206.json' : 'manifest.json';
+  document.getElementById('installer').setAttribute('manifest', file);
+  loadManifestInfo(file);
+};
+const log = (m) => { const el = document.getElementById('log'); el.style.display='block';
+  el.textContent += (globalThis.localStatus ? localStatus(m) : m) + '\n'; el.scrollTop = el.scrollHeight; };
+const supported = 'serial' in navigator;
+if (!supported) { document.getElementById('unsupported').style.display='block';
+  document.getElementById('connect').disabled = true; }
+
+let port, reader, writer, lineBuf = '';
+
+let pendingRead = null;    // one read in flight, kept across timeouts so no data is lost
+async function readLine(timeoutMs = 6000) {
+  const deadline = Date.now() + timeoutMs;
+  while (true) {
+    const nl = lineBuf.indexOf('\n');
+    if (nl >= 0) { const l = lineBuf.slice(0, nl).trim(); lineBuf = lineBuf.slice(nl + 1); return l; }
+    const left = deadline - Date.now();
+    if (left <= 0) return null;
+    if (!pendingRead) pendingRead = reader.read();
+    const got = await Promise.race([pendingRead, sleep(left)]);
+    if (!got) return null;               // nothing in time
+    pendingRead = null;
+    const { value, done } = got;
+    if (done) throw new Error('USB port closed');
+    lineBuf += new TextDecoder().decode(value);
+  }
+}
+
+async function waitFor(token, timeoutMs = 6000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const l = await readLine(deadline - Date.now());
+    if (l === null) return false;
+    if (l === token) return true;
+    if (l === 'ERR') return false;
+  }
+  return false;
+}
+
+const enc = new TextEncoder();
+
+// sends one file to the board with the PUT protocol (name includes the mons/ prefix)
+async function sendOne(name, data) {
+  await writer.write(enc.encode(`PUT ${name} ${data.length}\n`));
+  // After a failure, wait until the board has given up on this file too (5 s without data): the next
+  // command would otherwise be taken for part of it.
+  const giveUp = async () => {
+    const until = Date.now() + 6500;
+    while (Date.now() < until && await readLine(until - Date.now()) !== null) {}
+    return false;
+  };
+  if (!await waitFor('OK', 20000)) return giveUp();
+  for (let i = 0; i < data.length; i += 2048) {
+    await writer.write(data.slice(i, i + 2048));
+    if (!await waitFor('#', 15000)) return giveUp();
+  }
+  return await waitFor('DONE', 30000);
+}
+
+function checkFile(name, size, names) {
+  if (name.length > 71 || !/^mons\/[A-Za-z0-9_-]+\.bin$/.test(name) || size < 1 || size > 4 * 1024 * 1024)
+    throw new Error('Invalid sprite file or size: ' + name);
+  const key = name.toLowerCase();  // FAT filenames are case insensitive.
+  if (names.has(key)) throw new Error('Duplicate file: ' + name);
+  names.add(key);
+}
+
+function parsePak(buf) {
+  const dv = new DataView(buf), td = new TextDecoder();
+  if (buf.byteLength < 6 || dv.getUint32(0) !== 0x5450414b) throw new Error('Invalid TPAK header');
+  const count = dv.getUint16(4, true);
+  if (!count) throw new Error('Empty bundle');
+  const items = [], names = new Set();
+  let off = 6, bytes = 0;
+  for (let i = 0; i < count; i++) {
+    if (off >= buf.byteLength) throw new Error('Truncated index');
+    const nl = dv.getUint8(off++);
+    if (off + nl + 4 > buf.byteLength) throw new Error('Truncated filename or size');
+    const name = td.decode(new Uint8Array(buf, off, nl)); off += nl;
+    const size = dv.getUint32(off, true); off += 4;
+    checkFile(name, size, names);
+    bytes += size;
+    items.push({name, size});
+  }
+  if (off + bytes !== buf.byteLength) throw new Error('Incorrect bundle length');
+  for (const it of items) { it.data = new Uint8Array(buf, off, it.size); off += it.size; }
+  return items;
+}
+
+// Only acknowledged writes can be resumed. An updated pack may reuse file sizes.
+const SENT_KEY = 'tamapoke-sent-v2';
+function loadSent() {
+  try { return new Map(JSON.parse(localStorage.getItem(SENT_KEY) || '[]')); } catch { return new Map(); }
+}
+function saveSent(sent) {
+  try { localStorage.setItem(SENT_KEY, JSON.stringify([...sent])); } catch {}
+}
+async function fingerprint(data) {
+  if (!globalThis.crypto?.subtle) return null;
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, '0')).join('');
+}
+
+async function sendAll(items) {
+  const bar = document.getElementById('bar');
+  bar.style.display = 'block';
+  const fill = bar.firstElementChild;
+  fill.style.width = '0%';
+  const sent = loadSent();
+  let done = 0, fail = 0, skipped = 0;
+  for (const {name, data} of items) {
+    const key = name.toLowerCase();
+    const digest = await fingerprint(data);
+    if (digest && sent.get(key) === digest) {
+      skipped++;
+    } else {
+      if (sent.delete(key)) saveSent(sent);
+      let ok;
+      try {
+        ok = await sendOne(name, data);
+      } catch (e) {
+        log('The connection was lost: ' + e.message);
+        log('Reload the page, connect again and press the same button to resume.');
+        return false;
+      }
+      if (!ok) { log('Failed ' + name); fail++; }
+      else if (digest) { sent.set(key, digest); saveSent(sent); }
+    }
+    fill.style.width = (++done / items.length * 100) + '%';
+  }
+  if (skipped) log('Resumed ' + skipped + ' previously acknowledged files.');
+  if (fail) { log('Failed files: ' + fail + '. Press the same button again to retry.'); return false; }
+  for (const it of items) sent.delete(it.name.toLowerCase());
+  saveSent(sent);
+  log('Done (' + done + '/' + items.length + '). Restart the board after loading all packs.');
+  return true;
+}
+
+let transferring = false;
+async function transfer(getItems) {
+  if (!writer) { log('Connect the board first.'); return false; }
+  if (transferring) return false;
+  transferring = true;
+  const controls = [...document.querySelectorAll('[data-region]'), document.getElementById('files')]
+    .filter(b => !b.disabled);
+  for (const b of controls) b.disabled = true;
+  try {
+    const items = await getItems();
+    if (!items.length) return false;
+    log('Sending ' + items.length + ' files over USB...');
+    return await sendAll(items);
+  } catch (e) {
+    log('Transfer stopped: ' + e.message);
+    return false;
+  } finally {
+    for (const b of controls) b.disabled = false;
+    transferring = false;
+  }
+}
+
+document.getElementById('sendover').onclick = (ev) => {
+  ev.preventDefault();
+  if (transferring) { log('Wait for the active transfer to finish.'); return; }
+  saveSent(new Map());
+  log('Forgot what was sent. The next load sends everything.');
+};
+
+// ---------- save / restore the pet (EXPORT / IMPORT over serial) ----------
+// Each button opens the port, does its one job and closes it again, so the
+// installer in step 1 can have the port straight after.
+const slog = (m) => { const el = document.getElementById('savelog'); el.style.display = 'block';
+  el.textContent += (globalThis.localStatus ? localStatus(m) : m) + '\n'; el.scrollTop = el.scrollHeight; };
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+let backupDone = false;     // a checked backup was taken on this page, so Install now needs no question
+
+async function withPort(job) {
+  if (port && port.readable) { slog('Close the board connection in step 2 first (reload the page).'); return; }
+  let p, rd, wr;
+  try {
+    p = await navigator.serial.requestPort();
+    await p.open({ baudRate: 115200 });
+    rd = p.readable.getReader(); wr = p.writable.getWriter();
+    let buf = '', pending = null;      // one read in flight, kept across timeouts so no data is lost
+    const td = new TextDecoder();
+    const line = async (ms) => {          // the next line, or null after ms
+      const end = Date.now() + ms;
+      while (true) {
+        const nl = buf.indexOf('\n');
+        if (nl >= 0) { const l = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1); return l; }
+        const left = end - Date.now();
+        if (left <= 0) return null;
+        if (!pending) pending = rd.read();
+        const r = await Promise.race([pending, sleep(left).then(() => null)]);
+        if (!r) return null;
+        pending = null;
+        if (r.done) return null;
+        buf += td.decode(r.value);
+      }
+    };
+    await sleep(300);
+    await job((t) => wr.write(enc.encode(t + '\n')), line);
+  } catch (e) {
+    if (e.name !== 'NotFoundError') slog('Error: ' + e.message);
+  } finally {
+    try { rd && await rd.cancel(); } catch (e) {}   // ends the read still in flight
+    try { rd && rd.releaseLock(); } catch (e) {}
+    try { wr && wr.releaseLock(); } catch (e) {}
+    try { p && await p.close(); } catch (e) {}
+  }
+}
+
+// Reads the save and downloads it, but only once it passes the check. USB can drop
+// a line now and then, so a read that fails is tried again before giving up.
+// Answers 'saved', 'none' (nothing answered: no TamaPoke running) or 'bad'.
+async function takeBackup(send, line, say) {
+  say('Reading the save...');
+  let reason = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    while (await line(200) !== null) {}   // drop anything printed so far
+    await send('EXPORT');
+    const out = []; let started = false;
+    while (true) {
+      const l = await line(5000);
+      if (l === null) break;
+      if (l.startsWith('# TamaPoke save')) { started = true; out.length = 0; }
+      if (!started) continue;
+      out.push(l);
+      if (l === 'IMPORT') break;          // the empty IMPORT closes the block
+    }
+    if (!started) continue;
+    const text = out.join('\n') + '\n';
+    const r = checkSave(text, true);
+    if (!r.ok) { reason = r.reason; say('That read failed the check: ' + reason + '. Trying again...'); continue; }
+    const d = new Date(), z = (n) => String(n).padStart(2, '0');   // local time, as on the clock
+    const stamp = d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes());
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    a.download = 'tamapoke-save-' + stamp + '.txt';
+    a.click();
+    say('Saved ' + a.download + ' (' + r.bytes + ' bytes, checked and complete). Keep it somewhere safe.');
+    return 'saved';
+  }
+  return reason ? 'bad' : 'none';
+}
+
+document.getElementById('petsave').onclick = () => withPort(async (send, line) => {
+  const got = await takeBackup(send, line, slog);
+  if (got === 'none') slog('No save came back. Is TamaPoke running on the board? Try again.');
+  if (got === 'bad') slog('The backup never came through complete, so nothing was saved. Check the cable and try again.');
+  if (got === 'saved') backupDone = true;
+});
+
+// ---------- step 1: install ----------
+// Backing up is the Save my pet button above, a separate step. Installing with no backup
+// taken on this page asks first, so a board that does have a pet is not overwritten by accident.
+// In the capture phase, so it runs before the install button's own handler and can stop it.
+// No confirm() box here: a dialog uses up the click, and the browser then refuses to show the
+// port picker ("Must be handling a user gesture"). A tick box keeps the click intact.
+document.getElementById('installer').addEventListener('click', (ev) => {
+  if (backupDone || document.getElementById('nopetsave').checked) return;
+  ev.stopPropagation();
+  ev.preventDefault();
+  document.getElementById('installhint').style.display = 'block';
+}, true);
+
+document.getElementById('petload').onclick = () => document.getElementById('petfile').click();
+// Restoring is two clicks. Choosing the file is one; a browser only shows the port picker
+// straight after a click, and neither the file chooser nor a confirm() box leaves one
+// behind ("Must be handling a user gesture"). So the file is checked and kept, and a
+// second button says what will be replaced and does the port.
+let pendingRestore = null;
+document.getElementById('petfile').onchange = async (ev) => {
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  const checked = checkSave(await f.text(), false);
+  if (!checked.ok) {
+    slog('That file cannot be restored: ' + checked.reason + '. Nothing was changed.');
+    document.getElementById('petgorow').hidden = true;
+    pendingRestore = null;
+    return;
+  }
+  pendingRestore = { name: f.name, lines: checked.lines };
+  const go = document.getElementById('petgo');
+  go.textContent = (globalThis.replaceGame || 'Replace the pet on the board with') + ' ' + f.name;
+  document.getElementById('petgorow').hidden = false;
+  slog('Checked ' + f.name + ': it is complete. Press the button below to send it. This replaces the pet on the board.');
+};
+document.getElementById('petgo').onclick = async () => {
+  const job = pendingRestore;
+  if (!job) return;
+  let done = false;
+  await withPort(async (send, line) => {
+    slog('Restoring ' + job.name + '...');
+    await send('IMPORT 0');              // an odd chunk: clears any half-received import
+    await sleep(100);
+    for (const l of job.lines.slice(0, -1)) { await send(l); await sleep(40); }
+    while (await line(200) !== null) {}  // drop anything printed so far
+    await send('IMPORT');
+    while (true) {
+      const l = await line(30000);   // writing a full box takes a while
+      if (l === null) { slog('No answer from the board. Try again.'); return; }
+      if (l === 'IMPORT OK') { slog('Restored! The board restarts by itself.'); done = true; return; }
+      if (l.startsWith('IMPORT ')) { slog('The board refused the save (' + l + '). Nothing was changed.'); return; }
+    }
+  });
+  if (done) { pendingRestore = null; document.getElementById('petgorow').hidden = true; }
+};
+
+// ---------- Wi-Fi: real time and weather (WIFI / TZ / GEO over serial) ----------
+const wlog = (m) => { const el = document.getElementById('wifilog'); el.style.display = 'block';
+  el.textContent += (globalThis.localStatus ? localStatus(m) : m) + '\n'; el.scrollTop = el.scrollHeight; };
+const here = () => new Promise((ok) => {
+  if (!navigator.geolocation) return ok(null);
+  navigator.geolocation.getCurrentPosition((p) => ok(p.coords), () => ok(null), { timeout: 15000, maximumAge: 3600000 });
+});
+async function answered(line) {          // DONE, or false on ERR / silence
+  while (true) {
+    const l = await line(3000);
+    if (l === null || l === 'ERR') return false;
+    if (l === 'DONE') return true;
+  }
+}
+WifiPanel.mount(document.getElementById('profiles'),async cmd=>{
+  let result, error;
+  await withPort(async(send,line)=>{
+    try {
+      while(await line(100)!==null){}
+      result=await WifiPanel.execute(async command=>{
+        await send('NET '+command);
+        let reply;
+        for(let i=0;i<20;i++){
+          const l=await line(4000);
+          if(l===null || l==='ERR') break;
+          if(l.startsWith('NET {'))reply=JSON.parse(l.slice(4));
+          if(l==='DONE' && reply)return reply;
+        }
+        throw Error('Check firmware 1.11+, close phone setup and reload.');
+      },cmd,sleep);
+      if(cmd.startsWith('try ') && result.state===13 || cmd.startsWith('put ') && result.state===13){
+        await send('TZ '+(-new Date().getTimezoneOffset()));
+        if(await answered(line)) {await send('WIFISYNC');await answered(line);}
+      }
+    } catch(e) { error=e; }
+  });
+  if(error)throw error;
+  return result;
+});
+document.getElementById('wsend').onclick = async () => {
+  await withPort(async (send, line) => {
+    // The port first, then the location: the location question is a prompt of its own and
+    // used up the click the port picker needs.
+    let geo = null;
+    const shareWeather = document.getElementById('wgeo').checked;
+    if (shareWeather) {
+      wlog('Asking the browser where this computer is...');
+      geo = await here();
+      if (!geo) wlog('No browser location. Weather will use GPS or the public IP estimate.');
+    }
+    while (await line(200) !== null) {}  // drop the boot chatter
+    await send('TZ ' + (-new Date().getTimezoneOffset()));
+    if (!await answered(line)) { wlog('No answer from the board. Is TamaPoke (funpack.22 or newer) running on it?'); return; }
+    if (geo) {
+      await send('GEO ' + geo.latitude.toFixed(2) + ' ' + geo.longitude.toFixed(2));
+      if (!await answered(line)) { wlog('The board did not take the location.'); return; }
+    } else {
+      await send(shareWeather ? 'GEO ON' : 'GEO OFF');
+      if (!await answered(line)) { wlog('Update to 1.3.0 or later to change weather sharing.'); return; }
+    }
+    await send('NYSNOW ' + (document.getElementById('wny').checked ? 1 : 0));
+    await answered(line);                // an older firmware just ignores it
+    await send('WIFISYNC');
+    await answered(line);
+    wlog('Saved. The board tries GPS first, then internet time if needed.' +
+         (shareWeather ? ' Weather updates separately over Wi-Fi.' : ' Weather sharing is off.'));
+  });
+};
+function changeWeatherSharing(enable) {
+  return withPort(async (send, line) => {
+    while (await line(200) !== null) {}
+    await send(enable ? 'GEO ON' : 'GEO OFF');
+    if (!await answered(line)) { wlog('Could not change weather sharing. Check the connection and firmware version.'); return; }
+    document.getElementById('wgeo').checked = enable;
+    if (!enable) { wlog('Weather sharing is off. Saved weather locations were removed. Wi-Fi settings are unchanged.'); return; }
+    await send('WIFISYNC');
+    wlog(await answered(line) ? 'Weather sharing is on. The board will try GPS first, then Wi-Fi.' :
+         'Weather sharing is on. Use Refresh on the board to request an update.');
+  });
+}
+document.getElementById('wenable').onclick = () => changeWeatherSharing(true);
+document.getElementById('wdisable').onclick = () => changeWeatherSharing(false);
+document.getElementById('wforget').onclick = () => confirm(globalThis.confirmForget || 'Delete all saved Wi-Fi networks?') && withPort(async (send, line) => {
+  while (await line(200) !== null) {}
+  await send('WIFIOFF');
+  wlog(await answered(line) ? 'The board forgot the Wi-Fi details.' : 'No answer from the board.');
+});
+
+// ---------- dedication on the start screen (DEDIC over serial) ----------
+const dlog = (m) => { const el = document.getElementById('deplog'); el.style.display = 'block';
+  el.textContent += (globalThis.localStatus ? localStatus(m) : m) + '\n'; el.scrollTop = el.scrollHeight; };
+// The board shows printable ASCII only; a line of the message is at most 20 letters, at most 3 lines.
+function dedicationText() {
+  const name = document.getElementById('dname').value.trim();
+  const lines = document.getElementById('dmsg').value.replace(/\r/g, '').split('\n').map((s) => s.trim()).filter((s) => s);
+  if (/[^\x20-\x7e]/.test(name + lines.join(''))) return { err: 'Only plain letters, numbers and punctuation (no accents, emoji or symbols) show on the board.' };
+  if (/[|\t]/.test(name + lines.join(''))) return { err: 'The characters | and tab cannot be used.' };
+  if (name.length > 20) return { err: 'The name is longer than 20 characters.' };
+  if (lines.length > 3) return { err: 'The message has more than 3 lines.' };
+  if (lines.some((s) => s.length > 20)) return { err: 'A line of the message is longer than 20 characters.' };
+  return { name, msg: lines.join('|') };
+}
+async function sendDedication(name, msg, doneText) {
+  await withPort(async (send, line) => {
+    while (await line(200) !== null) {}  // drop the boot chatter
+    await send('DEDIC ' + name + '\t' + msg);
+    if (await answered(line)) dlog(doneText);
+    else dlog('No answer from the board. Is a recent TamaPoke firmware running on it?');
+  });
+}
+document.getElementById('dsend').onclick = async () => {
+  const d = dedicationText();
+  if (d.err) { dlog(d.err); return; }
+  if (!d.name && !d.msg) { dlog('Write a name or a message first (or use Clear).'); return; }
+  await sendDedication(d.name, d.msg, 'Done! It shows the next time the board starts (unplug and plug in, or restart it).');
+};
+document.getElementById('dclear').onclick = () => sendDedication('', '', 'The dedication was removed.');
+
+document.getElementById('connect').onclick = async (ev) => {
+  const button = ev.currentTarget;
+  button.disabled = true;
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    reader = port.readable.getReader();
+    writer = port.writable.getWriter();
+    lineBuf = '';
+    await probeRegions();
+    document.getElementById('files').disabled = false;
+    log('Connected. Choose a sprite pack.');
+  } catch (e) {
+    log('Could not connect: ' + e.message);
+    button.disabled = false;
+  }
+};
+
+// Use only the packs shipped alongside this installer. Never mix releases.
+function pakUrl(region) {
+  return `sprites-${region}.pak`;
+}
+
+async function fetchPak(region) {
+  const response = await fetch(pakUrl(region), { redirect: 'error' });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.arrayBuffer();
+}
+
+// Check headers only so connecting a board does not download every pack.
+async function probeRegions() {
+  const available = [];
+  for (const b of document.querySelectorAll('[data-region]')) {
+    const file = pakUrl(b.dataset.region);
+    let found = false;
+    try {
+      found = (await fetch(file, { method: 'HEAD', redirect: 'error' })).ok;
+    } catch (e) { /* The local server is unavailable. */ }
+    if (!found) {
+      b.disabled = true;
+      b.title = `Restore web/${file} from this version of TamaPoke Ultimate.`;
+      log(b.title);
+    } else {
+      b.title = '';
+      available.push(b);
+    }
+  }
+  for (const b of available) b.disabled = false;
+}
+
+function loadRegion(btn) {
+  return transfer(async () => {
+    const region = btn.dataset.region;
+    log('Downloading the ' + region + ' sprite bundle...');
+    return parsePak(await fetchPak(region));
+  });
+}
+for (const b of document.querySelectorAll('[data-region]')) b.onclick = () => loadRegion(b);
+
+document.getElementById('files').onchange = (ev) => {
+  const files = [...ev.target.files];
+  ev.target.value = '';
+  return transfer(async () => {
+    const names = new Set(), items = [];
+    for (const f of files) checkFile('mons/' + f.name, f.size, names);
+    for (const f of files) items.push({name: 'mons/' + f.name, data: new Uint8Array(await f.arrayBuffer())});
+    return items;
+  });
+};
+</script>
+</body>
+</html>

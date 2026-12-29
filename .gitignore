@@ -1,0 +1,54 @@
+# Build outputs
+build/
+
+# Regenerable downloads and previews
+tools/downloads/
+tools/__pycache__/
+__pycache__/
+tools/sheet.png
+tools/import_sheet.png
+tools/emitted_sprites.js
+tools/demo_anim.js
+tools/demo_compare.js
+
+.DS_Store
+tools/pmd_cache/
+tools/pokeapi_cache/
+tools/pokeapi_cache.old/
+
+# Keep the bundled web packs. The loose files are generated locally.
+tools/sdcard/mons/*.bin
+tools/pmd_test/
+docs/screens/
+tamapoke-*.txt
+TamaPoke*.txt
+wifi_idea.html
+
+tamapoke.nvs
+tamapoke.nvs.*
+tools/_*.svg
+backups/
+tools/cache/
+
+# Local instructions, reviews, hardware dumps and credentials
+AGENTS.md
+*review.html
+*review.json
+.env
+.env.*
+*.nvs
+*.nvs.*
+*.log
+*.pem
+*.key
+*.p12
+secrets.h
+secrets.*
+arduino_secrets.h
+*.local.*
+.arduino/
+.vscode/
+.idea/
+node_modules/
+
+tools/gen_sprite_review.py

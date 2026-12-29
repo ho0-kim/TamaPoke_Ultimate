@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import {existsSync, readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const read = name => readFileSync(new URL('../web/'+name, import.meta.url),'utf8');
+const scripts = ['game.js','site.js','guide/reference.js','guide/dex.js','guide/book.js','status.js'];
+const source = scripts.map(name=>read(name)).join('\n');
+for (const lang of ['en','es','fr','de','it','pt','zh','ko']) {
+  const context = vm.createContext({
+    URL, location:{href:'http://localhost/guide/?lang='+lang},navigator:{language:'en'},
+    document:{body:{id:'guide'}, documentElement:{}}
+  });
+  const api = vm.runInContext(source+'\n;({chapters,reference,game,condition,speciesName,localStatus})',context);
+  const {chapters,reference,game,condition,speciesName} = api;
+  assert.equal(chapters.length, new Set(chapters.map(c=>c.id)).size);
+  const shots = new Set();
+  for (const c of chapters) {
+    assert(c.title && c.description,lang+'/'+c.id);
+    assert(!/undefined|%u|@[A-Z]/.test(JSON.stringify(c)),lang+'/'+c.id);
+    shots.add(c.shot);
+    for (const p of c.parts) if(p.shot)shots.add(p.shot);
+  }
+  for (const shot of shots) {
+    const path = new URL('../web/screens/'+lang+'/'+shot+'.png',import.meta.url);
+    assert(existsSync(path),path.pathname);
+    const png = readFileSync(path);
+    assert.equal(png.readUInt32BE(16),466);
+    assert.equal(png.readUInt32BE(20),466);
+  }
+  const readme = read('../README'+(lang==='en'?'':lang==='zh'?'.zh-CN':'.'+lang)+'.md');
+  assert(readme.includes('0b189ad') && readme.includes('9424e31'));
+  for(const link of readme.matchAll(/(?:src="|\]\()([^")]+)[")]/g)){
+    if(link[1].startsWith('http://127.0.0.1:8000/')) {
+      const url = new URL(link[1]);
+      assert.equal(url.searchParams.get('lang'),lang);
+      if(url.hash)assert(chapters.some(c=>'#'+c.id===url.hash));
+    } else assert(existsSync(new URL('../'+link[1],import.meta.url)), link[1]);
+  }
+  assert.equal(reference.species.length,1026);
+  assert.equal(reference.species[133][4].length,8);
+  assert.equal(game.games.flatMap(g=>g[1]).length,36);
+  assert.equal(game.moves.length,101);
+  let branches=0;
+  for(let i=1;i<reference.species.length;i++){
+    assert(speciesName(i));
+    const [,kinds,stats,learn,rules]=reference.species[i];
+    assert(kinds.length && stats.length===6);
+    for(const [id] of learn)assert(game.moves[id-1]);
+    for(const r of rules){
+      assert(speciesName(r[0]));
+      const text=condition(r);
+      assert(text && !/undefined|%u|@[A-Z]/.test(text),lang+'/'+i);
+      branches++;
+    }
+  }
+  assert.equal(branches,485);
+  if(lang==='ko'){
+    assert.equal(speciesName(133),'이브이');
+    assert.match(condition(reference.species[57][4][0]),/분노의주먹 × 20/);
+    assert.match(api.localStatus('Connected. Choose a sprite pack.'),/연결/);
+  }
+}
+console.log('8 languages · 1,025 species · 485 branches · 101 moves · 36 games');

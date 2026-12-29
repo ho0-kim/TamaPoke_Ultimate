@@ -1,0 +1,45 @@
+# TamaPoke Ultimate
+
+[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
+
+## Un compañero de bolsillo para tus paseos
+
+Abre tu primer huevo al desayunar. Sal a caminar para ganar un pase de excavación. Esta noche reta al gimnasio con tu equipo. Mañana puedes seguir con tu compañero o elegir otro huevo.
+
+<img src="web/screens/es/main.png" width="23%" alt="Inicio"> <img src="web/screens/es/passport.png" width="23%" alt="Pasaporte"> <img src="web/screens/es/btlmoves.png" width="23%" alt="Combate"> <img src="web/screens/es/gallery.png" width="23%" alt="Pokédex">
+
+**1.025 Pokémon · 9 regiones · 36 minijuegos · 8 idiomas**
+
+## Empieza a jugar
+
+Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
+
+Ejecuta esto en la raíz del proyecto. Incluye instalador, guía y paquetes.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+[**Instalador**](http://127.0.0.1:8000/?lang=es) · [**Guía**](http://127.0.0.1:8000/guide/?lang=es) · [Evolución](http://127.0.0.1:8000/guide/?lang=es#evolution) · [DEX 1025](http://127.0.0.1:8000/guide/?lang=es#dex) · [Movimientos](http://127.0.0.1:8000/guide/?lang=es#moves)
+
+Elige la placa en Chrome o Edge e instala una región en una microSD FAT32. Guarda antes de actualizar y deja **Erase device** sin marcar.
+
+## Juega en tu ordenador
+
+macOS · `brew install sdl2` → [Play.command](Play.command)
+
+Linux · `libsdl2-dev` · [SDL2 Emulador](tools/emu/README.md) · [Compilar y probar](docs/BUILD.md)
+
+```sh
+python3 tools/unpack_sd.py
+bash tools/emu/build.sh
+tools/emu/tamapoke-emu --scale 2
+```
+
+## Créditos
+
+Basado en el código y los paquetes de Fun Pack `0b189ad`, con las reglas de minería y los datos de Precious Edition `9424e31`.
+
+Contribuciones, diseños y licencias de terceros · socquique, DylanPDao, ShadowEnemyx, MuMuu · [CREDITS.md](CREDITS.md)
+
+Condiciones del código y los sprites · [LICENSE](LICENSE)

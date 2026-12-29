@@ -1,0 +1,45 @@
+# TamaPoke Ultimate
+
+**English** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
+
+## A pocket companion for your daily walks
+
+Hatch your first egg over breakfast. Take a walk at lunch to earn a dig ticket. Tonight, bring your team to the Gym. Tomorrow, keep raising the same partner or give another egg a turn.
+
+<img src="web/screens/en/main.png" width="23%" alt="Home"> <img src="web/screens/en/passport.png" width="23%" alt="Travel log"> <img src="web/screens/en/btlmoves.png" width="23%" alt="Battle"> <img src="web/screens/en/gallery.png" width="23%" alt="Pokédex">
+
+**1,025 Pokémon · 9 regions · 36 minigames · 8 languages**
+
+## Start playing
+
+Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
+
+Run this in the repository root. The installer, player guide and packs are included.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+[**Installer**](http://127.0.0.1:8000/?lang=en) · [**Player guide**](http://127.0.0.1:8000/guide/?lang=en) · [Evolution](http://127.0.0.1:8000/guide/?lang=en#evolution) · [DEX 1025](http://127.0.0.1:8000/guide/?lang=en#dex) · [Move finder](http://127.0.0.1:8000/guide/?lang=en#moves)
+
+On desktop Chrome or Edge, choose the board and install at least one region on a FAT32 microSD. Back up before updating and leave **Erase device** unchecked.
+
+## Try it on your computer
+
+macOS · `brew install sdl2` → [Play.command](Play.command)
+
+Linux · `libsdl2-dev` · [SDL2 Emulator](tools/emu/README.md) · [Build & test](docs/BUILD.md)
+
+```sh
+python3 tools/unpack_sd.py
+bash tools/emu/build.sh
+tools/emu/tamapoke-emu --scale 2
+```
+
+## Sources
+
+Based on the source and installer packs of Fun Pack `0b189ad`, with mining rules and field guide data from Precious Edition `9424e31`.
+
+Contributions, design references and third-party licenses · socquique, DylanPDao, ShadowEnemyx, MuMuu · [CREDITS.md](CREDITS.md)
+
+Code and sprite terms · [LICENSE](LICENSE)
