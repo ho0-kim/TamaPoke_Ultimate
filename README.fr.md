@@ -2,6 +2,8 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
+> **TamaPoke Ultimate est un projet non officiel et non commercial créé par des fans de Pokémon.**
+
 ## Un compagnon de poche pour vos balades
 
 Faites éclore votre premier Œuf au petit déjeuner. À midi, gagnez un ticket de fouille en marchant. Ce soir, défiez l’Arène avec votre équipe. Demain, gardez votre partenaire ou accueillez un nouvel Œuf.

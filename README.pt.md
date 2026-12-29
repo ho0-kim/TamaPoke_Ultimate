@@ -2,6 +2,8 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · **Português**
 
+> **TamaPoke Ultimate é um projeto não oficial e sem fins comerciais criado por fãs de Pokémon.**
+
 ## Um parceiro de bolso para suas caminhadas
 
 Choque o primeiro ovo no café da manhã. Caminhe ao meio-dia para ganhar um bilhete de escavação. À noite desafie o ginásio com sua equipe. Amanhã escolha se quer continuar com seu parceiro ou receber outro ovo.

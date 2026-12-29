@@ -2,6 +2,8 @@
 
 [English](README.md) · [한국어](README.ko.md) · **简体中文** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
+> **TamaPoke Ultimate 是由宝可梦爱好者制作的非官方、非商业性项目。**
+
 ## 每天陪你散步的口袋伙伴
 
 早餐时孵化第一颗蛋，午间散步收集挖掘券，晚上带着亲手培养的队伍挑战道馆。明天继续陪伴老朋友，还是领取新蛋，由你决定。

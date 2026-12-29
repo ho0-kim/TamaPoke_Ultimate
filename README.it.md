@@ -2,6 +2,8 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Italiano** · [Português](README.pt.md)
 
+> **TamaPoke Ultimate è un progetto non ufficiale e non commerciale creato dai fan di Pokémon.**
+
 ## Un compagno tascabile per le tue passeggiate
 
 Fai schiudere il primo Uovo a colazione. Con una passeggiata guadagna un biglietto per gli scavi. Stasera sfida la palestra con la tua squadra. Domani scegli se continuare insieme o prendere un altro Uovo.

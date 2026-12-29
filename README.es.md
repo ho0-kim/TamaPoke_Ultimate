@@ -2,6 +2,8 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
+> **TamaPoke Ultimate es un proyecto no oficial y sin fines comerciales creado por fans de Pokémon.**
+
 ## Un compañero de bolsillo para tus paseos
 
 Abre tu primer huevo al desayunar. Sal a caminar para ganar un pase de excavación. Esta noche reta al gimnasio con tu equipo. Mañana puedes seguir con tu compañero o elegir otro huevo.

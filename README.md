@@ -2,6 +2,8 @@
 
 **English** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
+> **TamaPoke Ultimate is an unofficial, non-commercial Pokémon fan project.**
+
 ## A pocket companion for your daily walks
 
 Hatch your first egg over breakfast. Take a walk at lunch to earn a dig ticket. Tonight, bring your team to the Gym. Tomorrow, keep raising the same partner or give another egg a turn.

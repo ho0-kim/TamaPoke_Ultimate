@@ -2,6 +2,8 @@
 
 [English](README.md) · **한국어** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
+> **TamaPoke Ultimate는 포켓몬 팬들이 만든 비공식·비상업적 프로젝트입니다.**
+
 ## 매일 산책길에 함께하는 작은 파트너
 
 아침에 첫 알을 깨우고, 점심 산책으로 발굴권을 모으세요. 저녁엔 직접 키운 팀으로 체육관에 도전해 보세요. 내일도 같은 파트너와 지낼지, 새 알을 받을지는 직접 고릅니다.

@@ -2,6 +2,8 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Italiano](README.it.md) · [Português](README.pt.md)
 
+> **TamaPoke Ultimate ist ein inoffizielles, nicht kommerzielles Pokémon-Fanprojekt.**
+
 ## Ein kleiner Begleiter für deine Spaziergänge
 
 Brüte beim Frühstück dein erstes Ei aus. Sammle beim Mittagsspaziergang ein Grabungsticket und fordere abends die Arena heraus. Morgen entscheidest du, ob du deinen Partner behältst oder ein neues Ei holst.
