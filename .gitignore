@@ -16,7 +16,8 @@ tools/pmd_cache/
 tools/pokeapi_cache/
 tools/pokeapi_cache.old/
 
-# Keep the bundled web packs. The loose files are generated locally.
+# Local asset packs and extracted files
+*.pak
 tools/sdcard/mons/*.bin
 tools/pmd_test/
 docs/screens/
