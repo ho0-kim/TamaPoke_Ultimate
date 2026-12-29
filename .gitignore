@@ -16,8 +16,7 @@ tools/pmd_cache/
 tools/pokeapi_cache/
 tools/pokeapi_cache.old/
 
-# Local asset packs and extracted files
-*.pak
+# Extracted microSD files
 tools/sdcard/mons/*.bin
 tools/pmd_test/
 docs/screens/
