@@ -16,13 +16,9 @@
 
 Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
 
-在仓库根目录运行。已包含安装工具、指南和地区包。
+[![安装固件](docs/buttons/install-zh.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/?lang=zh)  [![游戏指南](docs/buttons/guide-zh.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=zh)
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-[**安装工具**](http://127.0.0.1:8000/?lang=zh) · [**游戏指南**](http://127.0.0.1:8000/guide/?lang=zh) · [进化](http://127.0.0.1:8000/guide/?lang=zh#evolution) · [DEX 1025](http://127.0.0.1:8000/guide/?lang=zh#dex) · [招式查询](http://127.0.0.1:8000/guide/?lang=zh#moves)
+[进化](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=zh#evolution) · [DEX 1025](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=zh#dex) · [招式查询](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=zh#moves)
 
 在电脑 Chrome 或 Edge 中选择设备，向 FAT32 卡安装至少一个地区包。更新前备份，不要勾选 **Erase device**。
 

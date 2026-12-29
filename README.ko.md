@@ -16,13 +16,9 @@
 
 Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
 
-저장소 최상위 폴더에서 실행하세요. 설치기와 가이드, 지역 팩이 모두 들어 있습니다.
+[![설치하기](docs/buttons/install-ko.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/?lang=ko)  [![플레이 가이드](docs/buttons/guide-ko.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=ko)
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-[**설치기**](http://127.0.0.1:8000/?lang=ko) · [**플레이 가이드**](http://127.0.0.1:8000/guide/?lang=ko) · [진화 조건](http://127.0.0.1:8000/guide/?lang=ko#evolution) · [DEX 1025](http://127.0.0.1:8000/guide/?lang=ko#dex) · [기술 검색](http://127.0.0.1:8000/guide/?lang=ko#moves)
+[진화 조건](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=ko#evolution) · [DEX 1025](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=ko#dex) · [기술 검색](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=ko#moves)
 
 컴퓨터의 Chrome 또는 Edge에서 보드를 고르고 FAT32 microSD에 지역 팩을 한 개 이상 설치하세요. 업데이트 전에는 먼저 백업하고 **Erase device**를 해제하세요.
 

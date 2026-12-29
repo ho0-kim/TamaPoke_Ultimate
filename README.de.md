@@ -16,13 +16,9 @@ Brüte beim Frühstück dein erstes Ei aus. Sammle beim Mittagsspaziergang ein G
 
 Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
 
-Im Projektordner ausführen. Installation, Anleitung und Pakete sind enthalten.
+[![Installieren](docs/buttons/install-de.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/?lang=de)  [![Spielanleitung](docs/buttons/guide-de.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=de)
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-[**Installation**](http://127.0.0.1:8000/?lang=de) · [**Spielanleitung**](http://127.0.0.1:8000/guide/?lang=de) · [Entwicklung](http://127.0.0.1:8000/guide/?lang=de#evolution) · [DEX 1025](http://127.0.0.1:8000/guide/?lang=de#dex) · [Attacken](http://127.0.0.1:8000/guide/?lang=de#moves)
+[Entwicklung](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=de#evolution) · [DEX 1025](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=de#dex) · [Attacken](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=de#moves)
 
 Wähle das Board in Chrome oder Edge und installiere eine Region auf der FAT32-Karte. Sichere vor Updates den Spielstand und lass **Erase device** deaktiviert.
 

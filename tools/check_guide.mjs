@@ -3,11 +3,13 @@ import {existsSync, readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const read = name => readFileSync(new URL('../web/'+name, import.meta.url),'utf8');
+const site = 'https://ho0-kim.github.io/TamaPoke_Ultimate/';
+for (const file of ['index.html', 'guide/index.html']) assert(read(file).includes('site.js'), file);
 const scripts = ['game.js','site.js','guide/reference.js','guide/dex.js','guide/book.js','status.js'];
 const source = scripts.map(name=>read(name)).join('\n');
 for (const lang of ['en','es','fr','de','it','pt','zh','ko']) {
   const context = vm.createContext({
-    URL, location:{href:'http://localhost/guide/?lang='+lang},navigator:{language:'en'},
+    URL, location:{href:site+'guide/?lang='+lang},navigator:{language:'en'},
     document:{body:{id:'guide'}, documentElement:{}}
   });
   const api = vm.runInContext(source+'\n;({chapters,reference,game,condition,speciesName,localStatus})',context);
@@ -29,13 +31,17 @@ for (const lang of ['en','es','fr','de','it','pt','zh','ko']) {
   }
   const readme = read('../README'+(lang==='en'?'':lang==='zh'?'.zh-CN':'.'+lang)+'.md');
   assert(readme.includes('0b189ad') && readme.includes('9424e31'));
+  const guide = site+'guide/?lang='+lang;
+  const required = new Set([site+'?lang='+lang, guide, ...['evolution','dex','moves'].map(id=>guide+'#'+id)]);
   for(const link of readme.matchAll(/(?:src="|\]\()([^")]+)[")]/g)){
-    if(link[1].startsWith('http://127.0.0.1:8000/')) {
+    if(link[1].startsWith(site)) {
       const url = new URL(link[1]);
+      required.delete(url.href);
       assert.equal(url.searchParams.get('lang'),lang);
       if(url.hash)assert(chapters.some(c=>'#'+c.id===url.hash));
     } else assert(existsSync(new URL('../'+link[1],import.meta.url)), link[1]);
   }
+  assert.deepEqual([...required], [], 'Missing Pages links for '+lang);
   assert.equal(reference.species.length,1026);
   assert.equal(reference.species[133][4].length,8);
   assert.equal(game.games.flatMap(g=>g[1]).length,36);

@@ -16,13 +16,9 @@ Hatch your first egg over breakfast. Take a walk at lunch to earn a dig ticket. 
 
 Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
 
-Run this in the repository root. The installer, player guide and packs are included.
+[![Install](docs/buttons/install-en.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/?lang=en)  [![Player guide](docs/buttons/guide-en.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=en)
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-[**Installer**](http://127.0.0.1:8000/?lang=en) · [**Player guide**](http://127.0.0.1:8000/guide/?lang=en) · [Evolution](http://127.0.0.1:8000/guide/?lang=en#evolution) · [DEX 1025](http://127.0.0.1:8000/guide/?lang=en#dex) · [Move finder](http://127.0.0.1:8000/guide/?lang=en#moves)
+[Evolution](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=en#evolution) · [DEX 1025](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=en#dex) · [Move finder](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=en#moves)
 
 On desktop Chrome or Edge, choose the board and install at least one region on a FAT32 microSD. Back up before updating and leave **Erase device** unchecked.
 

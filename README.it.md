@@ -16,13 +16,9 @@ Fai schiudere il primo Uovo a colazione. Con una passeggiata guadagna un bigliet
 
 Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
 
-Esegui nella cartella principale. Installazione, guida e pacchetti sono inclusi.
+[![Installa](docs/buttons/install-it.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/?lang=it)  [![Guida](docs/buttons/guide-it.svg)](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=it)
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web
-```
-
-[**Installa**](http://127.0.0.1:8000/?lang=it) · [**Guida**](http://127.0.0.1:8000/guide/?lang=it) · [Evoluzione](http://127.0.0.1:8000/guide/?lang=it#evolution) · [DEX 1025](http://127.0.0.1:8000/guide/?lang=it#dex) · [Mosse](http://127.0.0.1:8000/guide/?lang=it#moves)
+[Evoluzione](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=it#evolution) · [DEX 1025](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=it#dex) · [Mosse](https://ho0-kim.github.io/TamaPoke_Ultimate/guide/?lang=it#moves)
 
 Scegli la scheda in Chrome o Edge e installa una regione sulla microSD FAT32. Salva prima di aggiornare e non selezionare **Erase device**.
 
