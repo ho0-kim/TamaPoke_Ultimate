@@ -1,6 +1,6 @@
-# Gráficos y paquetes de TamaPoke Ultimate
+# TamaPoke Ultimate graphics and packs
 
-Los doce paquetes `web/sprites-*.pak` se distribuyen con el instalador. Desde la raíz del repositorio, extrae la copia local para el emulador y comprueba los sprites restaurados y sus variantes de color.
+The installer includes twelve `web/sprites-*.pak` files. Run these commands from the repository root to prepare the emulator's local copy and verify the restored sprites and color variants.
 
 ```sh
 python3 tools/unpack_sd.py
@@ -8,22 +8,14 @@ python3 tools/pack_restored.py --check
 python3 tools/pack_shinies.py --check
 ```
 
-Para instalar con un lector de tarjetas, copia `tools/sdcard/mons` a la raíz de la microSD FAT32. Los archivos extraídos y la caché de descargas se quedan en el equipo. Las imágenes de `scenery/` son recursos del proyecto.
+For installation with a card reader, copy `tools/sdcard/mons` to the root of a FAT32 microSD card. Extracted files and the download cache stay local. The `scenery/` directory contains the regional landscapes.
 
-## Formatos binarios
+## Binary formats
 
-Definidos en las cabeceras de cada empaquetador y parseados en `sdmon.cpp`:
+The packers write the following formats. See [sdmon.cpp](../../sdmon.cpp) and [sprite_codec.cpp](../../sprite_codec.cpp) for loading and validation.
 
-- **TPK1** (`SdMon`): `"TPK1"`, `u16 w,h,frames,frameMs`, `u16 palCount`,
-  `u16 pal[]` (RGB565), `u8 data[frames*w*h]` (índice de paleta, `0xFF`
-  transparente).
-- **TPK2** (`PmdMon`): `"TPK2"`, `u8 nActs`, `u16 palCount`, `u16 pal[]`, y por
-  acción `u8 id,w,h,nFrames` + `u16 ms[nFrames]` + `u8 data[w*h*nFrames]`.
-- **TPTH** (`SdThumbs`): `"TPTH"`, `u16 count`, `u32 offset[count]`, y por
-  miniatura `u8 w,h,palCount` + `u16 pal[]` + `u8 data[w*h]`.
+- **TPK1** — A legacy `SdMon` file starts with `TPK1`, then five 16-bit fields for width, height, frame count, frame duration and palette count. A 16-bit RGB565 palette precedes the indexed frames. Index `0xFF` is transparent.
+- **TPK2** — A `PmdMon` file starts with `TPK2`, an 8-bit action count, a 16-bit palette count and the RGB565 palette. Each action stores four bytes for its ID, width, height and frame count, then one 16-bit duration per frame and the indexed pixels.
+- **TPTH** — An `SdThumbs` thumbnail index starts with `TPTH`, a 16-bit entry count and a 32-bit offset per entry. Each thumbnail has a width, height, palette count, 16-bit palette and indexed pixels.
 
-El firmware valida tamaños al cargar, así que un `.bin` truncado se rechaza sin
-romper nada.
-
-> Ver [CREDITS.md](../../CREDITS.md) sobre la procedencia y los términos de los
-> sprites. Son de terceros: no redistribuir con fines comerciales.
+The firmware checks sizes while loading and rejects truncated files. See [CREDITS.md](../../CREDITS.md) and [LICENSE](../../LICENSE) for source information and usage restrictions. Check redistribution rights for each asset before sharing any pack, including free copies.
