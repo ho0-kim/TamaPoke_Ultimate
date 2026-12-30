@@ -6,6 +6,8 @@
 #include "Arduino_GFX_Library.h"
 #include "Preferences.h"
 #include "pet.h"
+#include "i18n.h"
+#include "battle_hall.h"
 #include "moves.h"
 #include "party.h"
 #include <cstdio>
@@ -183,6 +185,8 @@ int main(){
   {
     clearAll();
     onSwipe(-1);                       // swipe left from the main screen
+    if (hall::page != hall::Menu) { printf("FAIL battle menu missing\n"); bad++; }
+    hall::tap(315,180);
     if (!gymOpen || !gymPick) { printf("FAIL  gyms       does not open on the region chooser\n"); bad++; }
     else printf("PASS  %-10s opens on the region chooser\n", "gyms");
     // and paging back off the front of a ladder returns to it

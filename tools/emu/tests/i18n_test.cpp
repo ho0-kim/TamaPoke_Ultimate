@@ -17,6 +17,7 @@ int FakeSerial::available() { return 0; }
 String FakeSerial::readStringUntil(char) { return String(""); }
 void sfxPlay(uint8_t) {}
 #include "i18n.h"
+#include "battle_hall.h"
 #include "cjk.h"
 #include "field_guide.h"
 #include "moves.h"
@@ -54,20 +55,26 @@ int main() {
   static_assert(regions == 9 && sizeof(unova)/sizeof(*unova) == LANG_COUNT);
   for (int l = 0; l < LANG_COUNT; ++l) {
     setLang((Lang)l);
-    for (int r = l == LANG_JA ? 0 : 7; r < regions; ++r) {
-      for (int i = 0; i < TRAINER_COUNT; ++i) {
-        for (bool place : {false, true}) {
-          const char *value = gymLabel(r, i, place);
-          CjkState st;
-          if (!*value || !strcmp(value, "???")) ++bad;
-          for (const unsigned char *p = (const unsigned char *)value; *p; ++p)
-            if (cjkFeed(st, *p) == 2 && !cjkGlyph(st.cp)) ++bad;
-          if (st.need) ++bad;
-        }
+    auto checkText = [&](const char *value) {
+      CjkState st;
+      if (!value || !*value || !strcmp(value, "???")) {
+        printf("Missing battle label in %s\n", LANG[l]);
+        ++bad;
+        return;
       }
-    }
+      for (const unsigned char *p = (const unsigned char *)value; *p; ++p)
+        if (cjkFeed(st, *p) == 2 && !cjkGlyph(st.cp)) {
+          printf("Missing glyph %s U+%04x: %s\n", LANG[l], (unsigned)st.cp, value);
+          ++bad;
+        }
+      if (st.need) ++bad;
+    };
+    for (int i = 0; i < hall::Count; ++i) checkText(hall::text((hall::Label)i));
+    for (int r = 0; r < regions; ++r)
+      for (int i = 0; i < TRAINER_COUNT; ++i)
+        for (bool place : {false,true}) checkText(gymLabel(r, i, place));
     if (l == LANG_JA && (strcmp(gymLabel(0, 0), "タケシ") || strcmp(gymLabel(8, 7), "グルーシャ"))) ++bad;
-    if (l == LANG_KO && (strcmp(gymLabel(7, 5), "마쿠와") || strcmp(gymLabel(8, 7), "그루샤"))) ++bad;
+    if (l == LANG_KO && (strcmp(gymLabel(0,0),"웅") || strcmp(gymLabel(0,0,true),"회색시티") || strcmp(gymLabel(7, 5), "마쿠와") || strcmp(gymLabel(8, 7), "그루샤"))) ++bad;
     if (strcmp(playableRegionName(REGION_ALL), all[l]) ||
         strcmp(guideRegionName(4), unova[l]) ||
         !strcmp(guideRegionName(REGION_ALL), all[l]) ||

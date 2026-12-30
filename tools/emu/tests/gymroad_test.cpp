@@ -1,6 +1,3 @@
-// The road to the gym (phases 34-36): walking fills gymSteps up to the next
-// leader's 10 000 + 2 000 x its place and stops there; a first easy win empties it
-// and starts a week before the next challenge; rematches, losses and hard cost nothing.
 #include "Arduino.h"
 #include "Preferences.h"
 #include "pet.h"
@@ -25,53 +22,53 @@ static void fresh(Pet &p){
   for (int r = 0; r < GYM_REGIONS - 1; r++) p.badgesX[r] = p.badgesHardX[r] = 0;
   p.region = 0;
   p.gymSteps = 0;
-  p.gymLastWinDay = 0;
+  p.circuit = {};
 }
 
 int main(){
-  // --- phase 36: more steps, rising along the ladder; the road stops at its leader
   {
     Pet p; fresh(p);
-    ck(Pet::gymStepsNeed(0) == 10000 && Pet::gymStepsNeed(7) == 24000 && Pet::gymStepsNeed(12) == 34000, "Brock 10 000, Giovanni 24 000, the Champion 34 000");
-    ck(p.gymChallengeRegion() == 0 && p.gymChallengeIdx() == 0, "the first challenge: Kanto's first leader");
-    ck(!p.gymChallengeReady(), "not before walking");
-    p.addSteps(9999);
-    ck(p.gymSteps == 9999 && !p.gymChallengeReady() && !p.gymWalked(), "9 999 steps: not yet");
-    p.addSteps(1);
-    ck(p.gymChallengeReady() && p.gymWaitDays() == 0, "10 000 steps: Brock is ready, the first one has no week to wait");
-    p.addSteps(25000);
-    ck(p.gymSteps == 10000, "walking on does not fill the road past Brock: nothing piles up for Misty");
-    ck(p.stepTotal >= 35000, "...though every step still counts in the total");
-    ck(!p.gymStepsOk(0, 1, false), "Misty needs her own steps");
-    ck(p.gymStepsOk(0, 1, true), "hard is not gated");
-  }
-
-  // --- a win empties the road and starts a week; rematches, hard and losses cost nothing
-  {
-    Pet p; fresh(p);
-    p.addSteps(10000);
-    p.winBadge(0, 0, false);
-    ck(p.gymSteps == 0 && p.gymChallengeIdx() == 1 && p.gymLastWinDay == 20000, "beating Brock empties the road and starts the week");
+    p.winBadge(1,0,false);
     p.addSteps(12000);
-    ck(p.gymWalked() && !p.gymChallengeReady() && p.gymWaitDays() == 7, "Misty walked to the same day: 7 days to wait");
-    ck(!p.gymStepsOk(0, 1, false), "and the ladder agrees");
-    {                                    // the date falls behind the last win: still only a week
-      uint32_t keep = p.lastSeenEpoch;
-      p.lastSeenEpoch = 19950 * DAY + 9 * 3600;
-      ck(p.gymWaitDays() == 7, "a date before the last win never asks for more than 7 days");
-      p.lastSeenEpoch = keep;
-    }
-    p.winBadge(0, 0, false);
-    p.winBadge(0, 3, true);
-    ck(p.gymSteps == 12000 && p.gymLastWinDay == 20000, "a rematch and a hard badge change nothing");
-    p.lastSeenEpoch = 20006 * DAY + 9 * 3600;
-    ck(p.gymWaitDays() == 1 && !p.gymChallengeReady(), "6 days later: tomorrow");
-    p.lastSeenEpoch = 20007 * DAY + 9 * 3600;
-    ck(p.gymWaitDays() == 0 && p.gymChallengeReady() && p.gymStepsOk(0, 1, false), "a week later: Misty is ready");
-    ck(p.gymSteps == 12000, "losing leaves the road full, to try again");
-    p.region = 1; p.badges = 0;
-    p.winBadge(0, 0, false);                        // the first new badge somewhere else
-    ck(p.gymLastWinDay == 20007 && p.gymSteps == 0, "any first easy win starts the week again");
+    ck(p.gymStepsOk(1,1,false) && p.gymSteps==12000, "walking unlocks the next gym outside the partner's home region");
+  }
+  {
+    Pet p; fresh(p);
+    ck(p.gymChallengeReady() && p.gymStepsOk(0,0,false), "immediate first challenge");
+    p.winBadge(0,0,false);
+    ck(!p.gymChallengeReady() && p.gymStepsOk(0,0,false) && p.gymStepsOk(0,1,true), "rematch and hard remain free");
+    p.addSteps(3999);
+    auto &c = p.circuit;
+    ck(c.finish(Match::Trainer,true,1,0) == 10 && p.gymRemaining(0,1)==4001,"regional trainer credit");
+    c.finish(Match::Trainer,true,1,0);
+    ck(!p.gymChallengeReady() && p.gymRemaining(0,1)==1 && p.gymRemaining(1,1)==8001, "one step short, no cross-region credit");
+    p.addSteps(1);
+    ck(p.gymChallengeReady(), "mixed walking and training");
+    p.winBadge(0,1,false);
+    ck(c.trainers[0]==0 && p.gymSteps==0, "new badge spends its credit");
+    p.addSteps(Pet::gymStepsNeed(2));
+    ck(p.gymChallengeReady(), "walking only, no seven-day lock");
+    p.winBadge(0,2,false);
+    for(int i=0;i<3;++i) c.finish(Match::Trainer,true,2,0);
+    ck(p.gymChallengeReady() && p.gymSteps==0, "trainer-only route");
+    ck(c.daily(2)==3 && c.daily(3)==0 && !c.finish(Match::Practice,true,3,0), "practice is free, daily resets");
+    c.finish(Match::Tower,true,3,0);
+    c.finish(Match::Tower,true,3,0);
+    ck(c.finish(Match::Streak,true,3,0)==40 && c.finish(Match::Streak,true,3,0)==0, "daily reward once");
+    c.finish(Match::Cup,true,3,0);
+    p.saveNow();
+    Pet q; q.begin();
+    ck(q.circuit.streak==2 && q.circuit.chain==2 && q.circuit.round==1 && q.circuit.daily(3)==3 && q.circuit.trainers[0]==3,"independent records survive reboot");
+    c.finish(Match::Tower,false,3,0);
+    ck(c.streak==0 && c.best==2 && c.chain==2 && c.finish(Match::Streak,true,3,0)==25, "tower loss independent of streak bonus");
+    c.finish(Match::Cup,true,3,0);
+    ck(c.finish(Match::Cup,true,3,0)==60 && c.cups==1 && !c.round, "three-round cup final");
+    c.finish(Match::Cup,true,3,0);
+    c.finish(Match::Cup,false,3,0);
+    ck(!c.round && c.cups==1,"cup defeat resets round only");
+    nvs().erase("circuit");
+    Pet old; old.begin();
+    ck(!old.circuit.best && old.badges==7,"pre-expansion save retains badges");
   }
 
   // --- the challenge region: its own first, then the first unfinished

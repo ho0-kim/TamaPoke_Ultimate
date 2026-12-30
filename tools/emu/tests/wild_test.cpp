@@ -11,6 +11,8 @@
 #include "wild.h"
 #include "save.h"
 #include "i18n.h"
+#include "battle_hall.h"
+#include "weather.h"
 #include <chrono>
 #include <thread>
 
@@ -299,7 +301,7 @@ static void flowTests() {
   btlMsgCount = 0;
   btlThrowWith(1, 0);
   ck(party.boxCount() == boxN + 1, "a full team sends it to the box");
-  ck(btlMsgCount == 2, "and it says so");
+  ck(btlMsgCount >= 2 && !strcmp(btlMsg[1],T(S_WILD_TO_BOX)), "and it says so");
   ck(pet.isShinyRegistered(dex), "a shiny registers as shiny");
   closeBattle();
 
@@ -313,12 +315,13 @@ static void flowTests() {
   ck(pet.wildBalls[0] == pk && !btlOver && btlMsgCount == 1, "team and box full: the ball is not spent");
   closeBattle();
 
-  // winning it pays no coins, and says so
+  // A wild win has no direct coins. The third qualifying win pays the mission.
   readyBall();
   startWildBattle();
   btlMsgCount = 0;
   btlFoe.hp = 1;
   uint32_t coins = pet.coins;
+  const bool third = pet.circuit.daily(pet.battleDay()) == 2;
   uint8_t mv = 0;
   for (int i = 0; i < MOVE_SLOTS; i++) if (btlYou.moves[i]) { mv = (uint8_t)i; break; }
   btlMenu = 1;
@@ -327,7 +330,7 @@ static void flowTests() {
     battleTap(69 + 60 + (mv % 2) * 168, 274 + 20 + (mv / 2) * 52);
   }
   ck(btlOver && btlWon && pet.levelProgress() == 40, "a wild win ends the fight and earns 40 EXP");
-  ck(pet.coins == coins, "with no coins");
+  ck(pet.coins == coins + (third ? 40 : 0), "only the daily milestone pays coins");
   closeBattle();
 
   // a foe always has something to attack with, even at the lowest levels
@@ -408,6 +411,99 @@ static void flowTests() {
   }
 }
 
+extern bool gymOpen, gymPick, lanOpen;
+extern uint8_t btlFoeAt;
+void onSwipe(int dir);
+void onTap(int16_t x,int16_t y);
+void render();
+
+static void winRound() {
+  for (int i=0; i<5 && battleOpen; ++i) {
+    while (battleOpen && btlMsgCount) battleTap(233,300);
+    if (!battleOpen) break;
+    btlYou.base[SI_SPE] = 800;
+    btlYou.moves[0] = MV_SWIFT;
+    for(auto &move : btlFoe.moves) move = MV_TACKLE;
+    btlYou.ppUsed[0] = 0;
+    btlFoe.hp = 1;
+    btlFoe.dex = 1;
+    btlFoe.moves[0] = MV_TACKLE;
+    btlMenu = 1;
+    battleTap(128,289);
+    while (battleOpen && btlMsgCount) battleTap(233,300);
+  }
+  if (battleOpen || !btlWon) printf("page=%u mode=%u hp=%u busy=%d open=%d count=%u offer=%d\n",hall::page,(unsigned)hall::mode,pet.hpPct,pet.ceremony,battleOpen,hall::count,pet.hasLearnOffer());
+  ck(!battleOpen && btlWon, "round concludes through the live battle menu");
+}
+
+static void hallTests() {
+  ck(hall::affinity(WX_NONE,2,T_NONE,40)==T_DARK && hall::affinity(WX_NONE,14,T_NONE,40)==T_GRASS,
+     "time changes wild affinity");
+  ck(hall::affinity(WX_RAIN,14,T_NONE,40)==T_WATER && hall::affinity(WX_SNOW,14,T_NONE,40)==T_ICE &&
+     hall::affinity(WX_STORM,14,T_BUG,10)==T_BUG && hall::affinity(WX_STORM,14,T_BUG,99)==T_NONE,
+     "place, live weather and an unbiased chance");
+  readyBall();
+  pet.hpPct = 100;
+  pet.setLevel(50);
+  pet.region = 0; pet.badges = 1;
+  pet.circuit = {};
+  pet.coins = 0;
+  gRegionArt = 0x1ff;
+  onSwipe(-1);
+  ck(hall::page == hall::Menu,"home swipe opens battle menu");
+  onTap(300,125);
+  render();
+  ck(hall::page == hall::Practice,"practice preview");
+  onTap(233,310);
+  ck(hall::mode == Match::Practice && battleOpen && !btlWild,"practice cannot capture");
+  const auto xp = (pet.level()*100+pet.levelProgress());
+  btlYou.hp /= 2;
+  winRound();
+  ck(pet.hpPct==100 && (pet.level()*100+pet.levelProgress())==xp && pet.coins==0 && !pet.circuit.wins,"practice preserves progress and HP");
+  onTap(233,380);
+  onTap(130,180);
+  onSwipe(-1);
+  ck(hall::region == 1,"trainer region follows swipes");
+  onSwipe(1);
+  for (int i=1;i<=3;++i) {
+    onTap(233,310);
+    ck(battleOpen && hall::mode==Match::Trainer && hall::count==i,"trainer team increases by one");
+    winRound();
+    ck(pet.circuit.trainers[0]==i && btlFoeAt==i-1,"only a full team win earns credit");
+  }
+  ck(pet.badges==1 && pet.gymChallengeReady() && pet.coins==70,"daily reward and challenge access, no free badge");
+  hall::enter(hall::Menu); onTap(150,245); onTap(233,310); winRound();
+  ck(pet.circuit.streak==1 && hall::page==hall::Tower,"tower advances");
+  onTap(233,310);
+  while(btlMsgCount) battleTap(233,300);
+  battleTap(300,348); battleTap(124,348);
+  ck(!battleOpen && !pet.circuit.streak && pet.circuit.best==1,"running ends tower streak");
+  hall::enter(hall::Menu); onTap(300,240); onTap(233,310); winRound();
+  ck(pet.circuit.chain==1 && !pet.circuit.streak,"independent win streak");
+  hall::enter(hall::Menu); onTap(120,310);
+  for (int i=0;i<3;i++) { onTap(233,310); winRound(); }
+  ck(pet.circuit.cups==1 && !pet.circuit.round,"cup takes three rounds");
+  hall::enter(hall::Menu); onTap(315,180);
+  ck(gymOpen && gymPick,"gym selector still reachable");
+  gymOpen = gymPick = false;
+  hall::enter(hall::Menu); onTap(315,310);
+  ck(lanOpen,"LAN reachable");
+  lanOpen=false;
+  hall::enter(hall::Menu); onTap(128,125);
+  ck(btlWild && battleOpen && !pet.wildCount(),"wild fight uses exactly one encounter");
+  closeBattle();
+  readyBall();
+  pet.hpPct=100;
+  hall::until = millis()+10000;
+  onTap(212,165);
+  ck(hall::page==hall::Encounter && pet.wildCount()==1,"encounter offer is optional");
+  onTap(233,370);
+  ck(!hall::page && !battleOpen && pet.wildCount()==1,"later spends nothing");
+  hall::until = millis()+10000;
+  onTap(212,165); onTap(230,300);
+  ck(battleOpen && btlWild && !pet.wildCount(), "accepting the encounter spends one charge");
+}
+
 int main() {
   ruleTests();
   encounterTests();
@@ -419,6 +515,7 @@ int main() {
   if (pet.awaitingStarter()) { printf("FAIL: no starter\n"); return 1; }
   pumpMs(120);
   flowTests();
+  hallTests();
   if (bad) { printf("FAILURES: %d\n", bad); return 1; }
   printf("wild test passed\n");
   return 0;

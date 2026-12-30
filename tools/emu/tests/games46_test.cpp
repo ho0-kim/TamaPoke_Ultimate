@@ -788,7 +788,7 @@ static void stadiumTests() {
       for (int k = 0; k < nseen; k++) if (seen[k] == h) known = true;
       if (!known) { seen[nseen] = h; hx[nseen] = x; hy[nseen] = y; nseen++; }
     }
-  ck(nseen == 3, "the third page of the map holds three places: the trip, the Stadium and the Mine");
+  ck(nseen == 4, "the third page holds Trip, Stadium, Mine and Battles");
   mapMenuTap((int16_t)hx[1], (int16_t)hy[1]);
   ck(tourOpen && !mapOpen, "tapping the second opens the Stadium");
   pumpMs(120);

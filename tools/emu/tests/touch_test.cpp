@@ -7,6 +7,7 @@
 #include "Arduino_GFX_Library.h"
 #include "Preferences.h"
 #include "pet.h"
+#include "battle_hall.h"
 #include "audio.h"
 #include "party.h"
 #include "moves.h"
@@ -1156,12 +1157,13 @@ int main(int argc, char **argv) {
     constexpr int stepX = watch ? 119 : 50, stepY = watch ? 24 : 150;
     extern bool cardOpen;
     battleOpen = false; pickOpen = false; gymOpen = false; cardOpen = false;   // back to the pet
-    pet.badges = 0; pet.region = 0; pet.gymSteps = 0; pet.gymLastWinDay = 0;
+    pet.badges = 1; pet.region = 0; pet.gymSteps = 0; pet.circuit = {};
     pump(4);
     if (gymButtonHit(gymX, gymY)) { printf("FAIL: the gym button showed before any walking\n"); return 1; }
     gymOpen = true; gymHard = false; gymPage = 0; gymPick = false; gymRegion = 0;
-    click(233, 110 + 0 * 50 + 20);      // BROCK, not walked to yet
-    if (pickOpen || !gymOpen) { printf("FAIL: a leader not walked to was enterable\n"); return 1; }
+    click(233, 110 + 1 * 50 + 20);      // Misty needs training or steps
+    if (pickOpen || gymOpen || hall::page != hall::Trainers) { printf("FAIL: locked gym must offer regional trainers\n"); return 1; }
+    hall::page = hall::Closed;
     gymOpen = false; gymPick = false; pump(4);   // straight back to the pet
     { extern uint32_t lastInteract; extern uint8_t dimStage; lastInteract = millis(); dimStage = 0; pump(4); }   // awake: a dim screen only wakes on a tap
     {                                   // phase 35: the dial and the plate open the steps panel
@@ -1175,9 +1177,9 @@ int main(int argc, char **argv) {
       click(20, 233);
       printf("PASS: steps panel: from the gym dial and the step plate, closed by a tap outside\n");
     }
-    pet.addSteps(Pet::gymStepsNeed(0));
+    pet.badges = 0;
     pump(4);
-    if (!gymButtonHit(gymX, gymY)) { printf("FAIL: 1000 steps did not bring the gym button\n"); return 1; }
+    if (!gymButtonHit(gymX, gymY)) { printf("FAIL: first leader did not bring the gym button\n"); return 1; }
     click(gymX, gymY);
     if (!gymCardOpen) { printf("FAIL: the gym button did not open the challenge card\n"); return 1; }
     click(303, 327);                    // LATER
@@ -1186,7 +1188,7 @@ int main(int argc, char **argv) {
     click(gymX, gymY); click(163, 327);   // the card again, then FIGHT
     if (gymCardOpen || !pickOpen || pickTrainer != 0 || pickHard) { printf("FAIL: FIGHT did not open the team picker for Brock\n"); return 1; }
     pickOpen = false;
-    printf("PASS: road to the gym: no button before walking, then button -> card -> LATER / FIGHT -> Brock's team picker\n");
+    printf("PASS: road to the gym: Misty locked before training, then button -> card -> LATER / FIGHT -> Brock's team picker\n");
     {                                   // ready: the panel's own FIGHT row leads to the card
       extern bool stepsOpen;
       pump(4);
@@ -1196,17 +1198,6 @@ int main(int argc, char **argv) {
       if (stepsOpen || !gymCardOpen) { printf("FAIL: the panel's FIGHT row did not open the challenge card\n"); return 1; }
       click(303, 327);                  // LATER
       printf("PASS: steps panel -> READY! FIGHT! -> the challenge card\n");
-    }
-    {                                   // phase 36: walked, but the week is not up -- the dial opens the panel, not the card
-      extern bool stepsOpen;
-      pet.gymLastWinDay = pet.lastSeenEpoch / 86400;
-      pump(4);
-      if (gymButtonHit(gymX, gymY)) { printf("FAIL: the challenge button showed during the waiting week\n"); return 1; }
-      click(gymX, gymY);
-      if (!stepsOpen || gymCardOpen) { printf("FAIL: the dial during the week did not open the steps panel\n"); return 1; }
-      click(20, 233);
-      pet.gymLastWinDay = 0;
-      printf("PASS: steps done but the week running: no challenge button, the dial opens the panel\n");
     }
   }
   // ---- the gym ladder is sequential: only the next one may be entered
