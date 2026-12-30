@@ -204,15 +204,18 @@ bool monMegaFor = false;     // the sprite loaded is the Mega form
 static bool megaBtnHit(int16_t x, int16_t y);
 static void megaBtnTap();
 
+#include "home_walk.h"
+homeWalk::Walker walker;
+static bool trackHomeInk, holdingPartner;
+static unsigned walkRequests, walkArrivals;
 // on-screen behaviour of the creature
 struct {
   uint8_t mode = 0;     // 0 idle, 1 walk, 2 one-shot gesture
   uint8_t act = PMD_IDLE;
   uint32_t t0 = 0;      // start of the animation in progress
   uint32_t until = 0;   // end of the current state
-  float x = 233, targetX = 233;
 } beh;
-#define PET_GROUND 304  // the pet's ground line
+#define PET_GROUND homeWalk::ground  // the pet's ground line
 #define PET_ZOOM 120    // main-screen creature zoom, percent (on top of the integer base scale)
 #define PET_MAX_PX 205  // ...capped to this drawn height so it stays below the name
 PmdMon galleryPmd;  // large sprite for the gallery detail view (PMD/TPK2, legal)
@@ -1277,7 +1280,7 @@ void ensureMon() {
   monMegaFor = megaNow;
   mon.unload();
   pmd.unload();
-  beh.x = beh.targetX = 233;
+  walker = {};
   beh.mode = 0;
   beh.until = 0;
   if (pet.speciesId >= 1 && pet.speciesId <= DEX_COUNT) {
@@ -2258,6 +2261,24 @@ void handleSerial() {
                   weatherFresh(millis()), sources[w.place.source], w.hours, w.days,
                   weatherCity(w.place)[0] != 0, weatherPage);
     Serial.println("DONE");
+  } else if (line == "WALKSTATUS") {
+    Serial.printf("WALK at=%d,%d goal=%d,%d scale=%d requests=%u arrived=%u picture=%d\n",
+                  walker.x,walker.y,walker.targetX,walker.targetY,walker.percent(),
+                  walkRequests,walkArrivals,gPainted.id);
+    Serial.println("DONE");
+  } else if (line == "BIOMECHECK") {
+    gPainted.forget();
+    for (unsigned i=0; i<PIC_BIO_COUNT; ++i) {
+      uint32_t sum = 0;
+      if (gPainted.load(PIC_BIO_FIRST+i)) {
+        sum = 2166136261u;
+        for (size_t j=0; j<size_t(gPainted.w)*gPainted.h; ++j)
+          sum = (sum ^ gPainted.px[j]) * 16777619u;
+      }
+      Serial.printf("BIOME %u %08lx\n", i, (unsigned long)sum);
+    }
+    gPainted.forget();
+    Serial.println("DONE");
   } else if (line == "BAGCHECK") {
     unsigned owned = 0, total = 0;
     for (unsigned i=1; i<=EVO_ITEM_COUNT; ++i) {
@@ -2373,7 +2394,8 @@ void handleSerial() {
 #include "button_feedback.h"
 
 bool inPetZone(int16_t x, int16_t y) {
-  return x > 110 && x < 356 && y > 95 && y < 310;
+  if (!pmd.loaded) return x > 110 && x < 356 && y > 95 && y < 310;
+  return walker.ink.contains(x,y);
 }
 
 void handleTouch() {
@@ -2520,6 +2542,7 @@ void handleTouch() {
     tY0 = tYl = y;
     tStart = at;
     touchTrace.begin({x,y});
+    holdingPartner = uiCurrentScreen() == SCR_MAIN && inPetZone(x,y);
     holdFired = false;
     swallowGesture = (dimStage > 0) || screenOff || gStandbyOn;  // si estaba a oscuras, solo despierta
     // ...except the moon of a sleeping pet: a dim screen there is only the night
@@ -2564,12 +2587,13 @@ void handleTouch() {
     // think a creature is, lose the creature you are actually raising.
     // One question with one answer, so a new screen cannot be forgotten.
     if (!holdFired && !swallowGesture && !highlight.valid() && uiCurrentScreen() == SCR_MAIN && millis() - tStart > 3000 &&
-        touchTrace.peak < 30 && inPetZone(tX0, tY0) &&
+        touchTrace.peak < 30 && holdingPartner && inPetZone(tX0, tY0) &&
         !pet.isEgg() && !confirmUntil && !choiceKind && !pet.ceremony) {
       confirmUntil = millis() + 10000;
       holdFired = true;
     }
   } else if (wasPressed) {  // finger lifts: resolve the gesture
+    holdingPartner = false;
     lastInteract = millis();
     if (sliderDrag) {                    // save once, not on every pixel of the drag
       sliderDrag = false;
@@ -3533,6 +3557,16 @@ void onTap(int16_t x, int16_t y) {
   if (y >= 12 && y < 94) {
     menuOpen = true;
     sfxPlay(SFX_TAP);
+    return;
+  }
+  if (pmd.loaded && y>=95 && y<=PET_GROUND && !inPetZone(x,y) && !pet.sleeping &&
+      !pet.evolving() && !pet.ceremony && !hatAdjust && !bathUntil && !confirmUntil &&
+      (!pet.atWork() || pet.itinerary.away()) && pet.mood()!=MOOD_EATING) {
+    beh.t0 = millis();
+    walker.go(x,y,pet.itinerary.away() ? homeWalk::trip : homeWalk::home,true,beh.t0);
+    beh.mode = 1;
+    beh.until = beh.t0 + 8000;
+    ++walkRequests;
     return;
   }
   // tapping the creature = petting
@@ -11036,9 +11070,9 @@ void drawPet() {
 #define BATH_RISE_DIV 90        // ms per pixel a bubble rises
 
 static void bathSpawn(int i, uint32_t now, bool low) {
-  int cx = (int)beh.x;
+  int cx = walker.x;
   bubbles[i].x = cx - 70 + random(140);
-  bubbles[i].y = PET_GROUND - (low ? random(40) : random(150));
+  bubbles[i].y = walker.y - (low ? random(40) : random(150));
   bubbles[i].r = 8 + random(16);
   bubbles[i].ph = random(64);
   bubbles[i].born = now;
@@ -11215,13 +11249,14 @@ void drawPmdActZ(PmdMon &m, uint8_t actId, int cx, int groundY, uint32_t t, bool
   uint8_t s = sBase;
   while (s > 2 && a.h * s > 250) s--;  // actions with a large frame (attack)
   uint32_t sc = (uint32_t)s * zoom100;                 // scale x100
-  if (zoom100 > 100 && a.h * sc > (uint32_t)maxPx * 100) sc = (uint32_t)maxPx * 100 / a.h;
+  if ((zoom100 > 100 || trackHomeInk) && a.h * sc > (uint32_t)maxPx * 100) sc = (uint32_t)maxPx * 100 / a.h;
   uint8_t fi = pmdFrameAt(a, t, loop);
   const uint8_t *fr = a.data + (uint32_t)fi * a.w * a.h;
   // anchor by the feet (a.base), not by canvas height: that way actions
   // with different padding (Hurt, Eat...) all end up at the same ground height
   int x0 = cx - (int)(a.w * sc / 200), y0 = groundY - (int)((a.base ? a.base : a.h) * sc / 100);
   // painted pixels per row, to find the head for a hat (see SprTop)
+  int first = a.w, last = -1, top = a.h, bottom = 0;
   uint8_t rowCnt[256];
   uint16_t rowSum[256];
   for (int r = 0; r < a.h; r++) {
@@ -11232,9 +11267,17 @@ void drawPmdActZ(PmdMon &m, uint8_t actId, int cx, int groundY, uint32_t t, bool
       uint8_t idx = row[c];
       if (idx == 0xFF) continue;
       rowCnt[r]++; rowSum[r] += c;
+      if (trackHomeInk) {
+        first = min(first,c); last = max(last,c);
+        top = min(top,r); bottom = r;
+      }
       int xa = x0 + (int)(c * sc / 100), xb = x0 + (int)((c + 1) * sc / 100);
       gfx->fillRect(xa, ya, xb - xa, yb - ya, sil ? INK_K : m.pal[idx]);
     }
+  }
+  if (trackHomeInk && last >= first) {
+    walker.ink = {x0 + int(first*sc/100), x0 + int((last+1)*sc/100),
+                  y0 + int(top*sc/100), y0 + int((bottom+1)*sc/100)};
   }
   // The head is the first row nearly as solid as the widest one: ear tips and
   // antennae are thin rows above it, and a hat on them floats in the air.
@@ -11262,13 +11305,15 @@ void drawPmdAct(uint8_t actId, int cx, int groundY, uint32_t t, bool loop, bool 
 void behNext() {
   uint32_t now = millis();
   beh.t0 = now;
-  if (behToy(now)) return;
+  walker.directed = false;
+  if (!pet.itinerary.away() && powerFxAllowed(gPowerLevel) && behToy(now)) return;
   int r = random(100);
-  if (r < 35 && (pmd.has(PMD_WALKL) || pmd.has(PMD_WALKR))) {
+  if (r < (powerFxAllowed(gPowerLevel) ? 35 : 12) && (pmd.has(PMD_WALKL) || pmd.has(PMD_WALKR))) {
     beh.mode = 1;  // walk
-    beh.targetX = pet.itinerary.away() ? 208 + random(51) : 180 + random(106);   // narrower: the creature is wider now
-    beh.until = now + 15000;
-  } else if (r < 60) {
+    const auto area = pet.itinerary.away() ? homeWalk::trip : homeWalk::home;
+    walker.go(area.left+random(area.right-area.left+1),area.top+random(PET_GROUND-area.top+1),area,false,now);
+    beh.until = now + 30000;
+  } else if (r < 60 && powerFxAllowed(gPowerLevel)) {
     // random gesture among the available ones
     // (Hop excluded: jumps too high; Sit excluded: looks backwards)
     static const uint8_t flair[] = { PMD_POSE, PMD_NOD, PMD_BREATH };
@@ -11302,10 +11347,7 @@ static void drawMegaAura(int cx, int ground, uint32_t now) {
 
 void drawPetPMD() {
   if (pet.atWork() && !pet.itinerary.away()) { drawAwaySign(); return; }
-  if (pet.itinerary.away()) {
-    beh.x = max(208.0f, min(258.0f, beh.x));
-    beh.targetX = max(208.0f, min(258.0f, beh.targetX));
-  }
+  walker.limit(pet.itinerary.away() ? homeWalk::trip : homeWalk::home);
   uint32_t now = millis();
 
   if (pet.evolving()) {
@@ -11318,38 +11360,49 @@ void drawPetPMD() {
   PetMood m = pet.mood();
   uint8_t act;
   bool loop = true;
+  if (beh.mode != 1) walker.directed = false;
   if (m == MOOD_SLEEPING && pmd.has(PMD_SLEEP)) {
     act = PMD_SLEEP;
+    walker.directed = false;
     beh.mode = 0;
   } else if (m == MOOD_EATING && pmd.has(PMD_EAT)) {
     act = PMD_EAT;
     beh.t0 = 0;
-  } else if (m == MOOD_SAD && pmd.has(PMD_HURT)) {
+  } else if (m == MOOD_SAD && !walker.directed && pmd.has(PMD_HURT)) {
     act = PMD_HURT;
   } else {
     // content: the planner decides (idle / walk / gesture)
-    if (hatAdjust) { beh.mode = 0; beh.until = now + 1000; }   // hold still for the hat
-    if (timeUp(now, beh.until)) behNext();
+    if (hatAdjust || pet.sleeping) {
+      beh.mode = 0;
+      walker.directed = false;
+      beh.until = now + 1000;
+    }
+    const bool paused = (holdingPartner && wasPressed) || confirmUntil || bathUntil;
+    if (!paused && timeUp(now, beh.until)) behNext();
     if (beh.mode == 1) {
-      float d = beh.targetX - beh.x;
-      if (fabsf(d) < 4) {
-        behNext();
-        act = PMD_IDLE;
-      } else {
-        beh.x += (d > 0 ? 3.0f : -3.0f);
-        act = (d > 0) ? PMD_WALKR : PMD_WALKL;
+      bool directed = walker.directed;
+      if (!paused && walker.step(now,!powerFxAllowed(gPowerLevel))) {
+        if (directed) ++walkArrivals;
+        beh.mode = 0;
+        beh.t0 = now;
+        beh.until = now + (powerFxAllowed(gPowerLevel) ? 1600 : 5000);
       }
+      act = beh.mode == 1 ? (walker.right ? PMD_WALKR : PMD_WALKL) : PMD_IDLE;
     } else {
-      act = (beh.mode == 2) ? beh.act : PMD_IDLE;
+      act = beh.mode == 2 ? beh.act : PMD_IDLE;
       loop = false;
     }
     if (!pmd.has(act)) act = PMD_IDLE;
   }
 
   drawAccBack();                       // a cape or wings go behind it (placed by the last frame)
-  if (pet.megaActive()) drawMegaAura((int)beh.x, PET_GROUND, now);
-  drawPmdActZ(pmd, act, (int)beh.x, PET_GROUND, now - beh.t0, loop || act == PMD_IDLE, false, 5,
-              PET_ZOOM, PET_MAX_PX);
+  if (pet.megaActive()) drawMegaAura(walker.x, walker.y, now);
+  if (walker.directed && beh.mode == 1)
+    gfx->drawCircle(walker.targetX,walker.targetY-5,4,UI_WHITE);
+  trackHomeInk = true;
+  drawPmdActZ(pmd, act, walker.x, walker.y, now - beh.t0, loop || act == PMD_IDLE, false, 5,
+              walker.zoom(), walker.cap());
+  trackHomeInk = false;
   drawHat(act);
   drawAccFront();
 
@@ -11574,10 +11627,10 @@ void petHeadAnchor(uint8_t actId, int &hx, int &hy) {
   if (s < 2) s = 2;
   if (s > 5) s = 5;
   while (s > 2 && a.h * s > 250) s--;
-  uint32_t sc = (uint32_t)s * PET_ZOOM;
-  if (a.h * sc > (uint32_t)PET_MAX_PX * 100) sc = (uint32_t)PET_MAX_PX * 100 / (a.h ? a.h : 1);
-  hx = (int)beh.x;
-  hy = PET_GROUND - (int)((a.base ? a.base : a.h) * sc / 100) + 6;
+  uint32_t sc = (uint32_t)s * walker.zoom();
+  if (a.h * sc > (uint32_t)walker.cap() * 100) sc = (uint32_t)walker.cap() * 100 / (a.h ? a.h : 1);
+  hx = walker.x;
+  hy = walker.y - (int)((a.base ? a.base : a.h) * sc / 100) + 6;
 }
 
 // Snoring: Zs drift up and to the right from the creature's head, growing as
@@ -11695,8 +11748,8 @@ void drawEatFood() {
     }
   }
   if (bites >= EAT_BITES) return;   // the last bite finished it
-  int cx = pmd.loaded ? (int)beh.x : CX;
-  const int S = 4, x0 = cx - 8 * S, y0 = PET_GROUND - 88 + jolt;
+  int cx = pmd.loaded ? walker.x : CX;
+  const int S = 4, x0 = cx - 8 * S, y0 = (pmd.loaded ? walker.y : PET_GROUND) - 88 + jolt;
   for (int r = 0; r < 16; r++)
     for (int c = 0; c < 16; c++) {
       char ch = ic[r][c];
@@ -13797,7 +13850,7 @@ void drawDecor() {
     int8_t d = k ? pet.slotR : pet.slotL;
     if (d < 0 || d >= DEC_COUNT) continue;
     int cx = k ? DECOR_RX : DECOR_LX;
-    bool near = !pet.sleeping && (k ? beh.x >= 276 : beh.x <= 190);
+    bool near = !pet.sleeping && (k ? walker.x >= 276 : walker.x <= 190);
     int bob = (Pet::isToy(d) && near) ? (int)(fabsf(sinf(now * 0.008f)) * 10) : 0;
     const char *const *m = SPR_DECOR[d];
     drawMap(m, 16, cx - 32, PET_GROUND - (mapBottomRow(m) + 1) * 4 - bob, 4, false);
@@ -13811,7 +13864,7 @@ bool behToy(uint32_t now) {
   bool l = Pet::isToy(pet.slotL), r = Pet::isToy(pet.slotR);
   bool goLeft = l && (!r || random(2) == 0);
   beh.mode = 1;
-  beh.targetX = goLeft ? 182 : 284;
+  walker.go(goLeft ? 182 : 284, PET_GROUND, homeWalk::home, false, now);
   beh.until = now + 15000;
   return true;
 }
@@ -14667,8 +14720,8 @@ void drawShine() {
   uint32_t now = millis();
   for (int k = 0; k < 6; k++) {
     if (((now / 180) + k) % 3 == 0) continue;  // twinkle
-    int sx = (int)beh.x + (int)(cosf(k * 1.05f + now * 0.0015f) * 70);
-    int sy = PET_GROUND - 90 + (int)(sinf(k * 1.05f + now * 0.0015f) * 60);
+    int sx = walker.x + (int)(cosf(k * 1.05f + now * 0.0015f) * 70);
+    int sy = walker.y - 90 + (int)(sinf(k * 1.05f + now * 0.0015f) * 60);
     gfx->fillRect(sx - 1, sy - 5, 3, 11, UI_WHITE);
     gfx->fillRect(sx - 5, sy - 1, 11, 3, UI_WHITE);
   }
@@ -14678,7 +14731,7 @@ void drawShine() {
 void drawBathDuck() {
   if (!bathUntil || bathKind != 1 || !pet.ownsDecor(DEC_DUCK)) return;
   int bob = (int)(sinf(millis() * 0.006f) * 4);
-  drawMap(SPR_DEC_DUCK, 16, (int)beh.x + 40, PET_GROUND - 60 + bob, 3, false);
+  drawMap(SPR_DEC_DUCK, 16, walker.x + 40, walker.y - 60 + bob, 3, false);
 }
 
 // ===========================================================================
@@ -19145,7 +19198,7 @@ static void accDraw(int8_t a, float down) {
   if (a < 0 || a >= ACC_COUNT || !gSprTop.ok || pet.isEgg()) return;
   const char *const *m = SPR_ACC[a];
   int hs = gSprTop.sc >= 300 ? 4 : 3;
-  int body = PET_GROUND - gSprTop.y;
+  int body = (shopOpen ? PET_GROUND : walker.y) - gSprTop.y;
   int cy = gSprTop.y + (int)(body * down);
   drawMap(m, 16, gSprTop.x - 8 * hs, cy - 8 * hs, hs, false);
 }

@@ -40,7 +40,7 @@ fi
 FLAGS=("${CXXFLAGS_COMMON[@]}" -DCARE_PACE_DEFAULT=0)
 
 # these drive setup()/loop()/render(), so they need the sketch itself
-needs_sketch() { case "$1" in networks_test|gifts_test|growth_test|passport_test|games46_test|hp_test|trip_test|wild_test|stepgoal_test|hardening_test|arena_test|powerloss_test|tilt_test|response_test|touchassist_test|touch_test|flush_test|joy_test|anim_test|swipe_test|lan_test|console_test|hit_test|starter_test|release_test|volume_test|night_test|cellnames_test) return 0;; *) return 1;; esac; }
+needs_sketch() { case "$1" in walk_test|networks_test|gifts_test|growth_test|passport_test|games46_test|hp_test|trip_test|wild_test|stepgoal_test|hardening_test|arena_test|powerloss_test|tilt_test|response_test|touchassist_test|touch_test|flush_test|joy_test|anim_test|swipe_test|lan_test|console_test|hit_test|starter_test|release_test|volume_test|night_test|cellnames_test) return 0;; *) return 1;; esac; }
 
 # Standalone tests do not require game or Arduino stubs.
 standalone() { case "$1" in font_test|synth_test|cry_test|powersave_test|gpsclock_test|sdwrite_test) return 0;; *) return 1;; esac; }
