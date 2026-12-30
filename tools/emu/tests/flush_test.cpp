@@ -1,7 +1,4 @@
-// Every screen must flush, or the panel freezes on the previous frame.
-// Headless screenshots CANNOT catch this: shotMode reads gfx->buffer()
-// directly and never looks at frameReady, which is exactly how the training
-// submenu shipped frozen.
+// Check the actual panel transfer, including overlays drawn after the scene.
 #include "Arduino.h"
 #include "Arduino_GFX_Library.h"
 #include "Preferences.h"
@@ -9,6 +6,7 @@
 #include "party.h"
 #include "weather.h"
 #include "i18n.h"
+#include "battle_hall.h"
 #include <cstdio>
 #include <cstring>
 uint32_t g_seed=7; FakeSerial Serial; FakeESP ESP; FakeWire Wire;
@@ -39,9 +37,13 @@ static void clearAll(){
   partyDetail=boxDetail=0;
 }
 static void check(const char *name){
+  std::vector<uint16_t> panel;
+  gfx->panelSnapshot = &panel;
   gfx->frameReady = false;
   render();
+  gfx->panelSnapshot = nullptr;
   if (!gfx->frameReady) { printf("FAIL  %-12s never flushed -- the panel would freeze\n", name); bad++; }
+  else if (panel != gfx->fb) { printf("FAIL  %s changed after flush\n", name); bad++; }
   else printf("PASS  %-12s flushes\n", name);
 }
 
@@ -67,6 +69,29 @@ int main(){
   clearAll(); check("main");
   extern uint8_t weatherPage;
   void onTap(int16_t,int16_t); void onSwipe(int); void onSwipeV(int);
+  onSwipe(-1);
+  if (hall::page != hall::Menu) ++bad;
+  check("battle menu");
+  const struct { hall::Page page; const char *name; } rooms[] = {
+    {hall::Practice,"practice"}, {hall::Trainers,"trainers"}, {hall::Tower,"tower"},
+    {hall::Cup,"cup"}, {hall::Streak,"streak"}, {hall::Encounter,"encounter"}
+  };
+  for (auto room : rooms) {
+    hall::enter(room.page);
+    check(room.name);
+    if (hall::page != room.page) ++bad;
+  }
+  onTap(233,380);
+  if (hall::page != hall::Closed) ++bad;
+  check("back home");
+  extern uint8_t placeScene;
+  hall::until = millis() + 20000;
+  placeScene = 1; check("park");
+  placeScene = 8; check("adventure");
+  placeScene = 10; check("beach");
+  hall::until = 0;
+  placeScene = 5; check("school");
+  placeScene = 0;
   const int wxX = Arduino_Canvas::BAND ? 112 : 379;
   onTap(wxX,153);
   check("weather offline");

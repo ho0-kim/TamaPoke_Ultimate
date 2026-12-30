@@ -77,7 +77,15 @@ public:
   }
 
   bool begin(uint32_t = 0) { return true; }
-  void flush() { frameReady = true; if (frameDone) { topPrep = botPrep = false; frameDone = false; } viewEnd(); bandPrep(); frameDone = true; }
+  std::vector<uint16_t> *panelSnapshot = nullptr;
+  void flush() {
+    if (frameDone) { topPrep = botPrep = false; frameDone = false; }
+    viewEnd();
+    bandPrep();
+    frameDone = true;
+    if (panelSnapshot) *panelSnapshot = fb;
+    frameReady = true;
+  }
   const uint16_t *buffer() const { return fb.data() + (size_t)BAND * _w; }
   uint16_t *getFramebuffer() { return fb.data() + (size_t)BAND * _w; }   // as on the real Arduino_Canvas
   void drawPixel(int x, int y, uint16_t c) { px(x, y, c); }

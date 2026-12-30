@@ -248,6 +248,7 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   if (!strcmp(screen, "starter")) onTap(233, 108 + 30);        // KANTO
   if (!strcmp(screen, "starterj")) onTap(233, 108 + 72 + 30);  // JOHTO
   for (int i = 0; i < 2; i++) loop();          // pick up the sprite for the new species
+  while (pet.hasLearnOffer()) pet.declineLearn();
   // Hatching can unlock a level medal during the two sprite-loading ticks.
   // Keep it out of the main and sleep previews without changing the save.
   if ((!strcmp(screen, "main") || !strcmp(screen, "sleep")) && pet.showMedal()) {
@@ -483,7 +484,14 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   extern bool photoPending;
   photoPending = false;
   fpToastUntil = 0;
+  std::vector<uint16_t> panel;
+  gfx->panelSnapshot = &panel;
   render();
+  gfx->panelSnapshot = nullptr;
+  if (panel != gfx->fb) {
+    fprintf(stderr, "%s: screen changed without a final flush\n", screen);
+    return 1;
+  }
   writePPM(out);
   return 0;
 }
