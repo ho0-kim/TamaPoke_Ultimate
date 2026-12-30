@@ -36,7 +36,7 @@ def main():
         for index, lang in enumerate([key.lower() for key in LANGS_BY_ID]):
             directory = ROOT / 'web/screens' / lang
             directory.mkdir(parents=True, exist_ok=True)
-            for shot in ('main starter progress bath menu train passport dig guide gallery journey journeyshort journeyhome journeyquest journeymap journeycard evobag evotool '
+            for shot in ('main biome0 starter progress bath menu train passport dig guide gallery journey journeyshort journeyhome journeyquest journeymap journeycard evobag evotool '
                          'btlmenu btlmoves galar moves clock0 partyfull wallet gifts outings evolution experience stadium battles encounter practice tower cup trainers pick order ordered btlswitch').split():
                 save = Path(tmp) / f'{lang}-{shot}.nvs'
                 subprocess.run(['tools/emu/tamapoke-emu', '--save', save, '--lang', str(index),

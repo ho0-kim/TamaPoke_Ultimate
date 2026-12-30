@@ -257,6 +257,19 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   }
   cardOpen = galleryOpen = clockOpen = kbOpen = false;
   menuOpen = partyOpen = partyPick = trainOpen = movePickOpen = false;
+  if (!strncmp(screen,"biome",5) && screen[5]>='0' && screen[5]<='6')
+    pet.sceneryPick = screen[5]-'0';
+  if (!strncmp(screen,"walk",4)) {
+    extern void emuSetMillis(uint32_t);
+    pet.sceneryPick = 0;
+    render();
+    onTap(132,157);
+    const int n = atoi(screen+4);
+    for (int i=0; i<n && i<32; ++i) {
+      emuSetMillis(millis()+100);
+      render();
+    }
+  }
   if (!strcmp(screen,"evobag") || !strcmp(screen,"evotool")) {
     extern bool bagOpen;
     extern int8_t bagCat;
