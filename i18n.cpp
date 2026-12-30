@@ -54,29 +54,29 @@ struct GymLabels {
 };
 static const GymLabels gymLabels[LANG_COUNT][2] = {
   /* ES */ {
-    {{nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, "Roxy", "Paul", "Berto", nullptr, "Lionel"},
-     {nullptr, nullptr, "Ciudad Pistón", nullptr, nullptr, "Ciudad Auriga", "Pueblo Puntera", "Ciudad Artejo"}},
-    {{nullptr, "Brais", "e-Nigma", nullptr, "Laureano", nullptr, nullptr, nullptr, "Cayena", "Pola", "Laureano", "Hesperio", "Ságita"},
-     {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr}},
+    {{"Percy", "Cathy", "Naboru", "Judith", "Sally", "Morris", "Nerio", "Roy", "Roxy", "Paul", "Berto", "Alistair", "Lionel"},
+     {"Pueblo Hoyuelo", "Pueblo Amura", "Ciudad Pistón", "Pueblo Ladera", "Pueblo Plié", "Pueblo Auriga", "Pueblo Crampón", "Ciudad Artejo"}},
+    {{"Araceli", "Brais", "e-Nigma", "Fuco", "Laureano", "Lima", "Tuli", "Grusha", "Cayena", "Pola", "Laureano", "Hesperio", "Ságita"},
+     {"Pueblo Pirotín", "Pueblo Altamía", "Ciudad Leudal", "Ciudad Cántara", "Pueblo Mestura", "Pueblo Hozkailu", "Pueblo Alforno", "Sierra Napada"}},
   },
   /* EN */ {},
   /* FR */ {
-    {{nullptr, nullptr, nullptr, "Faïza", nullptr, nullptr, "Peterson", nullptr, "Rosemary", "Nabil", "Travis", nullptr, "Tarak"},
-     {nullptr, nullptr, "Motorby", nullptr, nullptr, nullptr, nullptr, "Old Smoke"}},
-    {{nullptr, nullptr, "Mashynn", nullptr, "Okuba", nullptr, nullptr, nullptr, nullptr, nullptr, "Okuba", nullptr, "Alisma"},
-     {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr}},
+    {{"Percy", "Donna", "Kabu", "Faïza", "Sally", "Chaz", "Peterson", "Roy", "Rosemary", "Nabil", "Travis", "Alistair", "Tarak"},
+     {"Greenbury", "Skifford", "Motorby", "Old Chister", "Corrifey", "Ludester", "Smashings", "Kickenham"}},
+    {{"Éra", "Colza", "Mashynn", "Kombu", "Okuba", "Laïm", "Tully", "Grusha", "Cayenn", "Popi", "Okuba", "Hassa", "Alisma"},
+     {"Sevaro", "Cuencia", "Levalendura", "Jarramanca", "Mezclamora", "Frigao", "Alforneira", "Mont Nappé"}},
   },
   /* DE */ {
-    {{"Yarro", "Kate", nullptr, "Saida", "Papella", "Mac", "Nezz", nullptr, "Mary", nullptr, "Betys", "Nio", "Delion"},
-     {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr}},
-    {{nullptr, nullptr, "Enigmara", nullptr, "Aoki", nullptr, nullptr, nullptr, nullptr, nullptr, "Aoki", nullptr, nullptr},
-     {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr}},
+    {{"Yarro", "Kate", "Kabu", "Saida", "Papella", "Mac", "Nezz", "Roy", "Mary", "Hop", "Betys", "Nio", "Delion"},
+     {"Turffield", "Keelton", "Engine City", "Passbeck", "Fairballey", "Circhester", "Spikeford", "Claw City"}},
+    {{"Ronah", "Colzo", "Enigmara", "Kombu", "Aoki", "Etta", "Tulia", "Grusha", "Cay", "Poppy", "Aoki", "Sinius", "Sagaria"},
+     {"Moldrid", "Bolardin", "Fermanca City", "Garrafosa City", "Mesclarra", "Frigomonta", "Asarilla", "Montanata"}},
   },
   /* IT */ {
-    {{nullptr, "Azzurra", nullptr, nullptr, nullptr, nullptr, "Ginepro", nullptr, "Mary", nullptr, "Beet", "Onion", "Dandel"},
-     {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr}},
-    {{nullptr, nullptr, "Kissara", nullptr, "Ubaldo", nullptr, nullptr, nullptr, nullptr, nullptr, "Ubaldo", nullptr, nullptr},
-     {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr}},
+    {{"Yarrow", "Azzurra", "Kabu", "Fabia", "Poppy", "Milo", "Ginepro", "Laburno", "Mary", "Hop", "Beet", "Onion", "Dandel"},
+     {"Turffield", "Keelford", "Steamington", "Latermore", "Piquedilly", "Circhester", "Spikeville", "Knuckleburgh"}},
+    {{"Aceria", "Brassius", "Kissara", "Algaro", "Ubaldo", "Lima", "Tulipa", "Grusha", "Capsi", "Verina", "Ubaldo", "Oranzio", "Alisma"},
+     {"Moldulcia", "Los Tazones", "Leudapoli", "Garrafopoli", "Mesturia", "Neveria", "Las Brasas", "Sierra Napada"}},
   },
   /* PT */ {},
   /* ZH */ {
@@ -99,38 +99,167 @@ static const GymLabels gymLabels[LANG_COUNT][2] = {
   },
 };
 
-static const GymLabels japaneseGyms[] = {
-  {{"タケシ", "カスミ", "マチス", "エリカ", "キョウ", "ナツメ", "カツラ", "サカキ", "カンナ", "シバ", "キクコ", "ワタル", "ライバル"},
-   {"ニビシティ", "ハナダシティ", "クチバシティ", "タマムシシティ", "セキチクシティ", "ヤマブキシティ", "グレンタウン", "トキワシティ"}},
-  {{"ハヤト", "ツクシ", "アカネ", "マツバ", "シジマ", "ミカン", "ヤナギ", "イブキ", "イツキ", "キョウ", "シバ", "カリン", "ワタル"},
-   {"キキョウシティ", "ヒワダタウン", "コガネシティ", "エンジュシティ", "タンバシティ", "アサギシティ", "チョウジタウン", "フスベシティ"}},
-  {{"ツツジ", "トウキ", "テッセン", "アスナ", "センリ", "ナギ", "フウ", "アダン", "カゲツ", "フヨウ", "プリム", "ゲンジ", "ミクリ"},
-   {"カナズミシティ", "ムロタウン", "キンセツシティ", "フエンタウン", "トウカシティ", "ヒワマキシティ", "トクサネシティ", "ルネシティ"}},
-  {{"ヒョウタ", "ナタネ", "メリッサ", "スモモ", "マキシ", "トウガン", "スズナ", "デンジ", "リョウ", "キクノ", "オーバ", "ゴヨウ", "シロナ"},
-   {"クロガネシティ", "ハクタイシティ", "ヨスガシティ", "トバリシティ", "ノモセシティ", "ミオシティ", "キッサキシティ", "ナギサシティ"}},
-  {{"チェレン", "ホミカ", "アーティ", "カミツレ", "ヤーコン", "フウロ", "シャガ", "シズイ", "シキミ", "ギーマ", "カトレア", "レンブ", "アイリス"},
-   {"ヒオウギシティ", "タチワキシティ", "ヒウンシティ", "ライモンシティ", "ホドモエシティ", "フキヨセシティ", "ソウリュウシティ", "セイガイハシティ"}},
-  {{"ビオラ", "ザクロ", "コルニ", "フクジ", "シトロン", "マーシュ", "ゴジカ", "ウルップ", "パキラ", "ズミ", "ガンピ", "ドラセナ", "カルネ"},
-   {"ハクダンシティ", "ショウヨウシティ", "シャラシティ", "ヒヨクシティ", "ミアレシティ", "クノエシティ", "ヒャッコクシティ", "エイセツシティ"}},
-  {{"イリマ", "スイレン", "カキ", "マオ", "マーマネ", "マツリカ", "クチナシ", "ハプウ", "ハラ", "ライチ", "アセロラ", "カヒリ", "ククイ"},
-   {"メレメレ島", "アーカラ島", "アーカラ島", "アーカラ島", "ウラウラ島", "ポニ島", "ウラウラ島", "ポニ島"}},
+static const GymLabels legacyGyms[LANG_COUNT][7] = {
+  {  // es
+    {{"Brock", "Misty", "Teniente Surge", "Erika", "Koga", "Sabrina", "Blaine", "Giovanni", "Lorelei", "Bruno", "Agatha", "Lance", "Rival"},
+     {"Ciudad Plateada", "Ciudad Celeste", "Ciudad Carmín", "Ciudad Azulona", "Ciudad Fucsia", "Ciudad Azafrán", "Isla Canela", "Ciudad Verde"}},
+    {{"Pegaso", "Antón", "Blanca", "Morti", "Aníbal", "Yasmina", "Fredo", "Débora", "Mento", "Koga", "Bruno", "Karen", "Lance"},
+     {"Ciudad Malva", "Pueblo Azalea", "Ciudad Trigal", "Ciudad Iris", "Ciudad Orquídea", "Ciudad Olivo", "Pueblo Caoba", "Ciudad Endrino"}},
+    {{"Petra", "Marcial", "Erico", "Candela", "Norman", "Alana", "Vito", "Galano", "Sixto", "Fátima", "Nívea", "Dracón", "Plubio"},
+     {"Ciudad Férrica", "Pueblo Azuliza", "Ciudad Malvalona", "Pueblo Lavacalda", "Ciudad Petalia", "Ciudad Arborada", "Ciudad Algaria", "Arrecípolis"}},
+    {{"Roco", "Gardenia", "Fantina", "Brega", "Mananti", "Acero", "Inverna", "Lectro", "Alecrán", "Gaia", "Fausto", "Delos", "Cintia"},
+     {"Ciudad Pirita", "Ciudad Vetusta", "Ciudad Corazón", "Ciudad Rocavelo", "Ciudad Pradera", "Ciudad Canal", "Ciudad Puntaneva", "Ciudad Marina"}},
+    {{"Cheren", "Hiedra", "Camus", "Camila", "Yakón", "Gerania", "Lirio", "Ciprián", "Anís", "Aza", "Catleya", "Lotto", "Iris"},
+     {"Ciudad Engobe", "Ciudad Hormigón", "Ciudad Porcelana", "Ciudad Mayólica", "Ciudad Fayenza", "Ciudad Loza", "Ciudad Caolín", "Ciudad Marga"}},
+    {{"Violeta", "Lino", "Corelia", "Amaro", "Lem", "Valeria", "Ástrid", "Édel", "Malva", "Narciso", "Tileo", "Drácena", "Dianta"},
+     {"Ciudad Novarte", "Ciudad Relieve", "Ciudad Yantra", "Ciudad Témpera", "Ciudad Luminalia", "Ciudad Romantis", "Ciudad Fluxus", "Ciudad Fractal"}},
+    {{"Liam", "Nereida", "Kiawe", "Lulú", "Sophocles", "Rika", "Nanu", "Hapu", "Kaudan", "Olivia", "Zarala", "Kahili", "Profesor Kukui"},
+     {"Isla Melemele", "Isla Akala", "Isla Akala", "Isla Akala", "Isla Ula'ula", "Isla Poni", "Isla Ula'ula", "Isla Poni"}},
+  },
+  {  // en
+    {{"Brock", "Misty", "Lt. Surge", "Erika", "Koga", "Sabrina", "Blaine", "Giovanni", "Lorelei", "Bruno", "Agatha", "Lance", "Rival"},
+     {"Pewter City", "Cerulean City", "Vermilion City", "Celadon City", "Fuchsia City", "Saffron City", "Cinnabar Island", "Viridian City"}},
+    {{"Falkner", "Bugsy", "Whitney", "Morty", "Chuck", "Jasmine", "Pryce", "Clair", "Will", "Koga", "Bruno", "Karen", "Lance"},
+     {"Violet City", "Azalea Town", "Goldenrod City", "Ecruteak City", "Cianwood City", "Olivine City", "Mahogany Town", "Blackthorn City"}},
+    {{"Roxanne", "Brawly", "Wattson", "Flannery", "Norman", "Winona", "Tate", "Juan", "Sidney", "Phoebe", "Glacia", "Drake", "Wallace"},
+     {"Rustboro City", "Dewford Town", "Mauville City", "Lavaridge Town", "Petalburg City", "Fortree City", "Mossdeep City", "Sootopolis City"}},
+    {{"Roark", "Gardenia", "Fantina", "Maylene", "Crasher Wake", "Byron", "Candice", "Volkner", "Aaron", "Bertha", "Flint", "Lucian", "Cynthia"},
+     {"Oreburgh City", "Eterna City", "Hearthome City", "Veilstone City", "Pastoria City", "Canalave City", "Snowpoint City", "Sunyshore City"}},
+    {{"Cheren", "Roxie", "Burgh", "Elesa", "Clay", "Skyla", "Drayden", "Marlon", "Shauntal", "Grimsley", "Caitlin", "Marshal", "Iris"},
+     {"Aspertia City", "Virbank City", "Castelia City", "Nimbasa City", "Driftveil City", "Mistralton City", "Opelucid City", "Humilau City"}},
+    {{"Viola", "Grant", "Korrina", "Ramos", "Clemont", "Valerie", "Olympia", "Wulfric", "Malva", "Siebold", "Wikstrom", "Drasna", "Diantha"},
+     {"Santalune City", "Cyllage City", "Shalour City", "Coumarine City", "Lumiose City", "Laverre City", "Anistar City", "Snowbelle City"}},
+    {{"Ilima", "Lana", "Kiawe", "Mallow", "Sophocles", "Mina", "Nanu", "Hapu", "Hala", "Olivia", "Acerola", "Kahili", "Professor Kukui"},
+     {"Melemele Island", "Akala Island", "Akala Island", "Akala Island", "Ula'ula Island", "Poni Island", "Ula'ula Island", "Poni Island"}},
+  },
+  {  // fr
+    {{"Pierre", "Ondine", "Major Bob", "Erika", "Koga", "Morgane", "Auguste", "Giovanni", "Olga", "Aldo", "Agatha", "Peter", "Rival"},
+     {"Argenta", "Azuria", "Carmin sur Mer", "Céladopole", "Parmanie", "Safrania", "Cramois'Ile", "Jadielle"}},
+    {{"Albert", "Hector", "Blanche", "Mortimer", "Chuck", "Jasmine", "Frédo", "Sandra", "Clément", "Koga", "Aldo", "Marion", "Peter"},
+     {"Mauville", "Ecorcia", "Doublonville", "Rosalia", "Irisia", "Oliville", "Acajou", "Ebènelle"}},
+    {{"Roxanne", "Bastien", "Voltère", "Adriane", "Norman", "Alizée", "Lévy", "Juan", "Damien", "Spectra", "Glacia", "Aragon", "Marc"},
+     {"Mérouville", "Myokara", "Lavandia", "Vermilava", "Clémenti-Ville", "Cimetronelle", "Algatia", "Atalanopolis"}},
+    {{"Pierrick", "Flo", "Kiméra", "Mélina", "Lovis", "Charles", "Gladys", "Tanguy", "Aaron", "Terry", "Adrien", "Lucio", "Cynthia"},
+     {"Charbourg", "Vestigion", "Unionpolis", "Voilaroc", "Verchamps", "Joliberges", "Frimapic", "Rivamar"}},
+    {{"Tcheren", "Strykna", "Artie", "Inezia", "Bardane", "Carolina", "Watson", "Amana", "Anis", "Pieris", "Percila", "Kunz", "Iris"},
+     {"Pavonnay", "Ondes-sur-Mer", "Volucité", "Méanville", "Port Yoneuve", "Parsemille", "Janusia", "Papeloa"}},
+    {{"Violette", "Lino", "Cornélia", "Amaro", "Lem", "Valériane", "Astera", "Urup", "Malva", "Narcisse", "Thyméo", "Dracéna", "Dianthéa"},
+     {"Neuvartault", "Relifac-le-Haut", "Yantreizh", "Port Tempères", "Illumis", "Romant-sous-Bois", "Flusselles", "Auffrac-les-Congères"}},
+    {{"Ilima", "Néphie", "Kiawe", "Barbara", "Sophocles", "Oléa", "Nanu", "Hapu", "Pectorius", "Olivia", "Acerola", "Kahili", "Professeur Euphorbe"},
+     {"Île Melemele", "Île Akala", "Île Akala", "Île Akala", "Île Ula'ula", "Île Poni", "Île Ula'ula", "Île Poni"}},
+  },
+  {  // de
+    {{"Rocko", "Misty", "Major Bob", "Erika", "Koga", "Sabrina", "Pyro", "Giovanni", "Lorelei", "Bruno", "Agathe", "Siegfried", "Rivale"},
+     {"Marmoria City", "Azuria City", "Orania City", "Prismania City", "Fuchsania City", "Saffronia City", "Zinnoberinsel", "Vertania City"}},
+    {{"Falk", "Kai", "Bianka", "Jens", "Hartwig", "Jasmin", "Norbert", "Sandra", "Willi", "Koga", "Bruno", "Melanie", "Siegfried"},
+     {"Viola City", "Azalea City", "Dukatia City", "Teak City", "Anemonia City", "Oliviana City", "Mahagonia City", "Ebenholz City"}},
+    {{"Felizia", "Kamillo", "Walter", "Flavia", "Norman", "Wibke", "Ben", "Juan", "Ulrich", "Antonia", "Frosina", "Dragan", "Wassili"},
+     {"Metarost City", "Faustauhaven", "Malvenfroh City", "Bad Lavastadt", "Blütenburg City", "Baumhausen City", "Moosbach City", "Xeneroville"}},
+    {{"Veit", "Silvana", "Lamina", "Hilda", "Wellenbrecher Marinus", "Adam", "Frida", "Volkner", "Herbaro", "Teresa", "Ignaz", "Lucian", "Cynthia"},
+     {"Erzelingen", "Ewigenau", "Herzhofen", "Schleiede", "Weideburg", "Fleetburg", "Blizzach", "Sonnewik"}},
+    {{"Cheren", "Mica", "Artie", "Kamilla", "Turner", "Géraldine", "Lysander", "Benson", "Anissa", "Astor", "Kattlea", "Eugen", "Lilia"},
+     {"Eventura City", "Vapydro City", "Stratos City", "Rayono City", "Marea City", "Panaero City", "Twindrake City", "Abidaya City"}},
+    {{"Viola", "Lino", "Connie", "Amaro", "Citro", "Valerie", "Astrid", "Galantho", "Pachira", "Narcisse", "Thymelot", "Dracena", "Diantha"},
+     {"Nouvaria City", "Relievera City", "Yantara City", "Tempera City", "Illumina City", "Romantia City", "Fluxia City", "Fractalia City"}},
+    {{"Ilima", "Lana", "Kiawe", "Mallow", "Sophocles", "Matsurika", "Nanu", "Hapu", "Hala", "Olivia", "Acerola", "Kahili", "Professor Kukui"},
+     {"Melemele", "Akala", "Akala", "Akala", "Ula'ula", "Poni", "Ula'ula", "Poni"}},
+  },
+  {  // it
+    {{"Brock", "Misty", "Lt. Surge", "Erika", "Koga", "Sabrina", "Blaine", "Giovanni", "Lorelei", "Bruno", "Agatha", "Lance", "Rivale"},
+     {"Plumbeopoli", "Celestopoli", "Aranciopoli", "Azzurropoli", "Fucsiapoli", "Zafferanopoli", "Isola Cannella", "Smeraldopoli"}},
+    {{"Valerio", "Raffaello", "Chiara", "Angelo", "Furio", "Jasmine", "Alfredo", "Sandra", "Pino", "Koga", "Bruno", "Karen", "Lance"},
+     {"Violapoli", "Azalina", "Fiordoropoli", "Amarantopoli", "Fiorlisopoli", "Olivinopoli", "Mogania", "Ebanopoli"}},
+    {{"Petra", "Rudi", "Walter", "Fiammetta", "Norman", "Winona", "Tell", "Rodolfo", "Fosco", "Ester", "Frida", "Drake", "Adriano"},
+     {"Ferrugipoli", "Bluruvia", "Ciclamipoli", "Cuordilava", "Petalipoli", "Forestopoli", "Verdeazzupoli", "Ceneride"}},
+    {{"Pedro", "Gardenia", "Fannie", "Marzia", "Omar", "Ferruccio", "Bianca", "Corrado", "Aaron", "Bertha", "Vulcano", "Luciano", "Camilla"},
+     {"Mineropoli", "Evopoli", "Cuoripoli", "Rupepoli", "Pratopoli", "Canalipoli", "Nevepoli", "Arenipoli"}},
+    {{"Komor", "Velia", "Artemisio", "Camelia", "Rafan", "Anemone", "Aristide", "Ciprian", "Antemia", "Mirton", "Catlina", "Marzio", "Iris"},
+     {"Alisopoli", "Zondopoli", "Austropoli", "Sciroccopoli", "Libecciopoli", "Ponentopoli", "Boreduopoli", "Grecalopoli"}},
+    {{"Violetta", "Lino", "Ornella", "Amur", "Lem", "Valérie", "Astra", "Edel", "Malva", "Narciso", "Timeus", "Drastida", "Diantha"},
+     {"Novartopoli", "Altoripoli", "Yantaropoli", "Temperopoli", "Luminopoli", "Romantopoli", "Fluxopoli", "Fractalopoli"}},
+    {{"Ilima", "Lana", "Kiawe", "Mallow", "Sophocles", "Rika", "Nanu", "Hapu", "Hala", "Olivia", "Acerola", "Kahili", "Professor Kukui"},
+     {"Isola Melemele", "Isola Akala", "Isola Akala", "Isola Akala", "Isola Ula'ula", "Isola Poni", "Isola Ula'ula", "Isola Poni"}},
+  },
+  {  // pt
+    {{"Brock", "Misty", "Lt. Surge", "Erika", "Koga", "Sabrina", "Blaine", "Giovanni", "Lorelei", "Bruno", "Agatha", "Lance", "Rival"},
+     {"Pewter City", "Cerulean City", "Vermilion City", "Celadon City", "Fuchsia City", "Saffron City", "Cinnabar Island", "Viridian City"}},
+    {{"Falkner", "Bugsy", "Whitney", "Morty", "Chuck", "Jasmine", "Pryce", "Clair", "Will", "Koga", "Bruno", "Karen", "Lance"},
+     {"Violet City", "Azalea Town", "Goldenrod City", "Ecruteak City", "Cianwood City", "Olivine City", "Mahogany Town", "Blackthorn City"}},
+    {{"Roxanne", "Brawly", "Wattson", "Flannery", "Norman", "Winona", "Tate", "Juan", "Sidney", "Phoebe", "Glacia", "Drake", "Wallace"},
+     {"Rustboro City", "Dewford Town", "Mauville City", "Lavaridge Town", "Petalburg City", "Fortree City", "Mossdeep City", "Sootopolis City"}},
+    {{"Roark", "Gardenia", "Fantina", "Maylene", "Crasher Wake", "Byron", "Candice", "Volkner", "Aaron", "Bertha", "Flint", "Lucian", "Cynthia"},
+     {"Oreburgh City", "Eterna City", "Hearthome City", "Veilstone City", "Pastoria City", "Canalave City", "Snowpoint City", "Sunyshore City"}},
+    {{"Cheren", "Roxie", "Burgh", "Elesa", "Clay", "Skyla", "Drayden", "Marlon", "Shauntal", "Grimsley", "Caitlin", "Marshal", "Iris"},
+     {"Aspertia", "Virbank", "Castelia", "Nimbasa", "Driftveil", "Mistralton", "Opelucid", "Humilau"}},
+    {{"Viola", "Grant", "Korrina", "Ramos", "Clemont", "Valerie", "Olympia", "Wulfric", "Malva", "Siebold", "Wikstrom", "Drasna", "Diantha"},
+     {"Santalune City", "Cyllage City", "Shalour City", "Coumarine City", "Lumiose City", "Laverre City", "Anistar City", "Snowbelle City"}},
+    {{"Ilima", "Lana", "Kiawe", "Mallow", "Sophocles", "Mina", "Nanu", "Hapu", "Hala", "Olivia", "Acerola", "Kahili", "Professor Kukui"},
+     {"Ilha Melemele", "Ilha Akala", "Ilha Akala", "Ilha Akala", "Ilha Ula'ula", "Ilha Poni", "Ilha Ula'ula", "Ilha Poni"}},
+  },
+  {  // zh
+    {{"小刚", "小霞", "马志士", "莉佳", "阿桔", "娜姿", "夏伯", "坂木", "科拿", "希巴", "菊子", "阿渡", "劲敌"},
+     {"深灰市", "华蓝市", "枯叶市", "玉虹市", "浅红市", "金黄市", "红莲镇", "常青市"}},
+    {{"阿速", "阿笔", "小茜", "松叶", "阿四", "阿蜜", "柳伯", "小椿", "一树", "阿桔", "希巴", "梨花", "阿渡"},
+     {"桔梗市", "桧皮镇", "满金市", "缘朱市", "湛蓝市", "浅葱市", "卡吉镇", "烟墨市"}},
+    {{"杜娟", "藤树", "铁旋", "亚莎", "千里", "娜琪", "小枫", "亚当", "花月", "芙蓉", "波妮", "源治", "米可利"},
+     {"卡那兹市", "武斗镇", "紫堇市", "釜炎镇", "橙华市", "茵郁市", "绿岭市", "琉璃市"}},
+    {{"瓢太", "菜种", "梅丽莎", "阿李", "吉宪", "东瓜", "小菘", "电次", "阿柳", "菊野", "大叶", "悟松", "竹兰"},
+     {"黑金市", "百代市", "家缘市", "帷幕市", "野原市", "水脉市", "雪峰市", "滨海市"}},
+    {{"黑连", "霍米加", "亚堤", "小菊儿", "菊老大", "风露", "夏卡", "西子伊", "婉龙", "越橘", "嘉德丽雅", "连武", "艾莉丝"},
+     {"桧扇市", "立涌市", "飞云市", "雷文市", "帆巴市", "吹寄市", "双龙市", "青海波市"}},
+    {{"紫罗兰", "查克洛", "可尔妮", "福爷", "希特隆", "玛绣", "葛吉花", "得抚", "帕琦拉", "志米", "雁铠", "朵拉塞娜", "卡露妮"},
+     {"白檀市", "遥香市", "娑罗市", "比翼市", "密阿雷市", "香薰市", "百刻市", "映雪市"}},
+    {{"伊利马", "水莲", "卡奇", "玛奥", "马玛内", "茉莉", "默丹", "哈普乌", "哈拉", "丽姿", "阿塞萝拉", "卡希丽", "库库伊博士"},
+     {"美乐美乐岛", "阿卡拉岛", "阿卡拉岛", "阿卡拉岛", "乌拉乌拉岛", "波尼岛", "乌拉乌拉岛", "波尼岛"}},
+  },
+  {  // ko
+    {{"웅", "이슬", "마티스", "민화", "독수", "초련", "강연", "비주기", "칸나", "시바", "국화", "목호", "라이벌"},
+     {"회색시티", "블루시티", "갈색시티", "무지개시티", "연분홍시티", "노랑시티", "홍련마을", "상록시티"}},
+    {{"비상", "호일", "꼭두", "유빈", "사도", "규리", "류옹", "이향", "일목", "독수", "시바", "카렌", "목호"},
+     {"도라지시티", "고동마을", "금빛시티", "인주시티", "진청시티", "담청시티", "황토마을", "검은먹시티"}},
+    {{"원규", "철구", "암페어", "민지", "종길", "은송", "풍", "아단", "혁진", "회연", "미혜", "권수", "윤진"},
+     {"금탄도시", "무로마을", "보라시티", "용암마을", "등화도시", "검방울시티", "이끼시티", "루네시티"}},
+    {{"강석", "유채", "멜리사", "자두", "맥시", "동관", "무청", "전진", "충호", "들국화", "대엽", "오엽", "난천"},
+     {"무쇠시티", "영원시티", "연고시티", "장막시티", "들판시티", "운하시티", "선단시티", "물가시티"}},
+    {{"체렌", "보미카", "아티", "카밀레", "야콘", "풍란", "사간", "시즈", "망초", "블래리", "카틀레야", "연무", "아이리스"},
+     {"부채시티", "모란만시티", "구름시티", "뇌문시티", "물풍경시티", "궐수시티", "쌍용시티", "기하시티"}},
+    {{"비올라", "자크로", "코르니", "후쿠지", "시트론", "마슈", "고지카", "우르프", "파키라", "즈미", "간피", "드라세나", "카르네"},
+     {"백단시티", "삼채시티", "사라시티", "비익시티", "미르시티", "후늬시티", "향전시티", "이설시티"}},
+    {{"일리마", "수련", "키아웨", "마오", "마마네", "말리화", "쿠치나시", "하푸", "할라", "라이치", "아세로라", "카힐리", "쿠쿠이 박사"},
+     {"멜레멜레섬", "아칼라섬", "아칼라섬", "아칼라섬", "울라울라섬", "포니섬", "울라울라섬", "포니섬"}},
+  },
+  {  // ja
+    {{"タケシ", "カスミ", "マチス", "エリカ", "キョウ", "ナツメ", "カツラ", "サカキ", "カンナ", "シバ", "キクコ", "ワタル", "ライバル"},
+     {"ニビシティ", "ハナダシティ", "クチバシティ", "タマムシシティ", "セキチクシティ", "ヤマブキシティ", "グレンタウン", "トキワシティ"}},
+    {{"ハヤト", "ツクシ", "アカネ", "マツバ", "シジマ", "ミカン", "ヤナギ", "イブキ", "イツキ", "キョウ", "シバ", "カリン", "ワタル"},
+     {"キキョウシティ", "ヒワダタウン", "コガネシティ", "エンジュシティ", "タンバシティ", "アサギシティ", "チョウジタウン", "フスベシティ"}},
+    {{"ツツジ", "トウキ", "テッセン", "アスナ", "センリ", "ナギ", "フウ", "アダン", "カゲツ", "フヨウ", "プリム", "ゲンジ", "ミクリ"},
+     {"カナズミシティ", "ムロタウン", "キンセツシティ", "フエンタウン", "トウカシティ", "ヒワマキシティ", "トクサネシティ", "ルネシティ"}},
+    {{"ヒョウタ", "ナタネ", "メリッサ", "スモモ", "マキシ", "トウガン", "スズナ", "デンジ", "リョウ", "キクノ", "オーバ", "ゴヨウ", "シロナ"},
+     {"クロガネシティ", "ハクタイシティ", "ヨスガシティ", "トバリシティ", "ノモセシティ", "ミオシティ", "キッサキシティ", "ナギサシティ"}},
+    {{"チェレン", "ホミカ", "アーティ", "カミツレ", "ヤーコン", "フウロ", "シャガ", "シズイ", "シキミ", "ギーマ", "カトレア", "レンブ", "アイリス"},
+     {"ヒオウギシティ", "タチワキシティ", "ヒウンシティ", "ライモンシティ", "ホドモエシティ", "フキヨセシティ", "ソウリュウシティ", "セイガイハシティ"}},
+    {{"ビオラ", "ザクロ", "コルニ", "フクジ", "シトロン", "マーシュ", "ゴジカ", "ウルップ", "パキラ", "ズミ", "ガンピ", "ドラセナ", "カルネ"},
+     {"ハクダンシティ", "ショウヨウシティ", "シャラシティ", "ヒヨクシティ", "ミアレシティ", "クノエシティ", "ヒャッコクシティ", "エイセツシティ"}},
+    {{"イリマ", "スイレン", "カキ", "マオ", "マーマネ", "マツリカ", "クチナシ", "ハプウ", "ハラ", "ライチ", "アセロラ", "カヒリ", "ククイ"},
+     {"メレメレ島", "アーカラ島", "アーカラ島", "アーカラ島", "ウラウラ島", "ポニ島", "ウラウラ島", "ポニ島"}},
+  },
 };
 
 const char *gymLabel(uint8_t region, uint8_t index, bool place) {
   if (region >= GYM_REGIONS || index >= TRAINER_COUNT) return "???";
-  if (gLang == LANG_JA && place && index >= TRAINER_GYMS)
-    return index == TRAINER_COUNT - 1 ? "チャンピオン" : region == 7 ? "チャンピオンカップ" : "四天王";
-  if (gLang == LANG_JA && region < 7)
-    return place ? japaneseGyms[region].places[index] : japaneseGyms[region].names[index];
-  if (region == 7 || region == 8) {
-    const GymLabels &labels = gymLabels[gLang][region - 7];
-    if (!place && labels.names[index]) return labels.names[index];
-    if (place && index < TRAINER_GYMS && labels.places[index]) return labels.places[index];
-    if (place && index >= TRAINER_GYMS && gLang == LANG_KO)
-      return index == TRAINER_COUNT - 1 ? "챔피언" : region == 7 ? "챔피언컵" : "사천왕";
+  const auto &labels = region < 7 ? legacyGyms[gLang][region] : gymLabels[gLang][region - 7];
+  if (place && index >= TRAINER_GYMS) {
+    static const char *const titles[3][LANG_COUNT] = {
+      {"Alto Mando","Elite Four","Conseil 4","Top Vier","Superquattro","Elite dos Quatro","四天王","사천왕","四天王"},
+      {"Copa de Campeones","Champion Cup","Tournoi des Champions","Champ-Turnier","Coppa Campione","Copa dos Campeões","冠军杯","챔피언컵","チャンピオンカップ"},
+      {"Campeón","Champion","Maître","Champ","Campione","Campeão","冠军","챔피언","チャンピオン"}
+    };
+    return titles[index == TRAINER_COUNT - 1 ? 2 : region == 7 ? 1 : 0][gLang];
   }
-  const Trainer &t = TRAINER_SETS[region].list[index];
-  return place ? t.place : t.name;
+  const char *text = place ? labels.places[index] : labels.names[index];
+  const auto &original = TRAINER_SETS[region].list[index];
+  return text ? text : place ? original.place : original.name;
 }
 
 // String table [language][id]. Regenerate cjkfont.h for new non-ASCII glyphs.

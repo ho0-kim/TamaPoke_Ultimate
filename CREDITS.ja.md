@@ -31,6 +31,12 @@
 | エミュレーターの 5×7 フォント | [Adafruit_GFX](https://github.com/adafruit/Adafruit-GFX-Library)、© 2012 Adafruit Industries、BSD |
 | 描画と電源・センサー | [Arduino_GFX](https://github.com/moononournation/Arduino_GFX)、Lewis He の [SensorLib](https://github.com/lewisxhe/SensorLib) と [XPowersLib](https://github.com/lewisxhe/XPowersLib) |
 
+## バトルとジム
+
+野生の出会いとトレーナー戦には ShadowEnemyx と Precious Edition を参考にしました。ジムやリーグの相手の名前と地名は [MuMuu のデータ](https://github.com/Mu-Muu/TamaPoke/blob/7c84ddb/tools/gyms_data.json) と [PokéAPI の地名](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/location_names.csv) を Ultimate の対戦順に合わせて調整しました。ポルトガル語名がない場合は国際表記を使います。
+
+欧州各言語の名前と地名の照合には、[WikiDex](https://www.wikidex.net/wiki/L%C3%ADder_de_gimnasio), [Poképédia](https://www.pokepedia.fr/Champion_d%27Ar%C3%A8ne), [Pokémon Central](https://wiki.pokemoncentral.it/Capopalestra), [Bisafans Galar](https://www.bisafans.de/spiele/editionen/schild-schwert/arenen.php) / [Paldea](https://www.bisafans.de/spiele/editionen/karmesin-purpur/arenaleiter.php) を参照しました。
+
 ## 名前、わざ、タイプ
 
 全国図鑑1～1025番の名前、わざ名、タイプ名、基本 PP は [PokéAPI の同梱 CSV とライセンス](third_party/pokeapi/LICENSE.md) に基づきます。日本語は言語 ID 1 の表記を使います。ポルトガル語の種名は英語と共通です。ブラジル向けのわざ名は [GameInfo](https://pokemon.gameinfo.io/pt-br/moves) と [Sir の翻訳一覧](https://sircharizard.blogspot.com/2017/08/localizacao-pokemon-movimentos.html) を参照しました。進化用の道具には日本語とポルトガル語の表示名を追加しています。

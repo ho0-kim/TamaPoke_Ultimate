@@ -73,6 +73,12 @@ The two references establish the QMI8658 axis orientation. Ultimate implements i
   provides the 12 px monospaced BDF files used for Korean, Simplified Chinese and Japanese.
   [Font files and notices](third_party/fusion-pixel) include the OFL and upstream licenses.
 
+## Battle progression and gym labels
+
+The encounter prompts and trainer challenges take inspiration from ShadowEnemyx and Precious Edition. Leader and league names and locations adapt [MuMuu’s gym data](https://github.com/Mu-Muu/TamaPoke/blob/7c84ddb/tools/gyms_data.json) and [PokéAPI location names](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/location_names.csv) to Ultimate’s rosters and ordering. Portuguese uses shared international names where a local form is unavailable.
+
+Cross-checks for European gym and city names used [WikiDex](https://www.wikidex.net/wiki/L%C3%ADder_de_gimnasio), [Poképédia](https://www.pokepedia.fr/Champion_d%27Ar%C3%A8ne), [Pokémon Central](https://wiki.pokemoncentral.it/Capopalestra), [Bisafans Galar](https://www.bisafans.de/spiele/editionen/schild-schwert/arenen.php) / [Paldea](https://www.bisafans.de/spiele/editionen/karmesin-purpur/arenaleiter.php).
+
 ## Localized species names
 
 [PokéAPI species names](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon_species_names.csv)
