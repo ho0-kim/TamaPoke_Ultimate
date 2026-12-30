@@ -59,6 +59,8 @@ void Pet::begin() {
   for (int i = 0; i < REGION_COUNT; i++) eggByRegion[i] = 0;
   gameMode = 0; dailyCycle = 1; dailyDay = 0; dailyEvos = 0; experience = 0; endedToBox = false;
   gifts = {};
+  evoBag = {};
+  evoEquipped = 0;
   giftDay = festDay = 0;
   if (!prefs.getBool("init", false)) {
     prefs.putBool("init", true);
@@ -526,20 +528,35 @@ uint8_t Pet::evolutionGender() const {
   return roll < ((speciesId == 415 || speciesId == 757) ? 1u : 4u) ? 1 : 2;
 }
 
-bool Pet::hasEvoItem(uint8_t id) const {
-  return id && id <= EVO_ITEM_COUNT && (evoBag & (uint64_t(1) << (id - 1)));
+bool Pet::canGiveEvoItem(const EvolutionRule &r) const {
+  return r.item && !frozen && canSwap() && (!r.gender || r.gender == evolutionGender()) &&
+         pathTo(r.target) == &r;
+}
+
+bool Pet::equipEvoItem(uint8_t item) {
+  if (!hasEvoItem(item) || !canSwap() || frozen || speciesId < 1 || speciesId > DEX_COUNT) return false;
+  if (item == evoEquipped) {
+    evoEquipped = 0;
+    save();
+    return true;
+  }
+  for (unsigned i = EVO_OFFSETS[speciesId]; i < EVO_OFFSETS[speciesId + 1]; ++i) {
+    const auto &r = EVOLUTION_RULES[i];
+    if (r.item == item && canGiveEvoItem(r)) {
+      evoEquipped = item;
+      save();
+      return true;
+    }
+  }
+  return false;
 }
 
 bool Pet::prepareEvolution(int16_t target) {
   const auto *r = pathTo(target);
-  if (!r || !r->item || frozen || !canSwap() || (r->gender && r->gender != evolutionGender())) return false;
-  if (!hasEvoItem(r->item)) {
-    if (coins < EVO_ITEM_PRICE) return false;
-    coins -= EVO_ITEM_PRICE;
-    evoBag |= uint64_t(1) << (r->item - 1);
-  } else {
-    evoEquipped = evoEquipped == r->item ? 0 : r->item;
-  }
+  if (!r || !canGiveEvoItem(*r)) return false;
+  if (hasEvoItem(r->item)) return equipEvoItem(r->item);
+  if (coins < EVO_ITEM_PRICE || !evoBag.add(r->item)) return false;
+  coins -= EVO_ITEM_PRICE;
   save();
   return true;
 }
@@ -550,6 +567,8 @@ bool Pet::evolutionTimeOk(EvoTime when) const {
   return sceneNight(lastSeenEpoch / 3600 % 24) == (when == EvoTime::Night);
 }
 
+// NPC trades require the linking cord through evolution. Peer trades waive it.
+static constexpr uint16_t npcCord = 0x8000;
 bool Pet::taskReady(const EvolutionRule &r) const {
   switch (r.task) {
     case EvoTask::None: return true;
@@ -577,7 +596,9 @@ bool Pet::taskReady(const EvolutionRule &r) const {
       }
       return false;
     case EvoTask::Coins: return coins >= r.amount;
-    case EvoTask::Trade: return evoAction == r.target;
+    case EvoTask::Trade:
+      return evoAction == r.target ||
+             (evoAction == (npcCord | r.target) && evoEquipped == r.item && hasEvoItem(r.item));
     default: return evoAction >= r.amount;
   }
 }
@@ -634,7 +655,7 @@ void Pet::exchangeWith(int16_t other, bool npc) {
     if (r.task != EvoTask::Trade) continue;
     if (!npc && r.amount && r.amount != other) { evoAction = 0; continue; }
     if ((npc || r.held) && (!hasEvoItem(r.item) || evoEquipped != r.item)) continue;
-    evoAction = r.target;
+    evoAction = r.target | (npc && !r.held ? npcCord : 0);
     return;
   }
 }
@@ -1677,7 +1698,7 @@ void Pet::changeForm(int16_t next) {
   }
   const auto *r = pathTo(next);
   if (!r) return;
-  if (r->item && evoEquipped == r->item) evoBag &= ~(uint64_t(1) << (r->item - 1));
+  if (r->item && evoEquipped == r->item && !evoBag.consume(r->item)) return;
   if (r->task == EvoTask::Coins) coins -= r->amount;
   evoAction = evoEquipped = 0;
   if (daily() && dailyEvos < 2) dailyEvos++;
@@ -3048,10 +3069,11 @@ bool Pet::stampPlace() {
 }
 
 bool Pet::claimPlace() {
-  if (!itinerary.claim()) return false;
+  if (!itinerary.longTrip()) return false;
+  const auto item = journey::souvenir(itinerary.place);
+  if (!evoBag.fits(item) || !itinerary.claim()) return false;
+  evoBag.add(item);
   earnCoins(15, false);
-  static_assert(EVO_ITEM_COUNT >= 39 && EVO_ITEM_COUNT <= 64, "Review travel souvenir IDs");
-  evoBag |= uint64_t(1) << (journey::souvenir(itinerary.place) - 1);
   if (wildBalls[1] < BALL_STACK_MAX) ++wildBalls[1];
   save();
   return true;
@@ -3112,7 +3134,7 @@ void Pet::payTale(uint8_t tale, uint8_t coinRoll, uint32_t friendRoll) {
       uint16_t lo = 1, hi = DEX_COUNT;
       tripFriend = wildPickSpecies(lo, hi, R_COMUN, friendRoll, tripFriendOk);
       if (tale == TALE_TRADE) {
-        const auto *path = pathTo(evoAction);
+        const auto *path = pathTo(evoAction & ~npcCord);
         if (path && path->amount) tripFriend = path->amount;
       }
       if (!tripFriend) tripFriend = speciesId;  // nobody about: it played with its reflection
@@ -4270,8 +4292,14 @@ void Pet::load() {
   eggShiny = prefs.getBool("eshy", false);
   starterPick = prefs.getBool("stpk", false);
   evoPen = prefs.getUChar("evop", 0);
-  evoBag = 0;
-  if (prefs.getBytesLength("evbag") == sizeof(evoBag)) prefs.getBytes("evbag", &evoBag, sizeof(evoBag));
+  const size_t bagBytes = prefs.getBytesLength("evbag");
+  if (bagBytes == sizeof(uint64_t)) {
+    uint64_t flags = 0;
+    if (prefs.getBytes("evbag", &flags, sizeof(flags)) == sizeof(flags)) evoBag = EvolutionBag::fromFlags(flags);
+  } else if (bagBytes == sizeof(evoBag)) {
+    EvolutionBag stored;
+    if (prefs.getBytes("evbag", &stored, sizeof(stored)) == sizeof(stored)) evoBag = stored;
+  }
   evoEquipped = prefs.getUChar("eveq", 0);
   if (!hasEvoItem(evoEquipped)) evoEquipped = 0;
   evoAction = prefs.getUShort("evact", 0);

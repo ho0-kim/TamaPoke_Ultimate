@@ -51,6 +51,7 @@ int main() {
   Board a,b;
   a.open(95); b.open(64);
   const uint8_t coat=a.p.evoEquipped;
+  a.p.evoBag.add(coat);
   a.p.rename("LOCAL");
   a.start(b,123); b.start(a,456);
   auto pass = [&](unsigned tick) {
@@ -79,19 +80,36 @@ int main() {
   ck(a.link.trade.confirm(a.p),"first owner confirms");
   pass(3500);
   ck(a.p.speciesId==95 && b.p.speciesId==64,"one-sided approval never transfers");
-  b.p.evoBag |= uint64_t(1) << (coat-1);
-  ck(!b.link.trade.confirm(b.p), "a duplicate held item blocks confirmation without consuming either copy");
-  b.p.evoBag = 0;
+  b.p.evoBag.counts[coat-1] = UINT16_MAX;
+  ck(!b.link.trade.confirm(b.p), "a full stack blocks confirmation without consuming either copy");
+  b.p.evoBag.counts[coat-1] = 1;
   ck(b.link.trade.confirm(b.p),"second owner confirms");
   for (unsigned t=4200;t<=9800;t+=700) pass(t);
   ck(a.link.trade.complete() && b.link.trade.complete(),"both acknowledge despite duplicate frames");
   ck(a.p.speciesId==64 && b.p.speciesId==95 && a.p.levelProgress()==31 && b.p.levelProgress()==31,
      "real partner exchange preserves partial EXP");
-  ck(!a.p.hasEvoItem(coat) && b.p.hasEvoItem(coat) && b.p.evoEquipped==coat, "held item changes hands once");
-  ck(a.p.evolveTo(65) && b.p.evolveTo(208) && !b.p.hasEvoItem(coat),"peer trade substitutes for cord but respects held item");
+  ck(a.p.evoBag.count(coat)==1 && b.p.evoBag.count(coat)==2 && b.p.evoEquipped==coat, "held item changes hands once");
+  ck(a.p.evolveTo(65) && b.p.evolveTo(208) && b.p.evoBag.count(coat)==1,"peer trade substitutes for cord but respects held item");
   nvs()=b.store;
   Pet loaded; loaded.begin();
-  ck(loaded.speciesId==95 && loaded.canEvolveNow() && !PartnerTrade::recover(loaded), "trade reloads without replay");
+  ck(loaded.speciesId==95 && loaded.evoBag.count(coat)==2 && loaded.canEvolveNow() && !PartnerTrade::recover(loaded), "trade reloads without replay");
+  struct OldReceipt { TradeOffer from, to; uint16_t committed; };
+  struct NewReceipt { OldReceipt offers; EvolutionBag after; };
+  Preferences prefs;
+  prefs.begin("tamapoke",false);
+  NewReceipt replay{{b.link.trade.local.offer, a.link.trade.local.offer, 1},loaded.evoBag};
+  prefs.putBytes("swapDue",&replay,sizeof(replay));
+  Pet resumed;
+  resumed.begin();
+  ck(resumed.evoBag.count(coat)==2 && resumed.evoEquipped==coat && !nvs().count("swapDue"),
+     "power loss after writing counts cannot credit the same item twice");
+  uint64_t flags=0;
+  prefs.putBytes("evbag",&flags,sizeof(flags));
+  prefs.putBytes("swapDue",&replay.offers,sizeof(replay.offers));
+  Pet old;
+  old.begin();
+  ck(old.evoBag.count(coat)==1 && old.evoEquipped==coat && !nvs().count("swapDue"),
+     "an older committed trade receipt restores the held item once");
   Board c,d;
   c.open(588); d.open(616);
   Board e,f;

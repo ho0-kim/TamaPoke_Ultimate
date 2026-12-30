@@ -3,9 +3,13 @@
 #include <cstring>
 
 namespace {
-struct Receipt {
+struct LegacyReceipt {
   TradeOffer from, to;
   uint16_t committed;
+};
+struct Receipt {
+  LegacyReceipt offers;
+  EvolutionBag after;
 };
 constexpr char receiptKey[] = "swapDue";
 
@@ -63,7 +67,7 @@ bool PartnerTrade::unchanged(const Pet &p) const {
   return p.canSwap() && !p.frozen && p.speciesId == m.dex && p.level() == m.level &&
          p.ivHp == m.ivHp && p.ivAtk == m.ivAtk && p.ivDef == m.ivDef && p.ivSpe == m.ivSpe &&
          (!local.offer.item || (p.evoEquipped == local.offer.item && p.hasEvoItem(local.offer.item))) &&
-         (!peer.offer.item || peer.offer.item == local.offer.item || !p.hasEvoItem(peer.offer.item)) &&
+         (!peer.offer.item || peer.offer.item == local.offer.item || p.evoBag.fits(peer.offer.item)) &&
          regionAvailable(regionOfDex(peer.offer.mon.dex));
 }
 
@@ -78,12 +82,18 @@ bool PartnerTrade::advance(Pet &p) {
   if (local.phase == TradePhase::Accept) local.phase = TradePhase::Mutual;
   if (local.phase == TradePhase::Mutual && peer.phase >= TradePhase::Mutual) {
     if (!unchanged(p) || !p.opened || p.prefs.getBytesLength(receiptKey)) return false;
-    const Receipt journal{local.offer, peer.offer, 0};
+    Receipt journal{{local.offer, peer.offer, 0}, p.evoBag};
+    if (local.offer.item && !journal.after.consume(local.offer.item)) return false;
+    if (peer.offer.item && !journal.after.add(peer.offer.item)) return false;
     if (p.prefs.putBytes(receiptKey, &journal, sizeof(journal)) != sizeof(journal)) return false;
     local.phase = TradePhase::Prepared;
   }
   if (local.phase == TradePhase::Prepared && peer.phase >= TradePhase::Prepared) {
-    const Receipt journal{local.offer, peer.offer, 1};
+    Receipt journal{};
+    if (p.prefs.getBytes(receiptKey, &journal, sizeof(journal)) != sizeof(journal) ||
+        memcmp(&journal.offers.from, &local.offer, sizeof(TradeOffer)) ||
+        memcmp(&journal.offers.to, &peer.offer, sizeof(TradeOffer))) return false;
+    journal.offers.committed = 1;
     if (p.prefs.putBytes(receiptKey, &journal, sizeof(journal)) != sizeof(journal) || !recover(p)) return false;
     local.phase = TradePhase::Applied;
   }
@@ -91,30 +101,37 @@ bool PartnerTrade::advance(Pet &p) {
 }
 
 bool PartnerTrade::recover(Pet &p) {
-  if (!p.opened || p.prefs.getBytesLength(receiptKey) != sizeof(Receipt)) return false;
-  Receipt journal{};
-  if (p.prefs.getBytes(receiptKey, &journal, sizeof(journal)) != sizeof(journal) ||
+  if (!p.opened) return false;
+  const size_t n = p.prefs.getBytesLength(receiptKey);
+  if (n != sizeof(LegacyReceipt) && n != sizeof(Receipt)) return false;
+  Receipt record{};
+  auto &journal = record.offers;
+  if (p.prefs.getBytes(receiptKey, &record, n) != n ||
       !journal.from.valid() || !journal.to.valid()) return false;
+  if (n == sizeof(LegacyReceipt)) {
+    record.after = p.evoBag;
+    if (journal.from.item) record.after.counts[journal.from.item - 1] = 0;
+    if (journal.to.item) record.after.counts[journal.to.item - 1] = 1;
+  }
   // A local reservation alone does not prove the other board saved its offer.
   if (!journal.committed) {
     p.prefs.remove(receiptKey);
     return false;
   }
-  if (journal.committed != 1 || !apply(p, journal.from, journal.to)) return false;
+  if (journal.committed != 1 || !apply(p, journal.from, journal.to, record.after)) return false;
   return p.prefs.remove(receiptKey);
 }
 
-bool PartnerTrade::apply(Pet &p, const TradeOffer &offered, const TradeOffer &received) {
+bool PartnerTrade::apply(Pet &p, const TradeOffer &offered, const TradeOffer &received, const EvolutionBag &after) {
   p.restoreFrom(received.mon, received.care, received.hp, false);
-  if (offered.item) p.evoBag &= ~(uint64_t(1) << (offered.item-1));
-  if (received.item) {
-    p.evoEquipped = received.item;
-    p.evoBag |= uint64_t(1) << (received.item-1);
-  }
+  // A retry after power loss must restore the agreed totals exactly once.
+  p.evoBag = after;
+  p.evoEquipped = received.item;
   p.exchangeWith(offered.mon.dex, false);
   p.save();
-  uint64_t bag = 0;
+  EvolutionBag bag;
   return !p.prefs.getBool(SAVE_CUT_KEY,true) && p.prefs.getShort("dexn",0) == p.speciesId &&
          p.prefs.getUShort("xp", UINT16_MAX) == p.experience &&
-         p.prefs.getBytes("evbag",&bag,sizeof(bag)) == sizeof(bag) && bag == p.evoBag;
+         p.prefs.getBytes("evbag",&bag,sizeof(bag)) == sizeof(bag) && !memcmp(&bag, &after, sizeof(bag)) &&
+         p.prefs.getUChar("eveq", UINT8_MAX) == received.item;
 }

@@ -140,5 +140,17 @@ int main() {
   traveler.finishTripIfDue();
   ck(traveler.tripTale==TALE_TRADE && traveler.tripFriend>0,"the NPC trade has a named counterpart and a return story");
   ck(traveler.evolveTo(208),"NPC trades with a held item on trip return");
+  Pet cord;
+  cord.dbgHatchAs(64,false);
+  cord.lastSeenEpoch=12*3600;
+  cord.fullness=cord.joy=cord.hygiene=cord.energy=100;
+  cord.evoBag.add(15);
+  ck(cord.equipEvoItem(15) && cord.startTrip(0),"take a linking cord on an NPC trip");
+  cord.lastSeenEpoch = cord.jobUntil;
+  cord.finishTripIfDue();
+  ck(cord.canEvolveNow() && cord.equipEvoItem(15) && !cord.canEvolveNow(),
+     "putting the cord away cannot bypass its cost");
+  ck(cord.equipEvoItem(15) && cord.evolveTo(65) && !cord.hasEvoItem(15),
+     "put the cord back to complete the NPC evolution");
   return bad ? 1 : 0;
 }

@@ -36,7 +36,8 @@ int main(){
   pet.relearnFromLevel();
   while (pet.hasLearnOffer()) pet.declineLearn();
   pet.rename("SCORCH");
-  pet.evoBag = (uint64_t(1) << 39) | 2;
+  pet.evoBag = EvolutionBag::fromFlags((uint64_t(1) << 39) | 2);
+  pet.evoBag.add(2);
   pet.evoEquipped = 40; pet.evoAction = 987;
   pet.setAutoEvolve(true);
   pet.deferEvolution(true);
@@ -129,7 +130,7 @@ int main(){
      "export and restore the last postcard, claimed reward and return booking");
   ck(p2.autoEvolve && p2.keepingForm(), "backup restores automatic evolution and the individual hold");
   ck(p2.speciesId==6 && p2.shiny, "the creature is back, shiny and all");
-  ck(p2.evoEquipped==40 && p2.hasEvoItem(40) && p2.hasEvoItem(2) && p2.evoAction==987,
+  ck(p2.evoEquipped==40 && p2.hasEvoItem(40) && p2.evoBag.count(2)==2 && p2.evoAction==987,
      "item bag, held item and individual action count survive EXPORT and IMPORT");
   ck(p2.ageMinutes==72UL*60 && p2.level()==23 && p2.levelProgress()==67, "age and experience restore independently");
   ck(p2.ivAtk==31 && p2.ivDef==7 && p2.ivSpe==22 && p2.ivHp==19, "with its IVs");
@@ -179,6 +180,8 @@ int main(){
   {
     Preferences o; o.begin("tamapoke", false);
     o.remove("bxall");
+    const uint64_t oldItems = (uint64_t(1) << 39) | 2;
+    o.putBytes("evbag", &oldItems, sizeof(oldItems));
     PartyMon old[BOX_LEGACY_SLOTS];
     old[0].dex = 25; old[0].level = 33; old[17].dex = 150; old[17].level = 70;
     o.putBytes("box", old, sizeof(old));
@@ -190,6 +193,10 @@ int main(){
     ck(on && on < 4096, "an old-style backup is made");
     ck(saveImport(buf, n), "over a full box");
     ck(saveImport(ob, on), "it restores");
+    Pet legacy;
+    legacy.begin();
+    ck(legacy.evoBag.count(2)==1 && legacy.evoBag.count(40)==1 && legacy.evoEquipped==40,
+       "an imported legacy backup migrates both items and the held slot");
     Party q3; q3.begin();
     ck(q3.boxCount()==2 && q3.box[0].dex==25 && q3.box[17].dex==150 && q3.boxHpPct[17]==40,
        "its two are in the box and nothing is left of the full one");
@@ -210,6 +217,25 @@ int main(){
        "overwrites it rather than merging with it");
   }
 
+  Preferences old;
+  old.begin("tamapoke",false);
+  const uint64_t flags = (uint64_t(1) << 39) | (uint64_t(1) << 31) | 1;
+  old.putBytes("evbag",&flags,sizeof(flags));
+  old.putUChar("eveq",32);
+  Pet migrated;
+  migrated.begin();
+  ck(migrated.evoBag.count(1)==1 && migrated.evoBag.count(32)==1 && migrated.evoBag.count(40)==1 &&
+     !migrated.hasEvoItem(2) && migrated.evoEquipped==32,"legacy ownership becomes one per item including held");
+  migrated.evoBag.add(32);
+  migrated.saveNow();
+  Pet again;
+  again.begin();
+  ck(again.evoBag.count(32)==2 && again.evoEquipped==32,"repeat load retains counts after conversion");
+  old.putBytes("evbag",&flags,3);
+  again.begin();
+  ck(!again.evoEquipped && !again.hasEvoItem(32),"truncated item record clears stale equipment");
+  ck(!again.evoBag.add(0) && !again.evoBag.add(EVO_ITEM_COUNT+1) && !again.evoBag.consume(1),
+     "invalid IDs and empty stacks cannot change the inventory");
   printf("%s\n", bad?"FAILURES":"all good");
   return bad?1:0;
 }

@@ -17,6 +17,7 @@ inline void sweepTimer(uint32_t &t, uint32_t now) { if (t && (int32_t)(t - now) 
 #include <Preferences.h>
 #include "dex.h"
 #include "evolution.h"
+#include "evolution_bag.h"
 #include "trainers.h"   // GYM_REGIONS sizes the badge masks
 #include "party.h"
 #include "mega.h"
@@ -1237,7 +1238,7 @@ public:
   }
   bool autoEvolve = false;
   static constexpr uint16_t EVO_ITEM_PRICE = 40;
-  uint64_t evoBag = 0;
+  EvolutionBag evoBag;
   uint8_t evoEquipped = 0;
   uint16_t evoAction = 0;
   static bool sceneNight(unsigned hour) {
@@ -1248,7 +1249,9 @@ public:
   }
   const EvolutionRule *pathTo(int16_t target) const;
   uint8_t evolutionGender() const;
-  bool hasEvoItem(uint8_t id) const;
+  bool hasEvoItem(uint8_t id) const { return evoBag.count(id) != 0; }
+  bool canGiveEvoItem(const EvolutionRule &r) const;
+  bool equipEvoItem(uint8_t item);
   bool prepareEvolution(int16_t target);
   bool evolutionTimeOk(EvoTime when) const;
   bool taskReady(const EvolutionRule &r) const;

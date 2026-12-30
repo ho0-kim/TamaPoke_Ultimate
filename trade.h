@@ -33,5 +33,5 @@ struct PartnerTrade {
   static bool recover(Pet &p);
 private:
   bool unchanged(const Pet &p) const;
-  static bool apply(Pet &p, const TradeOffer &offered, const TradeOffer &received);
+  static bool apply(Pet &p, const TradeOffer &offered, const TradeOffer &received, const EvolutionBag &after);
 };
