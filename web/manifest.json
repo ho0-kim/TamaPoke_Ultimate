@@ -1,6 +1,6 @@
 {
   "name": "TamaPoke Ultimate",
-  "version": "1.17.0-ultimate",
+  "version": "1.18.0-ultimate",
   "dex_count": 1025,
   "new_install_prompt_erase": true,
   "builds": [
