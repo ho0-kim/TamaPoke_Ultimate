@@ -37,7 +37,7 @@ def main():
             directory = ROOT / 'web/screens' / lang
             directory.mkdir(parents=True, exist_ok=True)
             for shot in ('main starter progress bath menu train passport dig guide gallery '
-                         'btlmenu btlmoves galar moves clock0 partyfull wallet gifts outings evolution experience stadium battles encounter practice tower cup trainers').split():
+                         'btlmenu btlmoves galar moves clock0 partyfull wallet gifts outings evolution experience stadium battles encounter practice tower cup trainers pick order ordered btlswitch').split():
                 save = Path(tmp) / f'{lang}-{shot}.nvs'
                 subprocess.run(['tools/emu/tamapoke-emu', '--save', save, '--lang', str(index),
                                 '--hour', '12', '--dex', '133' if shot == 'evolution' else '25', '--lvl', '24', '--shot', shot,

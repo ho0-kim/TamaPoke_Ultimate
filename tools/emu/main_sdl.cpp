@@ -294,7 +294,6 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   else if (!strcmp(screen, "movepick")) { movePickOpen = true; }
   else if (!strcmp(screen, "battle2")) { startBattle(9, 50); }
   else if (!strcmp(screen, "btlmenu")) { startTrainerBattle(3, false); }
-  else if (!strcmp(screen, "btlswitch")) { startTrainerBattle(3, false); btlMenu = 2; }
   else if (!strcmp(screen, "btlmoves")) { startTrainerBattle(3, false); btlMenu = 1; }
   else if (!strcmp(screen, "battleanim")) {
     startBattle(9, 50);
@@ -420,13 +419,32 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
     party.replaceAt(0,m);
     partyOpen = true; partyDetail = 1;
   }
-  else if (!strcmp(screen, "pick")) {
-    static const int fill[]={9,25,143,94,131,3};
-    static const int fill6[]={9,25,143,94,131,3};
-    for(int i=0;i<6;i++){ PartyMon m; m.dex=fill6[i]; m.level=40+i*6;
-      m.ivAtk=m.ivDef=m.ivSpe=m.ivHp=25; party.replaceAt(i,m); }
-    pickTrainer = 7; pickHard = false; pickPage = 0;
+  else if (!strcmp(screen, "pick") || !strcmp(screen, "order") ||
+           !strcmp(screen, "ordered") || !strcmp(screen, "btlswitch")) {
+    static const int fill[] = {9, 6, 143, 94, 131, 3};
+    for (int i=0; i<6; ++i) {
+      PartyMon m; m.dex=fill[i]; m.level=28+i*4;
+      m.ivAtk=m.ivDef=m.ivSpe=m.ivHp=25;
+      party.replaceAt(i,m);
+      party.hpPct[i] = 100 - i * 17;
+    }
+    pickTrainer = 7; pickHard = false;
     pickDefault(6); pickOpen = true;
+    if (strcmp(screen, "pick")) {
+      onTap(233,370);
+      onTap(150,120);
+      if (strcmp(screen, "order")) {
+        onTap(312,280);
+        onTap(233,370);
+      }
+      if (!strcmp(screen, "btlswitch")) {
+        onTap(340,370);
+        extern uint8_t btlMsgCount;
+        btlMsgCount = 0;
+        onTap(150,345);
+        if (btlMenu != 2) return 1;
+      }
+    }
   }
   else if (!strcmp(screen, "gymshard")) { gymOpen = true; gymHard = true; pet.badgesHard = 0x03; }
   else if (!strcmp(screen, "speed")) { startSpeedGame(); }
