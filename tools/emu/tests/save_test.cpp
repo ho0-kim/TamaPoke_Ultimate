@@ -62,6 +62,11 @@ int main(){
   pet.tickets = 321; pet.weekHi[MINI_MOLE] = 17;
   // renameTrainer() persists, and save() writes every field -- so this is also
   // what commits everything set above. save() itself is private on purpose.
+  pet.itinerary.arrive(journey::Tour, 86400, 511, 200);
+  pet.itinerary.stamps.add(200);
+  pet.itinerary.activity = 1;
+  pet.itinerary.claim();
+  pet.toggleReturn();
   pet.renameTrainer("DYLAN");
 
   // --- COMPLETENESS. Everything the firmware stored must be in the table.
@@ -119,6 +124,9 @@ int main(){
 
   Pet p2; Party q2;
   p2.begin(); q2.begin();
+  ck(p2.itinerary.mode == journey::Returning && p2.itinerary.place == 200 &&
+     p2.itinerary.visited.has(200) && p2.itinerary.stamps.has(200) && p2.itinerary.completed.has(200),
+     "export and restore the last postcard, claimed reward and return booking");
   ck(p2.autoEvolve && p2.keepingForm(), "backup restores automatic evolution and the individual hold");
   ck(p2.speciesId==6 && p2.shiny, "the creature is back, shiny and all");
   ck(p2.evoEquipped==40 && p2.hasEvoItem(40) && p2.hasEvoItem(2) && p2.evoAction==987,

@@ -22,6 +22,7 @@ inline void sweepTimer(uint32_t &t, uint32_t now) { if (t && (int32_t)(t - now) 
 #include "mega.h"
 #include "mine.h"
 #include "passport.h"
+#include "journey.h"
 #include "fruit.h"
 
 // 1 tick = 1 game minute. Lower this value to test faster
@@ -796,6 +797,12 @@ public:
   // The Pokemon trip (phase 45): away on its own for 30 to 60 minutes, twice a day,
   // and home with a story. Needs pause as they do for a job, because it is one.
   Passport passport;
+  journey::State itinerary;
+  bool startTour(uint32_t roll);
+  bool toggleReturn();
+  bool stampPlace();
+  bool claimPlace();
+  uint8_t eggWeight(int16_t dex) const;
   bool claimStamp();
   bool spendDig();
   void awardFind(bool shard);

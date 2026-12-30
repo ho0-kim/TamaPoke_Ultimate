@@ -137,6 +137,7 @@ void Pet::setClock(uint32_t nowEpoch, bool trusted) {
   // A clock change never erases steps. Treating every earlier date as a new start
   // wiped a real day's walk when the hour was set on a clock that had lost its date.
   if (nowEpoch && trusted) {
+    if (itinerary.longTrip() && itinerary.since > journey::day(nowEpoch)) itinerary.since = journey::day(nowEpoch);
     if (stepDay > today()) stepDay = today();
     if (stepHistDay > today()) stepHistDay = today();
   }
@@ -555,6 +556,10 @@ bool Pet::taskReady(const EvolutionRule &r) const {
     case EvoTask::Attack: return atkStat() > defStat();
     case EvoTask::Defense: return atkStat() < defStat();
     case EvoTask::Equal: return atkStat() == defStat();
+    case EvoTask::Trip:
+      return evoAction >= r.amount || (itinerary.longTrip() &&
+             itinerary.stamps.has(itinerary.place) &&
+             journey::terrain(itinerary.place) == journey::evolutionSite(r.target));
     case EvoTask::Rain: {
       const auto kind = weatherShown(millis());
       return kind == WX_RAIN || kind == WX_STORM;
@@ -680,6 +685,7 @@ bool Pet::dailyStep() {
     snapshotForParty();
     endedToBox = true;
     jobKind = JOB_NONE;
+    if (itinerary.mode == journey::Short) itinerary.home();
     newEgg();
   }
   dailyDay = day;
@@ -841,6 +847,19 @@ static uint8_t eggPool(uint8_t want) {
 //   pass 1: one it has, but whose line still has an evolution it has not seen
 //   pass 2: anything (the Pokedex is complete for these tiers)
 // Returns 0 if the region has nothing at all.
+uint8_t Pet::eggWeight(int16_t dex) const {
+  if (!itinerary.longTrip()) return 1;
+  const auto id = itinerary.place;
+  const auto &d = DEX_TBL[dex];
+  auto matches = [&](uint8_t t) { return d.type1 == t || d.type2 == t; };
+  uint8_t w = regionOfDex(dex) == journey::region(id) ? 2 : 1;
+  if (matches(journey::type(id))) w *= 3;
+  auto sky = journey::sky(id, lastSeenEpoch);
+  if ((sky == journey::Snow && matches(T_ICE)) || (sky == journey::Rain && matches(T_WATER)) ||
+      (sky == journey::Stars && matches(T_DARK)) || (sky == journey::Blossom && matches(T_GRASS))) w *= 2;
+  return w;
+}
+
 int16_t Pet::eggRoll(uint8_t use, uint8_t tier) const {
   const RegionInfo &rg = REGIONS[use % REGION_COUNT];
   for (int pass = 0; pass < 3; pass++) {
@@ -860,13 +879,14 @@ int16_t Pet::eggRoll(uint8_t use, uint8_t tier) const {
         // its dex slot; it is simply not something an egg can contain.
         if (!speciesHasArt(d)) continue;
         candidates[(d - 1) >> 3] |= 1u << ((d - 1) & 7);
-        ++n;
+        n += eggWeight(d);
       }
       if (!n) continue;
       int pick = random(n);
       for (int16_t d = rg.lo; d <= rg.hi; ++d) {
         if (!(candidates[(d - 1) >> 3] & (1u << ((d - 1) & 7)))) continue;
-        if (pick-- == 0) return d;
+        pick -= eggWeight(d);
+        if (pick < 0) return d;
       }
     }
   }
@@ -1694,6 +1714,7 @@ void Pet::feedBerry(uint8_t color) {
   else gainExperience(ExpRules::care);
   if (lovesBerry(color)) { noteMission(MIS_FEED_FAV, 1); questNote(QK_FAVBERRY); }
   noteMission(MIS_FEED, 1);
+  itinerary.note(journey::Meal);
   bumpTally(TALLY_MEALS);
   earnCoins(1, true);
   eatUntil = millis() + EAT_ANIM_MS;
@@ -1709,6 +1730,7 @@ void Pet::feedCandy() {
   joy = clamp100(joy + 12);
   weight = clamp100(weight + 12);  // treats take their toll
   noteMission(MIS_FEED, 1);
+  itinerary.note(journey::Meal);
   bumpTally(TALLY_MEALS);
   earnCoins(1, true);
   eatUntil = millis() + EAT_ANIM_MS;
@@ -2468,6 +2490,7 @@ bool Pet::eatFood(uint8_t f) {
   if (ceremony != CER_NONE || isEgg() || sleeping) return false;
   const FoodInfo &fi = foodInfo(f);
   if (fullness >= 90 && fi.food > 0) noteOverfeed(fi.sweet ? 2 : 1);   // already full: a binge
+  itinerary.note(journey::Meal);
   bumpTally(TALLY_MEALS);
   if (f >= FOOD_SHOP_COUNT) { addBond(2); questNote(QK_MEAL); noteMission(MIS_HOMEMEAL, 1); }   // home-cooked
   grantWish(WISH_FOOD, f);
@@ -3002,12 +3025,45 @@ uint32_t Pet::tripSecsForRoll(uint32_t roll) {
 
 uint8_t Pet::tripCoinsForRoll(uint8_t roll) { return (uint8_t)(5 + roll % 6); }
 
+bool Pet::startTour(uint32_t roll) {
+  if (tripBlocked() || !itinerary.arrive(journey::Tour, lastSeenEpoch, regionsInPlay(), roll)) return false;
+  save();
+  return true;
+}
+
+bool Pet::toggleReturn() {
+  if (!itinerary.longTrip()) return false;
+  itinerary.mode = itinerary.mode == journey::Tour ? journey::Returning : journey::Tour;
+  save();
+  return true;
+}
+
+bool Pet::stampPlace() {
+  const auto id = itinerary.place;
+  if (!itinerary.away() || !itinerary.stamps.add(id)) return false;
+  if (itinerary.stamps.count() % 5 == 0 && wildBalls[2] < BALL_STACK_MAX) ++wildBalls[2];
+  if (itinerary.stamps.count(journey::region(id)) == journey::size(journey::region(id))) earnCoins(100, false);
+  save();
+  return true;
+}
+
+bool Pet::claimPlace() {
+  if (!itinerary.claim()) return false;
+  earnCoins(15, false);
+  static_assert(EVO_ITEM_COUNT >= 39 && EVO_ITEM_COUNT <= 64, "Review travel souvenir IDs");
+  evoBag |= uint64_t(1) << (journey::souvenir(itinerary.place) - 1);
+  if (wildBalls[1] < BALL_STACK_MAX) ++wildBalls[1];
+  save();
+  return true;
+}
+
 bool Pet::tripBlocked() const {
-  return isEgg() || awaitingStarter() || ceremony != CER_NONE || sleeping || isSick() || atWork();
+  return itinerary.longTrip() || isEgg() || awaitingStarter() || ceremony != CER_NONE || sleeping || isSick() || atWork();
 }
 
 bool Pet::startTrip(uint32_t secsRoll) {
   if (tripBlocked() || !tripsLeft() || tripTooLate(lastSeenEpoch)) return false;
+  if (!itinerary.arrive(journey::Short, lastSeenEpoch, regionsInPlay(), secsRoll)) return false;
   if (tripDay != today() + 1) { tripDay = today() + 1; tripsToday = 0; }
   tripsToday++;
   jobKind = JOB_TRIP;
@@ -3017,15 +3073,18 @@ bool Pet::startTrip(uint32_t secsRoll) {
 }
 
 void Pet::finishTripIfDue() {
+  if (itinerary.longTrip() && itinerary.advance(lastSeenEpoch, regionsInPlay())) save();
   if (jobKind != JOB_TRIP || !lastSeenEpoch) return;
   // A backwards clock change cannot extend a trip beyond its maximum duration.
   if (jobUntil > lastSeenEpoch && jobUntil - lastSeenEpoch <= TRIP_MAX_SECS) return;
   jobKind = JOB_NONE;
+  itinerary.home();
   payTale(tripTaleForRoll((uint8_t)random(100)), (uint8_t)random(6), (uint32_t)random(100000));
 }
 
 void Pet::callBackTrip() {
   if (jobKind != JOB_TRIP) return;
+  itinerary.home();
   jobKind = JOB_NONE;
   jobUntil = 0;
   save();
@@ -3095,7 +3154,7 @@ void Pet::readTale() {
 }
 
 bool Pet::startJob(uint8_t k) {
-  if (k == JOB_NONE || k >= JOB_KINDS || isEgg() || sleeping || isSick() || atWork() || jobDoneToday() || !lastSeenEpoch) return false;
+  if (itinerary.longTrip() || k == JOB_NONE || k >= JOB_KINDS || isEgg() || sleeping || isSick() || atWork() || jobDoneToday() || !lastSeenEpoch) return false;
   jobKind = k;
   jobUntil = lastSeenEpoch + JOB_SECS;
   jobDay = today();
@@ -3532,6 +3591,7 @@ FishResult Pet::fishCatch() {
   if (fishDay != today()) { fishDay = today(); fishToday = 0; }
   bool pays = fishToday < FISH_PER_DAY;
   if (fishToday < 255) fishToday++;
+  itinerary.note(journey::CatchFish);
   bumpTally(TALLY_FISH);
   grantWish(WISH_FISH);
   questNote(QK_FISH);
@@ -4011,6 +4071,7 @@ void Pet::save() {
   prefs.putUChar("scr", secretRun);
   prefs.putUChar("skn", shakeToday);
   prefs.putUInt("skd", shakeDay);
+  prefs.putBytes("journey", &itinerary, sizeof(itinerary));
   prefs.putUChar("tpn", tripsToday);
   prefs.putBytes("passport", &passport, sizeof(passport));
   prefs.putUInt("tpd", tripDay);
@@ -4269,6 +4330,10 @@ void Pet::load() {
   shakeDay = prefs.getUInt("skd", 0);
   hpPct = prefs.getUChar("hpp", 100);
   if (hpPct > 100) hpPct = 100;
+  journey::State route;
+  if (prefs.getBytes("journey", &route, sizeof(route)) == sizeof(route) && route.valid())
+    itinerary = route;
+  else itinerary = {};
   tripsToday = prefs.getUChar("tpn", 0);
   Passport stored;
   if (prefs.getBytes("passport", &stored, sizeof(stored)) == sizeof(stored) && stored.valid())
@@ -4519,8 +4584,14 @@ void Pet::load() {
   contestWeek = prefs.getUInt("ctw", 0);
   if (prefs.getBytesLength("rib") == sizeof(ribbons)) prefs.getBytes("rib", ribbons, sizeof(ribbons));
   jobKind = prefs.getUChar("jbk", 0);
-  if (jobKind > JOB_TRIP) jobKind = JOB_NONE;
   jobUntil = prefs.getUInt("jbu", 0);
+  if (jobKind > JOB_TRIP) jobKind = JOB_NONE;
+  if (itinerary.mode == journey::Short && jobKind != JOB_TRIP) itinerary.home();
+  if (itinerary.longTrip() && jobKind != JOB_NONE) itinerary.home();
+  if (jobKind == JOB_TRIP && itinerary.mode != journey::Short) {
+    itinerary.home();
+    itinerary.arrive(journey::Short, jobUntil, regionsInPlay(), jobUntil);
+  }
   jobDay = prefs.getUInt("jbd", 0);
   mailDay = prefs.getUInt("mld", 0);
   mailKind = prefs.getUChar("mlk", 0);
