@@ -62,7 +62,7 @@ tools/emu/tamapoke-emu --save "$d/shot.nvs" --shot btlmoves --lvl 73 --iv 31 --d
 sips -s format png "$d/shot.ppm" --out "$d/shot.png"  # macOS
 ```
 
-`--shot` accepts `main`, `battle`, `profile`, `medals`, `progress`, `gallery`,
+`--shot` accepts `battles`, `trainers`, `gyms`, `practice`, `encounter`, `tower`, `cup`, `main`, `battle`, `profile`, `medals`, `progress`, `gallery`,
 `clock` (or `clock0`…`clock4` for the first five settings pages), `menu`, `party`, `partyfull`, `egg`, `starter`. `--lvl`, `--iv` and
 `--dex` set up the pet first.
 

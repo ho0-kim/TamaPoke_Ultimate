@@ -50,7 +50,7 @@ tools/emu/tamapoke-emu --save "$d/shot.nvs" --lang 8 --shot btlmoves --lvl 73 --
 sips -s format png "$d/shot.ppm" --out "$d/shot.png"
 ```
 
-`--shot` に `main`、`battle`、`profile`、`medals`、`progress`、`gallery`、`clock`、`clock0`～`clock4`、`menu`、`party`、`partyfull`、`egg`、`starter` などを指定できます。`clock3` は言語設定です。`--lvl`、`--iv`、`--dex` で相棒の状態を設定できます。
+`--shot` に `battles`、`trainers`、`gyms`、`practice`、`encounter`、`tower`、`cup`、`main`、`battle`、`profile`、`medals`、`progress`、`gallery`、`clock`、`clock0`～`clock4`、`menu`、`party`、`partyfull`、`egg`、`starter` などを指定できます。`clock3` は言語設定です。`--lvl`、`--iv`、`--dex` で相棒の状態を設定できます。
 
 `bash tools/make_screens.sh` で9言語の画像を `web/screens/` に出力します。ガイド用に `outings`、`wallet`、`gifts`、`experience`、`evolution`、`stadium` なども撮影します。
 
