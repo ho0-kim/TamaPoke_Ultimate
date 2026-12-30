@@ -72,7 +72,7 @@
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
 extern PaintedScene gPainted;   // the painted picture on screen (drawPainted)
 
-#define FW_VERSION "1.18.0-ultimate"
+#define FW_VERSION "1.18.1-ultimate"
 #include "mina.h"
 #include "mina_tiles.h"
 #define PET_CRY_GAP_MS 6000  // minimum time between cries from petting
@@ -5524,7 +5524,7 @@ void render() {
   if (weatherPage && (pet.awaitingStarter() || pet.ceremony || pet.hasLearnOffer() || pet.isEgg())) weatherPage = 0;
   if (weatherPage) { renderWeather(); return; }
   if (hall::page && (pet.awaitingStarter() || pet.ceremony || pet.hasLearnOffer())) hall::page = hall::Closed;
-  if (hall::page) { hall::render(); return; }
+  if (hall::page) { hall::render(); gfx->flush(); return; }
   if (pet.awaitingStarter()) {  // first game: region, then starter
     if (!starterRegionDone) renderRegionPick(RPICK_FOR_START);
     else renderStarterSelect();
@@ -5622,6 +5622,7 @@ void render() {
   if (placeScene) {
     renderPlace();
     hall::banner();
+    gfx->flush();
     return;
   }
   if (arcadeView) {
@@ -14922,7 +14923,6 @@ void renderPlace() {
   drawPlaceButtons(act, on);
   drawPlaceMsg();
   drawFpToast();
-  gfx->flush();
 }
 
 void placeTap(int16_t x, int16_t y) {
@@ -15404,7 +15404,6 @@ bool renderPlaceExtra() {
   else return false;
   drawPlaceMsg();
   drawFpToast();
-  gfx->flush();
   return true;
 }
 
@@ -16504,7 +16503,6 @@ bool renderPlaceFamily() {
   if (placeScene == PLACE_ADVENTURE && placeFriend && placeMsgUntil) fpThumb(placeFriend, 340, 230, 2, false);
   drawPlaceMsg();
   drawFpToast();
-  gfx->flush();
   return true;
 }
 
@@ -19361,7 +19359,6 @@ bool renderPlaceTown() {
   }
   drawPlaceMsg();
   drawFpToast();
-  gfx->flush();
   return true;
 }
 
