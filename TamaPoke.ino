@@ -12003,9 +12003,13 @@ static void fpLoseLife(uint8_t g) {
   if (++fpMisses >= fpLives) fpFinish(g);
 }
 
-static void fpPoint(uint8_t pts) {
+static void fpAddScore(uint8_t pts) {
   uint16_t s = fpScore + pts;
   fpScore = s > 250 ? 250 : s;
+}
+
+static void fpPoint(uint8_t pts) {
+  fpAddScore(pts);
   sfxPlay(SFX_PLAY);
 }
 
@@ -18761,13 +18765,15 @@ static void peekRender(uint32_t now) {
 uint8_t sgN = 3, sgRounds = 0, sgI = 0;
 uint16_t sgGap[SG_MAX];
 uint32_t sgTap[SG_MAX], sgNextAt = 0, sgFlashUntil = 0;
+bool sgByEar = false;
 uint8_t sgPhase = 0;          // 0 listen, 1 your turn, 2 the verdict
 
 static void sgNew(uint32_t now) {
   static const uint16_t G[3] = { 280, 440, 640 };
   sgN = (uint8_t)(3 + sgRounds / 2 > SG_MAX ? SG_MAX : 3 + sgRounds / 2);
   for (int i = 0; i < sgN - 1; i++) sgGap[i] = G[random(3)];
-  sgPhase = 0; sgI = 0; sgNextAt = now + 900;
+  sgByEar = fpScore >= 20;
+  sgPhase = 0; sgI = 0; sgFlashUntil = 0; sgNextAt = now + 900;
   fpPhase = FP_PH_PLAY;
 }
 
@@ -18780,7 +18786,7 @@ static void songTap(int16_t, int16_t) {
   uint32_t now = millis();
   sgTap[sgI++] = now;
   sgFlashUntil = now + 140;
-  sfxPlay(SFX_PLAY);
+  sfxPlay(SFX_BEAT);
   if (sgI < sgN) return;
   bool ok = true;
   for (int i = 0; i < sgN - 1; i++) if (abs((int)(sgTap[i + 1] - sgTap[i]) - (int)sgGap[i]) > sgTol()) ok = false;
@@ -18788,16 +18794,20 @@ static void songTap(int16_t, int16_t) {
   sgPhase = 2;
   fpPhase = FP_PH_REVEAL;
   sgNextAt = now + 900;
-  if (ok) { fpPoint(sgN); sgRounds++; }
+  if (ok) { fpAddScore(sgN); sgRounds++; }
   else fpLoseLife(MINI_SONG);
 }
 
 static void songRender(uint32_t now) {
   if (sgPhase == 0 && fpReached(now, sgNextAt)) {       // the pet plays the beat
-    sfxPlay(SFX_HEART);
-    sgFlashUntil = now + 160;
-    if (sgI + 1 >= sgN) { sgPhase = 1; sgI = 0; sgNextAt = now + 4000; }
-    else sgNextAt = now + sgGap[sgI++];
+    if (sgI == sgN) {
+      sgPhase = 1; sgI = 0; sgNextAt = now + 4000;
+    } else {
+      sfxPlay(SFX_BEAT);
+      sgFlashUntil = now + 160;
+      ++sgI;
+      sgNextAt = sgI == sgN ? sgFlashUntil : now + sgGap[sgI - 1];
+    }
   } else if (sgPhase == 1 && (sgI ? fpReached(now, sgTap[sgI - 1] + 2500) : fpReached(now, sgNextAt))) {   // stopped, or never began
     fpGood = false; sgPhase = 2; fpPhase = FP_PH_REVEAL; sgNextAt = now + 900;
     fpLoseLife(MINI_SONG);
@@ -18808,18 +18818,18 @@ static void songRender(uint32_t now) {
   // the beat written out: spaced by time until 20 points, evenly after (by ear)
   uint32_t total = 0;
   for (int i = 0; i < sgN - 1; i++) total += sgGap[i];
-  bool byEar = fpScore >= 20;
+  bool beat = sgI && !fpReached(now, sgFlashUntil);
   uint32_t acc = 0;
   for (int i = 0; i < sgN; i++) {
-    int x = byEar ? 90 + i * 286 / (sgN - 1) : 90 + (int)(acc * 286 / (total ? total : 1));
+    int x = sgByEar ? 90 + i * 286 / (sgN - 1) : 90 + (int)(acc * 286 / (total ? total : 1));
     if (i < sgN - 1) acc += sgGap[i];
-    bool done = sgPhase == 0 ? i < sgI || (i == sgI && fpActive(now, sgFlashUntil)) : sgPhase == 1 ? i < sgI : true;
-    uint16_t col = sgPhase == 2 ? (fpGood ? UI_BAR_OK : UI_BAR_BAD) : done ? UI_BAR_WARN : UI_TRACK_TEXT;
+    uint16_t col = UI_TRACK_TEXT;
+    if (beat && i == sgI - 1) col = UI_BAR_WARN;
+    if (!beat && sgPhase == 2) col = fpGood ? UI_BAR_OK : UI_BAR_BAD;
     gfx->fillCircle(x, 190, 13, col);
     gfx->drawCircle(x, 190, 13, UI_INK);
     gfx->fillRect(x + 10, 150, 4, 40, col);
   }
-  bool beat = fpActive(now, sgFlashUntil);
   fpDrawPet(CX, 380 - (beat ? 14 : 0), beat ? PMD_HOP : PMD_IDLE, 3);
   if (beat) for (int k = 0; k < 3; k++) gfx->drawCircle(CX, 300, 60 + k * 14, lerp565(UI_BAR_WARN, UI_WHITE, k, 4));
   fpFeedback(300);
