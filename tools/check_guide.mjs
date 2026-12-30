@@ -32,6 +32,12 @@ for (const lang of ['en','es','fr','de','it','pt','zh','ko','ja']) {
   const readme = read('../README'+(lang==='en'?'':lang==='zh'?'.zh-CN':'.'+lang)+'.md');
   assert(readme.includes('0b189ad') && readme.includes('9424e31'));
   const guide = site+'guide/?lang='+lang;
+  for (const [button, target] of [['install', site+'?lang='+lang], ['guide', guide]]) {
+    const path = 'docs/buttons/'+button+'-'+lang+'.svg';
+    assert(readme.includes(']('+path+')]('+target+')'), 'Check README button link for '+path);
+    const icon = read('../'+path).match(/<path\b[^>]*>/)?.[0];
+    assert.match(icon ?? '', /\bstroke-width="2"/, 'Restore the 2px icon stroke in '+path);
+  }
   const required = new Set([site+'?lang='+lang, guide, ...['evolution','dex','moves'].map(id=>guide+'#'+id)]);
   for(const link of readme.matchAll(/(?:src="|\]\()([^")]+)[")]/g)){
     if(link[1].startsWith(site)) {
