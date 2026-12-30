@@ -204,7 +204,7 @@ static void writePPM(const char *path) {
 
 static int g_shotHour = -1;   // --hour h: photograph at that hour of the day
 static int g_shotSteps = -1;  // --steps n: photograph with n steps walked today
-static int g_shotLang = -1;   // --lang n: photograph in another language
+static int g_shotLang = -1;   // --lang n: override the saved language
 
 void drawSplash();
 static int shotMode(const char *screen, const char *out, int lvl, int iv, int dex) {
@@ -525,6 +525,7 @@ int main(int argc, char **argv) {
          emuTimeScale());
 
   setup();
+  if (g_shotLang >= 0) setLang((Lang)g_shotLang);
 
   bool run = true;
   std::vector<uint32_t> px(PANEL * PANEL);

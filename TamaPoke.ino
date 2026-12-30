@@ -71,7 +71,7 @@
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
 extern PaintedScene gPainted;   // the painted picture on screen (drawPainted)
 
-#define FW_VERSION "1.16.1-ultimate"
+#define FW_VERSION "1.17.0-ultimate"
 #include "mina.h"
 #include "mina_tiles.h"
 #define PET_CRY_GAP_MS 6000  // minimum time between cries from petting
@@ -2221,7 +2221,7 @@ void handleSerial() {
     Serial.printf("wxstatus enabled=%d configured=%d busy=%d fresh=%d source=%s hours=%u days=%u city=%d page=%u\n",
                   wifiWeatherEnabled(), wifiNetwork()[0] != 0, wifiWeatherUpdating(),
                   weatherFresh(millis()), sources[w.place.source], w.hours, w.days,
-                  weatherCity(w.place, false)[0] != 0, weatherPage);
+                  weatherCity(w.place)[0] != 0, weatherPage);
     Serial.println("DONE");
   } else if (line == "HEALTH") {
     Serial.printf("up=%lus heap=%u min=%u sd=%d mon=%d\n",
@@ -2232,10 +2232,10 @@ void handleSerial() {
     Serial.printf("psram=%u screen=%s btlspr=%d/%d\n", (unsigned)ESP.getFreePsram(),
                   SCREEN_NAME[uiCurrentScreen() % SCR_COUNT],
                   btlPmd[0].loaded ? 1 : 0, btlPmd[1].loaded ? 1 : 0);
-    Serial.printf("fw=%s frames=%lu screen_on=%d touch_init=%d xp_guide=%d hub=%d gifts=%u\n", FW_VERSION,
+    Serial.printf("fw=%s frames=%lu screen_on=%d touch_init=%d xp_guide=%d hub=%d gifts=%u lang=%u\n", FW_VERSION,
                   (unsigned long)renderedFrames, !screenOff, touchOk,
                   cardOpen && cardPage >= XP_GUIDE ? cardPage - XP_GUIDE + 1 : 0,
-                  hubOpen ? hubPage + 1 : 0, (unsigned)pet.gifts.count);
+                  hubOpen ? hubPage + 1 : 0, (unsigned)pet.gifts.count, (unsigned)gLang);
     Serial.println("DONE");
   } else if (line == "PERF") {
     bool reader = false;
@@ -6277,7 +6277,7 @@ static void stepTime(int &hour, int &minute, bool alarm, int dir) {
 
 static const char *const DATE_UNITS[LANG_COUNT][3] = {
   {"DD","MM","AAAA"}, {"DD","MM","YYYY"}, {"JJ","MM","AAAA"}, {"TT","MM","JJJJ"},
-  {"GG","MM","AAAA"}, {"DD","MM","AAAA"}, {"日","月","年"}, {"일","월","년"}
+  {"GG","MM","AAAA"}, {"DD","MM","AAAA"}, {"日","月","年"}, {"일","월","년"}, {"日","月","年"}
 };
 #define DATE_ORDER_X(i) (CX + ((i) - 1) * 120 - DATE_ORDER_W / 2)
 #define DATE_ORDER_Y 71
@@ -6286,7 +6286,7 @@ static const char *const DATE_UNITS[LANG_COUNT][3] = {
 
 static void drawDateOrders() {
   const auto &units = DATE_UNITS[gLang];
-  const UiFont &font = gLang == LANG_KO || gLang == LANG_ZH ? UIF_SMALL : UIF_TINY;
+  const UiFont &font = gLang == LANG_KO || gLang == LANG_ZH || gLang == LANG_JA ? UIF_SMALL : UIF_TINY;
   for (int i = 0; i < DATE_ORDER_COUNT; ++i) {
     int x = DATE_ORDER_X(i);
     bool selected = i == gDateOrder;
@@ -6371,25 +6371,23 @@ static void drawClockEditor(bool date, bool alarm) {
 #define VOL_BAR_W 114
 #define BRI_ROW_Y 214
 
-// language page: a 2-column grid, one pill per language
-#define LANG_GRID_X 68
-#define LANG_GRID_Y 92
-#define LANG_CELL_W 160
-#define LANG_CELL_H 48
+#define LANG_CELL_W 116
+#define LANG_CELL_H 60
 #define LANG_CELL_GAP 8
-// the language's own name, which is never translated; ASCII except zh/ko,
-// whose glyphs come from cjkfont.h
+#define LANG_GRID_X (CX - (3 * LANG_CELL_W + 2 * LANG_CELL_GAP) / 2)
+#define LANG_GRID_Y 120
+static_assert(LANG_COUNT == 9, "Update the 3x3 language grid");
 static const char *const LANG_NAMES[LANG_COUNT] = {
   "Espanol", "English", "Francais", "Deutsch", "Italiano", "Portugues",
-  "中文", "한국어" };
+  "中文", "한국어", "日本語" };
 // The order the pills are SHOWN in. The Lang enum is what NVS stores, so it
 // must never be reordered; this table is the only place the display order lives.
 static const Lang LANG_ORDER[LANG_COUNT] = {
-  LANG_EN, LANG_ZH, LANG_ES, LANG_KO, LANG_FR, LANG_DE, LANG_IT, LANG_PT };
+  LANG_EN, LANG_ZH, LANG_ES, LANG_KO, LANG_FR, LANG_DE, LANG_IT, LANG_PT, LANG_JA };
 
 static void langCell(int i, int &x, int &y) {
-  x = LANG_GRID_X + (i % 2) * (LANG_CELL_W + LANG_CELL_GAP);
-  y = LANG_GRID_Y + (i / 2) * (LANG_CELL_H + LANG_CELL_GAP);
+  x = LANG_GRID_X + (i % 3) * (LANG_CELL_W + LANG_CELL_GAP);
+  y = LANG_GRID_Y + (i / 3) * (LANG_CELL_H + LANG_CELL_GAP);
 }
 
 static void settingsTitle(const char *s) {
@@ -7308,7 +7306,7 @@ void drawMoveRow(int y, uint8_t mv, bool highlight, int16_t dex) {
   bool stab = hasStab(dex, m.type) && m.cat != MC_STATUS;
   int cw = drawTypeChipBig(82, y + 28, m.type);
   if (stab) {
-    const char *bonus = gLang == LANG_KO ? "자속" : gLang == LANG_ZH ? "本系" : "STAB";
+    const char *bonus = gLang == LANG_KO ? "자속" : gLang == LANG_ZH ? "本系" : gLang == LANG_JA ? "タイプ一致" : "STAB";
     uiText(UIF_TINY, 82 + cw + 8, y + 43, bonus, DEX_TBL[dex].accent, 0);
   }
   char pw[16];

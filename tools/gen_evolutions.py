@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Generate compact, offline evolution lists indexed by national number."""
 import argparse
+from gen_species_names import LANGS as LANGS_BY_ID
 import json
 from dex_data import DEX, EEVEE_BRANCHES
 from evolution_data import ROOT, RULES, ITEMS
 from gen_moves import MOVES, LEARNSETS, ident
 
 TASKS = 'Attack Defense Equal Walk Uses Fairy Rain Trip Trade Ally Dark Space Wins Critical Damage Recoil Coins Invert Spin'.split()
-LANGS = 'es en fr de it pt zh ko'.split()
+LANGS = [key.lower() for key in LANGS_BY_ID]
 
 
 def generate():
@@ -61,7 +62,7 @@ def generate():
     for i in range(0, len(offsets), 16):
         out.append('  ' + ', '.join(map(str, offsets[i:i+16])) + ',')
     out += ['};', 'static_assert(sizeof(EVO_OFFSETS)/sizeof(*EVO_OFFSETS) == DEX_COUNT + 2, "Regenerate evolution rules");',
-            'inline constexpr const char *EVO_ITEMS[][8] = {']
+            f'inline constexpr const char *EVO_ITEMS[][{len(LANGS)}] = {{']
     for row in ITEMS:
         assert all(row[k] for k in LANGS)
         out.append('  { ' + ', '.join(json.dumps(row[k], ensure_ascii=False) for k in LANGS) + ' },')

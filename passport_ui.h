@@ -13,7 +13,7 @@ static uint8_t foundShards = 0;
 static const char *bookTitle() {
   static const char *const titles[LANG_COUNT] = {
     "Pasaporte", "Passport", "Passeport", "Reisepass",
-    "Passaporto", "Passaporte", "旅行记录", "여행 기록"
+    "Passaporto", "Passaporte", "旅行记录", "여행 기록", "旅の記録"
   };
   return titles[gLang];
 }

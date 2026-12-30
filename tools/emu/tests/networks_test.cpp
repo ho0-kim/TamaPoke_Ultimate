@@ -179,6 +179,6 @@ static void menus() {
   tap(0);assert(net.book.off);tap(0);assert(!net.book.off);
   tap(1);screen("consent");onTap(155,380);tap(4);screen("status");
   onSwipeV(1);assert(!clockOpen);
-  puts("PASS eight translations, screen flush, keyboard, flags, scan, cancel, delete, rate and power");
+  puts("PASS all translations, screen flush, keyboard, flags, scan, cancel, delete, rate and power");
 }
 int main(){storageTests();scheduleTests();menus();}

@@ -4,6 +4,7 @@
 #include "Preferences.h"
 #include "pet.h"
 #include "settings_pages.h"
+#include "i18n.h"
 #include "touch_assist.h"
 #include "weather.h"
 #include <chrono>
@@ -128,6 +129,17 @@ int main() {
   ck(pet.alarmOn && pet.alarmH==7 && pet.alarmM==0,"alarm keeps its five minute step");
   pet.alarmOn=false;
   openClock();
+  const Lang previous = gLang;
+  settingsPage = SET_LANG;
+  const Lang expected[] = {LANG_EN, LANG_ZH, LANG_ES, LANG_KO, LANG_FR, LANG_DE, LANG_IT, LANG_PT, LANG_JA};
+  static_assert(sizeof(expected) / sizeof(*expected) == LANG_COUNT);
+  for (int i = 0; i < LANG_COUNT; ++i) {
+    press(109 + 124*(i%3), 150 + 68*(i/3));
+    loadLang();
+    ck(gLang == expected[i], "language cell selects and saves the displayed language");
+  }
+  setLang(previous);
+  settingsPage = SET_TIME;
   auto swipeRight = [] { finger(115,150,true); finger(290,150,true); finger(290,150,false); };
   swipeRight();
   ck(clockOpen && settingsPage==SET_ABOUT,"one right swipe from time opens About");

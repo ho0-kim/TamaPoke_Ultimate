@@ -299,7 +299,8 @@ static const char *touchLabel(TouchLabel id) {
     {"Tocco","Aiuto","Calibra","Ripristina","Tocca il centro","Annulla","Salva","Riprova","Errore salvataggio","Riprova"},
     {"Toque","Ajuda","Calibrar","Redefinir","Toque no centro","Cancelar","Salvar","Tentar de novo","Erro ao salvar","Tente de novo"},
     {"触摸校准","辅助","开始校准","重置","点击圆心","取消","保存","重试","保存失败","请重试"},
-    {"터치 보정","터치 도움","개인 보정 시작","보정값 초기화","원 중심을 누르세요","취소","저장","다시 측정","저장 실패","다시 누르세요"}
+    {"터치 보정","터치 도움","개인 보정 시작","보정값 초기화","원 중심을 누르세요","취소","저장","다시 측정","저장 실패","다시 누르세요"},
+    {"タッチ補正", "タッチ補助", "個人設定を開始", "補正をリセット", "円の中心をタップ", "キャンセル", "保存", "やり直す", "保存失敗", "再度タップ"}
   };
   return labels[gLang][id];
 }

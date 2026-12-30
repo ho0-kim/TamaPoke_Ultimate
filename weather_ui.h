@@ -16,7 +16,8 @@ static const char *wxText(int key) {
     {"Ora","Oraria","7 giorni","Percepita","Umidità","Precip.","Vento","Aggiornato","Aggiorna","Ricerca...","Nessun dato","Attiva il meteo sul sito","GPS recente","Browser","Sereno","Nuvoloso","Nebbia","Pioggia","Neve","Temporale","Precedente"},
     {"Agora","Por hora","7 dias","Sensação","Umidade","Precip.","Vento","Atualizado","Atualizar","Buscando...","Sem dados","Ative o clima no instalador","GPS recente","Navegador","Limpo","Nublado","Névoa","Chuva","Neve","Tempestade","Anterior"},
     {"现在","逐小时","7天","体感","湿度","降水概率","风速","更新","刷新","更新中...","暂无数据","请在安装页面启用天气","上次GPS","浏览器","晴","多云","雾","雨","雪","雷暴","旧数据"},
-    {"현재","시간별","7일","체감온도","습도","강수확률","풍속","갱신","새로고침","갱신 중...","정보 없음","설치 페이지에서 날씨를 켜세요","최근 GPS","브라우저","맑음","흐림","안개","비","눈","뇌우","이전 자료"}
+    {"현재","시간별","7일","체감온도","습도","강수확률","풍속","갱신","새로고침","갱신 중...","정보 없음","설치 페이지에서 날씨를 켜세요","최근 GPS","브라우저","맑음","흐림","안개","비","눈","뇌우","이전 자료"},
+    {"現在", "時間別", "週間", "体感温度", "湿度", "降水確率", "風速", "更新", "今すぐ更新", "更新中…", "情報なし", "インストーラーで天気を有効に", "最近のGPS", "ブラウザ", "晴れ", "曇り", "霧", "雨", "雪", "雷雨", "前回の情報"}
   };
   return text[gLang][key];
 }
@@ -103,7 +104,8 @@ static void renderWeather() {
   uiTextFit(UIF_SMALL,CX,67,title,UI_WHITE,1,244);
   const char *src = w.place.source == WX_GPS ? "GPS" : w.place.source == WX_RECENT ? wxText(WT_RECENT) :
                     w.place.source == WX_IP ? "IP" : w.place.source == WX_BROWSER ? wxText(WT_BROWSER) : "";
-  const char *city = weatherCity(w.place, gLang == LANG_KO);
+  const char *city = weatherCity(w.place, gLang == LANG_JA ? CityLanguage::Japanese :
+                                 gLang == LANG_KO ? CityLanguage::Korean : CityLanguage::Latin);
   if (w.place.source) {
     if (*city) snprintf(buf,sizeof(buf),"~ %s  /  %s",city,src);
     else snprintf(buf,sizeof(buf),"%.2f, %.2f  /  %s",w.place.lat/100.0,w.place.lon/100.0,src);

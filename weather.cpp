@@ -177,7 +177,7 @@ WxPlace wxChoose(WxPlace gps, uint32_t fixedUtc, uint32_t nowUtc, WxPlace ip, Wx
   return ip.source == WX_IP ? ip : browser;
 }
 
-const char *weatherCity(WxPlace place, bool korean) {
+const char *weatherCity(WxPlace place, CityLanguage language) {
   if (place.source == WX_NO_PLACE) return "";
   const WxCity *best = nullptr;
   float scale = cosf(place.lat * 0.000174532925f);
@@ -191,7 +191,9 @@ const char *weatherCity(WxPlace place, bool korean) {
     float dist = dy*dy + dx*dx;
     if (dist < limit) { best = &c; limit = dist; }
   }
-  return best ? cityNames + (korean ? best->korean : best->name) : "";
+  if (!best) return "";
+  if (language == CityLanguage::Japanese) return cityNames + best->japanese;
+  return cityNames + (language == CityLanguage::Korean ? best->korean : best->name);
 }
 
 void weatherSet(const WeatherNow &w, uint32_t atMs) { gWx = w; gWxAt = atMs; gWxHave = true; }

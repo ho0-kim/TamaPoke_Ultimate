@@ -4,7 +4,7 @@
 #pragma once
 #include "i18n.h"
 
-static_assert(LANG_COUNT == 8, "Regenerate names");
+static_assert(LANG_COUNT == 9, "Regenerate names");
 static_assert(LANG_ES == 0, "Check name column order");
 static_assert(LANG_EN == 1, "Check name column order");
 static_assert(LANG_FR == 2, "Check name column order");
@@ -13,3553 +13,4325 @@ static_assert(LANG_IT == 4, "Check name column order");
 static_assert(LANG_PT == 5, "Check name column order");
 static_assert(LANG_ZH == 6, "Check name column order");
 static_assert(LANG_KO == 7, "Check name column order");
+static_assert(LANG_JA == 8, "Check name column order");
 static const char speciesNames[] =
   "Bulbasaur\0"
   "Bulbizarre\0"
   "Bisasam\0"
   "妙蛙种子\0"
   "이상해씨\0"
+  "フシギダネ\0"
   "Ivysaur\0"
   "Herbizarre\0"
   "Bisaknosp\0"
   "妙蛙草\0"
   "이상해풀\0"
+  "フシギソウ\0"
   "Venusaur\0"
   "Florizarre\0"
   "Bisaflor\0"
   "妙蛙花\0"
   "이상해꽃\0"
+  "フシギバナ\0"
   "Charmander\0"
   "Salamèche\0"
   "Glumanda\0"
   "小火龙\0"
   "파이리\0"
+  "ヒトカゲ\0"
   "Charmeleon\0"
   "Reptincel\0"
   "Glutexo\0"
   "火恐龙\0"
   "리자드\0"
+  "リザード\0"
   "Charizard\0"
   "Dracaufeu\0"
   "Glurak\0"
   "喷火龙\0"
   "리자몽\0"
+  "リザードン\0"
   "Squirtle\0"
   "Carapuce\0"
   "Schiggy\0"
   "杰尼龟\0"
   "꼬부기\0"
+  "ゼニガメ\0"
   "Wartortle\0"
   "Carabaffe\0"
   "Schillok\0"
   "卡咪龟\0"
   "어니부기\0"
+  "カメール\0"
   "Blastoise\0"
   "Tortank\0"
   "Turtok\0"
   "水箭龟\0"
   "거북왕\0"
+  "カメックス\0"
   "Caterpie\0"
   "Chenipan\0"
   "Raupy\0"
   "绿毛虫\0"
   "캐터피\0"
+  "キャタピー\0"
   "Metapod\0"
   "Chrysacier\0"
   "Safcon\0"
   "铁甲蛹\0"
   "단데기\0"
+  "トランセル\0"
   "Butterfree\0"
   "Papilusion\0"
   "Smettbo\0"
   "巴大蝶\0"
   "버터플\0"
+  "バタフリー\0"
   "Weedle\0"
   "Aspicot\0"
   "Hornliu\0"
   "独角虫\0"
   "뿔충이\0"
+  "ビードル\0"
   "Kakuna\0"
   "Coconfort\0"
   "Kokuna\0"
   "铁壳蛹\0"
   "딱충이\0"
+  "コクーン\0"
   "Beedrill\0"
   "Dardargnan\0"
   "Bibor\0"
   "大针蜂\0"
   "독침붕\0"
+  "スピアー\0"
   "Pidgey\0"
   "Roucool\0"
   "Taubsi\0"
   "波波\0"
   "구구\0"
+  "ポッポ\0"
   "Pidgeotto\0"
   "Roucoups\0"
   "Tauboga\0"
   "比比鸟\0"
   "피죤\0"
+  "ピジョン\0"
   "Pidgeot\0"
   "Roucarnage\0"
   "Tauboss\0"
   "大比鸟\0"
   "피죤투\0"
+  "ピジョット\0"
   "Rattata\0"
   "Rattfratz\0"
   "小拉达\0"
   "꼬렛\0"
+  "コラッタ\0"
   "Raticate\0"
   "Rattatac\0"
   "Rattikarl\0"
   "拉达\0"
   "레트라\0"
+  "ラッタ\0"
   "Spearow\0"
   "Piafabec\0"
   "Habitak\0"
   "烈雀\0"
   "깨비참\0"
+  "オニスズメ\0"
   "Fearow\0"
   "Rapasdepic\0"
   "Ibitak\0"
   "大嘴雀\0"
   "깨비드릴조\0"
+  "オニドリル\0"
   "Ekans\0"
   "Abo\0"
   "Rettan\0"
   "阿柏蛇\0"
   "아보\0"
+  "アーボ\0"
   "Arbok\0"
   "阿柏怪\0"
   "아보크\0"
+  "アーボック\0"
   "Pikachu\0"
   "皮卡丘\0"
   "피카츄\0"
+  "ピカチュウ\0"
   "Raichu\0"
   "雷丘\0"
   "라이츄\0"
+  "ライチュウ\0"
   "Sandshrew\0"
   "Sabelette\0"
   "Sandan\0"
   "穿山鼠\0"
   "모래두지\0"
+  "サンド\0"
   "Sandslash\0"
   "Sablaireau\0"
   "Sandamer\0"
   "穿山王\0"
   "고지\0"
+  "サンドパン\0"
   "Nidoran♀\0"
   "尼多兰\0"
   "니드런♀\0"
+  "ニドラン♀\0"
   "Nidorina\0"
   "尼多娜\0"
   "니드리나\0"
+  "ニドリーナ\0"
   "Nidoqueen\0"
   "尼多后\0"
   "니드퀸\0"
+  "ニドクイン\0"
   "Nidoran♂\0"
   "尼多朗\0"
   "니드런♂\0"
+  "ニドラン♂\0"
   "Nidorino\0"
   "尼多力诺\0"
   "니드리노\0"
+  "ニドリーノ\0"
   "Nidoking\0"
   "尼多王\0"
   "니드킹\0"
+  "ニドキング\0"
   "Clefairy\0"
   "Mélofée\0"
   "Piepi\0"
   "皮皮\0"
   "삐삐\0"
+  "ピッピ\0"
   "Clefable\0"
   "Mélodelfe\0"
   "Pixi\0"
   "皮可西\0"
   "픽시\0"
+  "ピクシー\0"
   "Vulpix\0"
   "Goupix\0"
   "六尾\0"
   "식스테일\0"
+  "ロコン\0"
   "Ninetales\0"
   "Feunard\0"
   "Vulnona\0"
   "九尾\0"
   "나인테일\0"
+  "キュウコン\0"
   "Jigglypuff\0"
   "Rondoudou\0"
   "Pummeluff\0"
   "胖丁\0"
   "푸린\0"
+  "プリン\0"
   "Wigglytuff\0"
   "Grodoudou\0"
   "Knuddeluff\0"
   "胖可丁\0"
   "푸크린\0"
+  "プクリン\0"
   "Zubat\0"
   "Nosferapti\0"
   "超音蝠\0"
   "주뱃\0"
+  "ズバット\0"
   "Golbat\0"
   "Nosferalto\0"
   "大嘴蝠\0"
   "골뱃\0"
+  "ゴルバット\0"
   "Oddish\0"
   "Mystherbe\0"
   "Myrapla\0"
   "走路草\0"
   "뚜벅쵸\0"
+  "ナゾノクサ\0"
   "Gloom\0"
   "Ortide\0"
   "Duflor\0"
   "臭臭花\0"
   "냄새꼬\0"
+  "クサイハナ\0"
   "Vileplume\0"
   "Rafflesia\0"
   "Giflor\0"
   "霸王花\0"
   "라플레시아\0"
+  "ラフレシア\0"
   "Paras\0"
   "派拉斯\0"
   "파라스\0"
+  "パラス\0"
   "Parasect\0"
   "Parasek\0"
   "派拉斯特\0"
   "파라섹트\0"
+  "パラセクト\0"
   "Venonat\0"
   "Mimitoss\0"
   "Bluzuk\0"
   "毛球\0"
   "콘팡\0"
+  "コンパン\0"
   "Venomoth\0"
   "Aéromite\0"
   "Omot\0"
   "摩鲁蛾\0"
   "도나리\0"
+  "モルフォン\0"
   "Diglett\0"
   "Taupiqueur\0"
   "Digda\0"
   "地鼠\0"
   "디그다\0"
+  "ディグダ\0"
   "Dugtrio\0"
   "Triopikeur\0"
   "Digdri\0"
   "三地鼠\0"
   "닥트리오\0"
+  "ダグトリオ\0"
   "Meowth\0"
   "Miaouss\0"
   "Mauzi\0"
   "喵喵\0"
   "나옹\0"
+  "ニャース\0"
   "Persian\0"
   "Snobilikat\0"
   "猫老大\0"
   "페르시온\0"
+  "ペルシアン\0"
   "Psyduck\0"
   "Psykokwak\0"
   "Enton\0"
   "可达鸭\0"
   "고라파덕\0"
+  "コダック\0"
   "Golduck\0"
   "Akwakwak\0"
   "Entoron\0"
   "哥达鸭\0"
   "골덕\0"
+  "ゴルダック\0"
   "Mankey\0"
   "Férosinge\0"
   "Menki\0"
   "猴怪\0"
   "망키\0"
+  "マンキー\0"
   "Primeape\0"
   "Colossinge\0"
   "Rasaff\0"
   "火暴猴\0"
   "성원숭\0"
+  "オコリザル\0"
   "Growlithe\0"
   "Caninos\0"
   "Fukano\0"
   "卡蒂狗\0"
   "가디\0"
+  "ガーディ\0"
   "Arcanine\0"
   "Arcanin\0"
   "Arkani\0"
   "风速狗\0"
   "윈디\0"
+  "ウインディ\0"
   "Poliwag\0"
   "Ptitard\0"
   "Quapsel\0"
   "蚊香蝌蚪\0"
   "발챙이\0"
+  "ニョロモ\0"
   "Poliwhirl\0"
   "Têtarte\0"
   "Quaputzi\0"
   "蚊香君\0"
   "슈륙챙이\0"
+  "ニョロゾ\0"
   "Poliwrath\0"
   "Tartard\0"
   "Quappo\0"
   "蚊香泳士\0"
   "강챙이\0"
+  "ニョロボン\0"
   "Abra\0"
   "凯西\0"
   "캐이시\0"
+  "ケーシィ\0"
   "Kadabra\0"
   "勇基拉\0"
   "윤겔라\0"
+  "ユンゲラー\0"
   "Alakazam\0"
   "Simsala\0"
   "胡地\0"
   "후딘\0"
+  "フーディン\0"
   "Machop\0"
   "Machoc\0"
   "Machollo\0"
   "腕力\0"
   "알통몬\0"
+  "ワンリキー\0"
   "Machoke\0"
   "Machopeur\0"
   "Maschock\0"
   "豪力\0"
   "근육몬\0"
+  "ゴーリキー\0"
   "Machamp\0"
   "Mackogneur\0"
   "Machomei\0"
   "怪力\0"
   "괴력몬\0"
+  "カイリキー\0"
   "Bellsprout\0"
   "Chétiflor\0"
   "Knofensa\0"
   "喇叭芽\0"
   "모다피\0"
+  "マダツボミ\0"
   "Weepinbell\0"
   "Boustiflor\0"
   "Ultrigaria\0"
   "口呆花\0"
   "우츠동\0"
+  "ウツドン\0"
   "Victreebel\0"
   "Empiflor\0"
   "Sarzenia\0"
   "大食花\0"
   "우츠보트\0"
+  "ウツボット\0"
   "Tentacool\0"
   "Tentacha\0"
   "玛瑙水母\0"
   "왕눈해\0"
+  "メノクラゲ\0"
   "Tentacruel\0"
   "Tentoxa\0"
   "毒刺水母\0"
   "독파리\0"
+  "ドククラゲ\0"
   "Geodude\0"
   "Racaillou\0"
   "Kleinstein\0"
   "小拳石\0"
   "꼬마돌\0"
+  "イシツブテ\0"
   "Graveler\0"
   "Gravalanch\0"
   "Georok\0"
   "隆隆石\0"
   "데구리\0"
+  "ゴローン\0"
   "Golem\0"
   "Grolem\0"
   "Geowaz\0"
   "隆隆岩\0"
   "딱구리\0"
+  "ゴローニャ\0"
   "Ponyta\0"
   "Ponita\0"
   "小火马\0"
   "포니타\0"
+  "ポニータ\0"
   "Rapidash\0"
   "Galopa\0"
   "Gallopa\0"
   "烈焰马\0"
   "날쌩마\0"
+  "ギャロップ\0"
   "Slowpoke\0"
   "Ramoloss\0"
   "Flegmon\0"
   "呆呆兽\0"
   "야돈\0"
+  "ヤドン\0"
   "Slowbro\0"
   "Flagadoss\0"
   "Lahmus\0"
   "呆壳兽\0"
   "야도란\0"
+  "ヤドラン\0"
   "Magnemite\0"
   "Magnéti\0"
   "Magnetilo\0"
   "小磁怪\0"
   "코일\0"
+  "コイル\0"
   "Magneton\0"
   "Magnéton\0"
   "三合一磁怪\0"
   "레어코일\0"
+  "レアコイル\0"
   "Farfetch’d\0"
   "Canarticho\0"
   "Porenta\0"
   "大葱鸭\0"
   "파오리\0"
+  "カモネギ\0"
   "Doduo\0"
   "Dodu\0"
   "嘟嘟\0"
   "두두\0"
+  "ドードー\0"
   "Dodrio\0"
   "Dodri\0"
   "嘟嘟利\0"
   "두트리오\0"
+  "ドードリオ\0"
   "Seel\0"
   "Otaria\0"
   "Jurob\0"
   "小海狮\0"
   "쥬쥬\0"
+  "パウワウ\0"
   "Dewgong\0"
   "Lamantine\0"
   "Jugong\0"
   "白海狮\0"
   "쥬레곤\0"
+  "ジュゴン\0"
   "Grimer\0"
   "Tadmorv\0"
   "Sleima\0"
   "臭泥\0"
   "질퍽이\0"
+  "ベトベター\0"
   "Muk\0"
   "Grotadmorv\0"
   "Sleimok\0"
   "臭臭泥\0"
   "질뻐기\0"
+  "ベトベトン\0"
   "Shellder\0"
   "Kokiyas\0"
   "Muschas\0"
   "大舌贝\0"
   "셀러\0"
+  "シェルダー\0"
   "Cloyster\0"
   "Crustabri\0"
   "Austos\0"
   "刺甲贝\0"
   "파르셀\0"
+  "パルシェン\0"
   "Gastly\0"
   "Fantominus\0"
   "Nebulak\0"
   "鬼斯\0"
   "고오스\0"
+  "ゴース\0"
   "Haunter\0"
   "Spectrum\0"
   "Alpollo\0"
   "鬼斯通\0"
   "고우스트\0"
+  "ゴースト\0"
   "Gengar\0"
   "Ectoplasma\0"
   "耿鬼\0"
   "팬텀\0"
+  "ゲンガー\0"
   "Onix\0"
   "大岩蛇\0"
   "롱스톤\0"
+  "イワーク\0"
   "Drowzee\0"
   "Soporifik\0"
   "Traumato\0"
   "催眠貘\0"
   "슬리프\0"
+  "スリープ\0"
   "Hypno\0"
   "Hypnomade\0"
   "引梦貘人\0"
   "슬리퍼\0"
+  "スリーパー\0"
   "Krabby\0"
   "大钳蟹\0"
   "크랩\0"
+  "クラブ\0"
   "Kingler\0"
   "Krabboss\0"
   "巨钳蟹\0"
   "킹크랩\0"
+  "キングラー\0"
   "Voltorb\0"
   "Voltorbe\0"
   "Voltobal\0"
   "霹雳电球\0"
   "찌리리공\0"
+  "ビリリダマ\0"
   "Electrode\0"
   "Électrode\0"
   "Lektrobal\0"
   "顽皮雷弹\0"
   "붐볼\0"
+  "マルマイン\0"
   "Exeggcute\0"
   "Noeunoeuf\0"
   "Owei\0"
   "蛋蛋\0"
   "아라리\0"
+  "タマタマ\0"
   "Exeggutor\0"
   "Noadkoko\0"
   "Kokowei\0"
   "椰蛋树\0"
   "나시\0"
+  "ナッシー\0"
   "Cubone\0"
   "Osselait\0"
   "Tragosso\0"
   "卡拉卡拉\0"
   "탕구리\0"
+  "カラカラ\0"
   "Marowak\0"
   "Ossatueur\0"
   "Knogga\0"
   "嘎啦嘎啦\0"
   "텅구리\0"
+  "ガラガラ\0"
   "Hitmonlee\0"
   "Kicklee\0"
   "飞腿郎\0"
   "시라소몬\0"
+  "サワムラー\0"
   "Hitmonchan\0"
   "Tygnon\0"
   "Nockchan\0"
   "快拳郎\0"
   "홍수몬\0"
+  "エビワラー\0"
   "Lickitung\0"
   "Excelangue\0"
   "Schlurp\0"
   "大舌头\0"
   "내루미\0"
+  "ベロリンガ\0"
   "Koffing\0"
   "Smogo\0"
   "Smogon\0"
   "瓦斯弹\0"
   "또가스\0"
+  "ドガース\0"
   "Weezing\0"
   "Smogogo\0"
   "Smogmog\0"
   "双弹瓦斯\0"
   "또도가스\0"
+  "マタドガス\0"
   "Rhyhorn\0"
   "Rhinocorne\0"
   "Rihorn\0"
   "独角犀牛\0"
   "뿔카노\0"
+  "サイホーン\0"
   "Rhydon\0"
   "Rhinoféros\0"
   "Rizeros\0"
   "钻角犀兽\0"
   "코뿌리\0"
+  "サイドン\0"
   "Chansey\0"
   "Leveinard\0"
   "Chaneira\0"
   "吉利蛋\0"
   "럭키\0"
+  "ラッキー\0"
   "Tangela\0"
   "Saquedeneu\0"
   "蔓藤怪\0"
   "덩쿠리\0"
+  "モンジャラ\0"
   "Kangaskhan\0"
   "Kangourex\0"
   "Kangama\0"
   "袋兽\0"
   "캥카\0"
+  "ガルーラ\0"
   "Horsea\0"
   "Hypotrempe\0"
   "Seeper\0"
   "墨海马\0"
   "쏘드라\0"
+  "タッツー\0"
   "Seadra\0"
   "Hypocéan\0"
   "Seemon\0"
   "海刺龙\0"
   "시드라\0"
+  "シードラ\0"
   "Goldeen\0"
   "Poissirène\0"
   "Goldini\0"
   "角金鱼\0"
   "콘치\0"
+  "トサキント\0"
   "Seaking\0"
   "Poissoroy\0"
   "Golking\0"
   "金鱼王\0"
   "왕콘치\0"
+  "アズマオウ\0"
   "Staryu\0"
   "Stari\0"
   "Sterndu\0"
   "海星星\0"
   "별가사리\0"
+  "ヒトデマン\0"
   "Starmie\0"
   "Staross\0"
   "宝石海星\0"
   "아쿠스타\0"
+  "スターミー\0"
   "Mr. Mime\0"
   "M. Mime\0"
   "Pantimos\0"
   "魔墙人偶\0"
   "마임맨\0"
+  "バリヤード\0"
   "Scyther\0"
   "Insécateur\0"
   "Sichlor\0"
   "飞天螳螂\0"
   "스라크\0"
+  "ストライク\0"
   "Jynx\0"
   "Lippoutou\0"
   "Rossana\0"
   "迷唇姐\0"
   "루주라\0"
+  "ルージュラ\0"
   "Electabuzz\0"
   "Élektek\0"
   "Elektek\0"
   "电击兽\0"
   "에레브\0"
+  "エレブー\0"
   "Magmar\0"
   "鸭嘴火兽\0"
   "마그마\0"
+  "ブーバー\0"
   "Pinsir\0"
   "Scarabrute\0"
   "凯罗斯\0"
   "쁘사이저\0"
+  "カイロス\0"
   "Tauros\0"
   "肯泰罗\0"
   "켄타로스\0"
+  "ケンタロス\0"
   "Magikarp\0"
   "Magicarpe\0"
   "Karpador\0"
   "鲤鱼王\0"
   "잉어킹\0"
+  "コイキング\0"
   "Gyarados\0"
   "Léviator\0"
   "Garados\0"
   "暴鲤龙\0"
   "갸라도스\0"
+  "ギャラドス\0"
   "Lapras\0"
   "Lokhlass\0"
   "拉普拉斯\0"
   "라프라스\0"
+  "ラプラス\0"
   "Ditto\0"
   "Métamorph\0"
   "百变怪\0"
   "메타몽\0"
+  "メタモン\0"
   "Eevee\0"
   "Évoli\0"
   "Evoli\0"
   "伊布\0"
   "이브이\0"
+  "イーブイ\0"
   "Vaporeon\0"
   "Aquali\0"
   "Aquana\0"
   "水伊布\0"
   "샤미드\0"
+  "シャワーズ\0"
   "Jolteon\0"
   "Voltali\0"
   "Blitza\0"
   "雷伊布\0"
   "쥬피썬더\0"
+  "サンダース\0"
   "Flareon\0"
   "Pyroli\0"
   "Flamara\0"
   "火伊布\0"
   "부스터\0"
+  "ブースター\0"
   "Porygon\0"
   "多边兽\0"
   "폴리곤\0"
+  "ポリゴン\0"
   "Omanyte\0"
   "Amonita\0"
   "Amonitas\0"
   "菊石兽\0"
   "암나이트\0"
+  "オムナイト\0"
   "Omastar\0"
   "Amonistar\0"
   "Amoroso\0"
   "多刺菊石兽\0"
   "암스타\0"
+  "オムスター\0"
   "Kabuto\0"
   "化石盔\0"
   "투구\0"
+  "カブト\0"
   "Kabutops\0"
   "镰刀盔\0"
   "투구푸스\0"
+  "カブトプス\0"
   "Aerodactyl\0"
   "Ptéra\0"
   "化石翼龙\0"
   "프테라\0"
+  "プテラ\0"
   "Snorlax\0"
   "Ronflex\0"
   "Relaxo\0"
   "卡比兽\0"
   "잠만보\0"
+  "カビゴン\0"
   "Articuno\0"
   "Artikodin\0"
   "Arktos\0"
   "急冻鸟\0"
   "프리져\0"
+  "フリーザー\0"
   "Zapdos\0"
   "Électhor\0"
   "闪电鸟\0"
   "썬더\0"
+  "サンダー\0"
   "Moltres\0"
   "Sulfura\0"
   "Lavados\0"
   "火焰鸟\0"
   "파이어\0"
+  "ファイヤー\0"
   "Dratini\0"
   "Minidraco\0"
   "迷你龙\0"
   "미뇽\0"
+  "ミニリュウ\0"
   "Dragonair\0"
   "Draco\0"
   "Dragonir\0"
   "哈克龙\0"
   "신뇽\0"
+  "ハクリュー\0"
   "Dragonite\0"
   "Dracolosse\0"
   "Dragoran\0"
   "快龙\0"
   "망나뇽\0"
+  "カイリュー\0"
   "Mewtwo\0"
   "Mewtu\0"
   "超梦\0"
   "뮤츠\0"
+  "ミュウツー\0"
   "Mew\0"
   "梦幻\0"
   "뮤\0"
+  "ミュウ\0"
   "Chikorita\0"
   "Germignon\0"
   "Endivie\0"
   "菊草叶\0"
   "치코리타\0"
+  "チコリータ\0"
   "Bayleef\0"
   "Macronium\0"
   "Lorblatt\0"
   "月桂叶\0"
   "베이리프\0"
+  "ベイリーフ\0"
   "Meganium\0"
   "Méganium\0"
   "Meganie\0"
   "大竺葵\0"
   "메가니움\0"
+  "メガニウム\0"
   "Cyndaquil\0"
   "Héricendre\0"
   "Feurigel\0"
   "火球鼠\0"
   "브케인\0"
+  "ヒノアラシ\0"
   "Quilava\0"
   "Feurisson\0"
   "Igelavar\0"
   "火岩鼠\0"
   "마그케인\0"
+  "マグマラシ\0"
   "Typhlosion\0"
   "Tornupto\0"
   "火暴兽\0"
   "블레이범\0"
+  "バクフーン\0"
   "Totodile\0"
   "Kaiminus\0"
   "Karnimani\0"
   "小锯鳄\0"
   "리아코\0"
+  "ワニノコ\0"
   "Croconaw\0"
   "Crocrodil\0"
   "Tyracroc\0"
   "蓝鳄\0"
   "엘리게이\0"
+  "アリゲイツ\0"
   "Feraligatr\0"
   "Aligatueur\0"
   "Impergator\0"
   "大力鳄\0"
   "장크로다일\0"
+  "オーダイル\0"
   "Sentret\0"
   "Fouinette\0"
   "Wiesor\0"
   "尾立\0"
   "꼬리선\0"
+  "オタチ\0"
   "Furret\0"
   "Fouinar\0"
   "Wiesenior\0"
   "大尾立\0"
   "다꼬리\0"
+  "オオタチ\0"
   "Hoothoot\0"
   "咕咕\0"
   "부우부\0"
+  "ホーホー\0"
   "Noctowl\0"
   "Noarfang\0"
   "Noctuh\0"
   "猫头夜鹰\0"
   "야부엉\0"
+  "ヨルノズク\0"
   "Ledyba\0"
   "Coxy\0"
   "芭瓢虫\0"
   "레디바\0"
+  "レディバ\0"
   "Ledian\0"
   "Coxyclaque\0"
   "安瓢虫\0"
   "레디안\0"
+  "レディアン\0"
   "Spinarak\0"
   "Mimigal\0"
   "Webarak\0"
   "圆丝蛛\0"
   "페이검\0"
+  "イトマル\0"
   "Ariados\0"
   "Migalos\0"
   "阿利多斯\0"
   "아리아도스\0"
+  "アリアドス\0"
   "Crobat\0"
   "Nostenfer\0"
   "Iksbat\0"
   "叉字蝠\0"
   "크로뱃\0"
+  "クロバット\0"
   "Chinchou\0"
   "Loupio\0"
   "Lampi\0"
   "灯笼鱼\0"
   "초라기\0"
+  "チョンチー\0"
   "Lanturn\0"
   "电灯怪\0"
   "랜턴\0"
+  "ランターン\0"
   "Pichu\0"
   "皮丘\0"
   "피츄\0"
+  "ピチュー\0"
   "Cleffa\0"
   "Mélo\0"
   "Pii\0"
   "皮宝宝\0"
   "삐\0"
+  "ピィ\0"
   "Igglybuff\0"
   "Toudoudou\0"
   "Fluffeluff\0"
   "宝宝丁\0"
   "푸푸린\0"
+  "ププリン\0"
   "Togepi\0"
   "波克比\0"
   "토게피\0"
+  "トゲピー\0"
   "Togetic\0"
   "波克基古\0"
   "토게틱\0"
+  "トゲチック\0"
   "Natu\0"
   "天然雀\0"
   "네이티\0"
+  "ネイティ\0"
   "Xatu\0"
   "天然鸟\0"
   "네이티오\0"
+  "ネイティオ\0"
   "Mareep\0"
   "Wattouat\0"
   "Voltilamm\0"
   "咩利羊\0"
   "메리프\0"
+  "メリープ\0"
   "Flaaffy\0"
   "Lainergie\0"
   "Waaty\0"
   "茸茸羊\0"
   "보송송\0"
+  "モココ\0"
   "Ampharos\0"
   "Pharamp\0"
   "电龙\0"
   "전룡\0"
+  "デンリュウ\0"
   "Bellossom\0"
   "Joliflor\0"
   "Blubella\0"
   "美丽花\0"
   "아르코\0"
+  "キレイハナ\0"
   "Marill\0"
   "玛力露\0"
   "마릴\0"
+  "マリル\0"
   "Azumarill\0"
   "玛力露丽\0"
   "마릴리\0"
+  "マリルリ\0"
   "Sudowoodo\0"
   "Simularbre\0"
   "Mogelbaum\0"
   "树才怪\0"
   "꼬지모\0"
+  "ウソッキー\0"
   "Politoed\0"
   "Tarpaud\0"
   "Quaxo\0"
   "蚊香蛙皇\0"
   "왕구리\0"
+  "ニョロトノ\0"
   "Hoppip\0"
   "Granivol\0"
   "Hoppspross\0"
   "毽子草\0"
   "통통코\0"
+  "ハネッコ\0"
   "Skiploom\0"
   "Floravol\0"
   "Hubelupf\0"
   "毽子花\0"
   "두코\0"
+  "ポポッコ\0"
   "Jumpluff\0"
   "Cotovol\0"
   "Papungha\0"
   "毽子棉\0"
   "솜솜코\0"
+  "ワタッコ\0"
   "Aipom\0"
   "Capumain\0"
   "Griffel\0"
   "长尾怪手\0"
   "에이팜\0"
+  "エイパム\0"
   "Sunkern\0"
   "Tournegrin\0"
   "Sonnkern\0"
   "向日种子\0"
   "해너츠\0"
+  "ヒマナッツ\0"
   "Sunflora\0"
   "Héliatronc\0"
   "Sonnflora\0"
   "向日花怪\0"
   "해루미\0"
+  "キマワリ\0"
   "Yanma\0"
   "蜻蜻蜓\0"
   "왕자리\0"
+  "ヤンヤンマ\0"
   "Wooper\0"
   "Axoloto\0"
   "Felino\0"
   "乌波\0"
   "우파\0"
+  "ウパー\0"
   "Quagsire\0"
   "Maraiste\0"
   "Morlord\0"
   "沼王\0"
   "누오\0"
+  "ヌオー\0"
   "Espeon\0"
   "Mentali\0"
   "Psiana\0"
   "太阳伊布\0"
   "에브이\0"
+  "エーフィ\0"
   "Umbreon\0"
   "Noctali\0"
   "Nachtara\0"
   "月亮伊布\0"
   "블래키\0"
+  "ブラッキー\0"
   "Murkrow\0"
   "Cornèbre\0"
   "Kramurx\0"
   "黑暗鸦\0"
   "니로우\0"
+  "ヤミカラス\0"
   "Slowking\0"
   "Roigada\0"
   "Laschoking\0"
   "呆呆王\0"
   "야도킹\0"
+  "ヤドキング\0"
   "Misdreavus\0"
   "Feuforêve\0"
   "Traunfugil\0"
   "梦妖\0"
   "무우마\0"
+  "ムウマ\0"
   "Unown\0"
   "Zarbi\0"
   "Icognito\0"
   "未知图腾\0"
   "안농\0"
+  "アンノーン\0"
   "Wobbuffet\0"
   "Qulbutoké\0"
   "Woingenau\0"
   "果然翁\0"
   "마자용\0"
+  "ソーナンス\0"
   "Girafarig\0"
   "麒麟奇\0"
   "키링키\0"
+  "キリンリキ\0"
   "Pineco\0"
   "Pomdepik\0"
   "Tannza\0"
   "榛果球\0"
   "피콘\0"
+  "クヌギダマ\0"
   "Forretress\0"
   "Foretress\0"
   "Forstellka\0"
   "佛烈托斯\0"
   "쏘콘\0"
+  "フォレトス\0"
   "Dunsparce\0"
   "Insolourdo\0"
   "Dummisel\0"
   "土龙弟弟\0"
   "노고치\0"
+  "ノコッチ\0"
   "Gligar\0"
   "Scorplane\0"
   "Skorgla\0"
   "天蝎\0"
   "글라이거\0"
+  "グライガー\0"
   "Steelix\0"
   "Stahlos\0"
   "大钢蛇\0"
   "강철톤\0"
+  "ハガネール\0"
   "Snubbull\0"
   "布鲁\0"
   "블루\0"
+  "ブルー\0"
   "Granbull\0"
   "布鲁皇\0"
   "그랑블루\0"
+  "グランブル\0"
   "Qwilfish\0"
   "Baldorfish\0"
   "千针鱼\0"
   "침바루\0"
+  "ハリーセン\0"
   "Scizor\0"
   "Cizayox\0"
   "Scherox\0"
   "巨钳螳螂\0"
   "핫삼\0"
+  "ハッサム\0"
   "Shuckle\0"
   "Caratroc\0"
   "Pottrott\0"
   "壶壶\0"
   "단단지\0"
+  "ツボツボ\0"
   "Heracross\0"
   "Scarhino\0"
   "Skaraborn\0"
   "赫拉克罗斯\0"
   "헤라크로스\0"
+  "ヘラクロス\0"
   "Sneasel\0"
   "Farfuret\0"
   "Sniebel\0"
   "狃拉\0"
   "포푸니\0"
+  "ニューラ\0"
   "Teddiursa\0"
   "熊宝宝\0"
   "깜지곰\0"
+  "ヒメグマ\0"
   "Ursaring\0"
   "圈圈熊\0"
   "링곰\0"
+  "リングマ\0"
   "Slugma\0"
   "Limagma\0"
   "Schneckmag\0"
   "熔岩虫\0"
   "마그마그\0"
+  "マグマッグ\0"
   "Magcargo\0"
   "Volcaropod\0"
   "熔岩蜗牛\0"
   "마그카르고\0"
+  "マグカルゴ\0"
   "Swinub\0"
   "Marcacrin\0"
   "Quiekel\0"
   "小山猪\0"
   "꾸꾸리\0"
+  "ウリムー\0"
   "Piloswine\0"
   "Cochignon\0"
   "Keifel\0"
   "长毛猪\0"
   "메꾸리\0"
+  "イノムー\0"
   "Corsola\0"
   "Corayon\0"
   "Corasonn\0"
   "太阳珊瑚\0"
   "코산호\0"
+  "サニーゴ\0"
   "Remoraid\0"
   "Rémoraid\0"
   "铁炮鱼\0"
   "총어\0"
+  "テッポウオ\0"
   "Octillery\0"
   "章鱼桶\0"
   "대포무노\0"
+  "オクタン\0"
   "Delibird\0"
   "Cadoizo\0"
   "Botogel\0"
   "信使鸟\0"
   "딜리버드\0"
+  "デリバード\0"
   "Mantine\0"
   "Démanta\0"
   "Mantax\0"
   "巨翅飞鱼\0"
   "만타인\0"
+  "マンタイン\0"
   "Skarmory\0"
   "Airmure\0"
   "Panzaeron\0"
   "盔甲鸟\0"
   "무장조\0"
+  "エアームド\0"
   "Houndour\0"
   "Malosse\0"
   "Hunduster\0"
   "戴鲁比\0"
   "델빌\0"
+  "デルビル\0"
   "Houndoom\0"
   "Démolosse\0"
   "Hundemon\0"
   "黑鲁加\0"
   "헬가\0"
+  "ヘルガー\0"
   "Kingdra\0"
   "Hyporoi\0"
   "Seedraking\0"
   "刺龙王\0"
   "킹드라\0"
+  "キングドラ\0"
   "Phanpy\0"
   "小小象\0"
   "코코리\0"
+  "ゴマゾウ\0"
   "Donphan\0"
   "顿甲\0"
   "코리갑\0"
+  "ドンファン\0"
   "Porygon2\0"
   "多边兽２型\0"
   "폴리곤2\0"
+  "ポリゴン２\0"
   "Stantler\0"
   "Cerfrousse\0"
   "Damhirplex\0"
   "惊角鹿\0"
   "노라키\0"
+  "オドシシ\0"
   "Smeargle\0"
   "Queulorior\0"
   "Farbeagle\0"
   "图图犬\0"
   "루브도\0"
+  "ドーブル\0"
   "Tyrogue\0"
   "Debugant\0"
   "Rabauz\0"
   "无畏小子\0"
   "배루키\0"
+  "バルキー\0"
   "Hitmontop\0"
   "Kapoera\0"
   "战舞郎\0"
   "카포에라\0"
+  "カポエラー\0"
   "Smoochum\0"
   "Lippouti\0"
   "Kussilla\0"
   "迷唇娃\0"
   "뽀뽀라\0"
+  "ムチュール\0"
   "Elekid\0"
   "Élekid\0"
   "电击怪\0"
   "에레키드\0"
+  "エレキッド\0"
   "Magby\0"
   "鸭嘴宝宝\0"
   "마그비\0"
+  "ブビィ\0"
   "Miltank\0"
   "Écrémeuh\0"
   "大奶罐\0"
   "밀탱크\0"
+  "ミルタンク\0"
   "Blissey\0"
   "Leuphorie\0"
   "Heiteira\0"
   "幸福蛋\0"
   "해피너스\0"
+  "ハピナス\0"
   "Raikou\0"
   "雷公\0"
   "라이코\0"
+  "ライコウ\0"
   "Entei\0"
   "炎帝\0"
   "앤테이\0"
+  "エンテイ\0"
   "Suicune\0"
   "水君\0"
   "스이쿤\0"
+  "スイクン\0"
   "Larvitar\0"
   "Embrylex\0"
   "幼基拉斯\0"
   "애버라스\0"
+  "ヨーギラス\0"
   "Pupitar\0"
   "Ymphect\0"
   "沙基拉斯\0"
   "데기라스\0"
+  "サナギラス\0"
   "Tyranitar\0"
   "Tyranocif\0"
   "Despotar\0"
   "班基拉斯\0"
   "마기라스\0"
+  "バンギラス\0"
   "Lugia\0"
   "洛奇亚\0"
   "루기아\0"
+  "ルギア\0"
   "Ho-Oh\0"
   "凤王\0"
   "칠색조\0"
+  "ホウオウ\0"
   "Celebi\0"
   "时拉比\0"
   "세레비\0"
+  "セレビィ\0"
   "Treecko\0"
   "Arcko\0"
   "Geckarbor\0"
   "木守宫\0"
   "나무지기\0"
+  "キモリ\0"
   "Grovyle\0"
   "Massko\0"
   "Reptain\0"
   "森林蜥蜴\0"
   "나무돌이\0"
+  "ジュプトル\0"
   "Sceptile\0"
   "Jungko\0"
   "Gewaldro\0"
   "蜥蜴王\0"
   "나무킹\0"
+  "ジュカイン\0"
   "Torchic\0"
   "Poussifeu\0"
   "Flemmli\0"
   "火稚鸡\0"
   "아차모\0"
+  "アチャモ\0"
   "Combusken\0"
   "Galifeu\0"
   "Jungglut\0"
   "力壮鸡\0"
   "영치코\0"
+  "ワカシャモ\0"
   "Blaziken\0"
   "Braségali\0"
   "Lohgock\0"
   "火焰鸡\0"
   "번치코\0"
+  "バシャーモ\0"
   "Mudkip\0"
   "Gobou\0"
   "Hydropi\0"
   "水跃鱼\0"
   "물짱이\0"
+  "ミズゴロウ\0"
   "Marshtomp\0"
   "Flobio\0"
   "Moorabbel\0"
   "沼跃鱼\0"
   "늪짱이\0"
+  "ヌマクロー\0"
   "Swampert\0"
   "Laggron\0"
   "Sumpex\0"
   "巨沼怪\0"
   "대짱이\0"
+  "ラグラージ\0"
   "Poochyena\0"
   "Medhyèna\0"
   "Fiffyen\0"
   "土狼犬\0"
   "포챠나\0"
+  "ポチエナ\0"
   "Mightyena\0"
   "Grahyèna\0"
   "Magnayen\0"
   "大狼犬\0"
   "그라에나\0"
+  "グラエナ\0"
   "Zigzagoon\0"
   "Zigzaton\0"
   "Zigzachs\0"
   "蛇纹熊\0"
   "지그제구리\0"
+  "ジグザグマ\0"
   "Linoone\0"
   "Linéon\0"
   "Geradaks\0"
   "直冲熊\0"
   "직구리\0"
+  "マッスグマ\0"
   "Wurmple\0"
   "Chenipotte\0"
   "Waumpel\0"
   "刺尾虫\0"
   "개무소\0"
+  "ケムッソ\0"
   "Silcoon\0"
   "Armulys\0"
   "Schaloko\0"
   "甲壳茧\0"
   "실쿤\0"
+  "カラサリス\0"
   "Beautifly\0"
   "Charmillon\0"
   "Papinella\0"
   "狩猎凤蝶\0"
   "뷰티플라이\0"
+  "アゲハント\0"
   "Cascoon\0"
   "Blindalys\0"
   "Panekon\0"
   "盾甲茧\0"
   "카스쿤\0"
+  "マユルド\0"
   "Dustox\0"
   "Papinox\0"
   "Pudox\0"
   "毒粉蛾\0"
   "독케일\0"
+  "ドクケイル\0"
   "Lotad\0"
   "Nénupiot\0"
   "Loturzel\0"
   "莲叶童子\0"
   "연꽃몬\0"
+  "ハスボー\0"
   "Lombre\0"
   "Lombrero\0"
   "莲帽小童\0"
   "로토스\0"
+  "ハスブレロ\0"
   "Ludicolo\0"
   "Kappalores\0"
   "乐天河童\0"
   "로파파\0"
+  "ルンパッパ\0"
   "Seedot\0"
   "Grainipiot\0"
   "Samurzel\0"
   "橡实果\0"
   "도토링\0"
+  "タネボー\0"
   "Nuzleaf\0"
   "Pifeuil\0"
   "Blanas\0"
   "长鼻叶\0"
   "잎새코\0"
+  "コノハナ\0"
   "Shiftry\0"
   "Tengalice\0"
   "Tengulist\0"
   "狡猾天狗\0"
   "다탱구\0"
+  "ダーテング\0"
   "Taillow\0"
   "Nirondelle\0"
   "Schwalbini\0"
   "傲骨燕\0"
   "테일로\0"
+  "スバメ\0"
   "Swellow\0"
   "Hélédelle\0"
   "Schwalboss\0"
   "大王燕\0"
   "스왈로\0"
+  "オオスバメ\0"
   "Wingull\0"
   "Goélise\0"
   "长翅鸥\0"
   "갈모매\0"
+  "キャモメ\0"
   "Pelipper\0"
   "Bekipan\0"
   "大嘴鸥\0"
   "패리퍼\0"
+  "ペリッパー\0"
   "Ralts\0"
   "Tarsal\0"
   "Trasla\0"
   "拉鲁拉丝\0"
   "랄토스\0"
+  "ラルトス\0"
   "Kirlia\0"
   "奇鲁莉安\0"
   "킬리아\0"
+  "キルリア\0"
   "Gardevoir\0"
   "Guardevoir\0"
   "沙奈朵\0"
   "가디안\0"
+  "サーナイト\0"
   "Surskit\0"
   "Arakdo\0"
   "Gehweiher\0"
   "溜溜糖球\0"
   "비구술\0"
+  "アメタマ\0"
   "Masquerain\0"
   "Maskadra\0"
   "Maskeregen\0"
   "雨翅蛾\0"
   "비나방\0"
+  "アメモース\0"
   "Shroomish\0"
   "Balignon\0"
   "Knilz\0"
   "蘑蘑菇\0"
   "버섯꼬\0"
+  "キノココ\0"
   "Breloom\0"
   "Chapignon\0"
   "Kapilz\0"
   "斗笠菇\0"
   "버섯모\0"
+  "キノガッサ\0"
   "Slakoth\0"
   "Parecool\0"
   "Bummelz\0"
   "懒人獭\0"
   "게을로\0"
+  "ナマケロ\0"
   "Vigoroth\0"
   "Muntier\0"
   "过动猿\0"
   "발바로\0"
+  "ヤルキモノ\0"
   "Slaking\0"
   "Monaflèmit\0"
   "Letarking\0"
   "请假王\0"
   "게을킹\0"
+  "ケッキング\0"
   "Nincada\0"
   "Ningale\0"
   "土居忍士\0"
   "토중몬\0"
+  "ツチニン\0"
   "Ninjask\0"
   "铁面忍者\0"
   "아이스크\0"
+  "テッカニン\0"
   "Shedinja\0"
   "Munja\0"
   "Ninjatom\0"
   "脱壳忍者\0"
   "껍질몬\0"
+  "ヌケニン\0"
   "Whismur\0"
   "Chuchmur\0"
   "Flurmel\0"
   "咕妞妞\0"
   "소곤룡\0"
+  "ゴニョニョ\0"
   "Loudred\0"
   "Ramboum\0"
   "Krakeelo\0"
   "吼爆弹\0"
   "노공룡\0"
+  "ドゴーム\0"
   "Exploud\0"
   "Brouhabam\0"
   "Krawumms\0"
   "爆音怪\0"
   "폭음룡\0"
+  "バクオング\0"
   "Makuhita\0"
   "幕下力士\0"
   "마크탕\0"
+  "マクノシタ\0"
   "Hariyama\0"
   "铁掌力士\0"
   "하리뭉\0"
+  "ハリテヤマ\0"
   "Azurill\0"
   "露力丽\0"
   "루리리\0"
+  "ルリリ\0"
   "Nosepass\0"
   "Tarinor\0"
   "Nasgnet\0"
   "朝北鼻\0"
   "코코파스\0"
+  "ノズパス\0"
   "Skitty\0"
   "Eneco\0"
   "向尾喵\0"
   "에나비\0"
+  "エネコ\0"
   "Delcatty\0"
   "Enekoro\0"
   "优雅猫\0"
   "델케티\0"
+  "エネコロロ\0"
   "Sableye\0"
   "Ténéfix\0"
   "Zobiris\0"
   "勾魂眼\0"
   "깜까미\0"
+  "ヤミラミ\0"
   "Mawile\0"
   "Mysdibule\0"
   "Flunkifer\0"
   "大嘴娃\0"
   "입치트\0"
+  "クチート\0"
   "Aron\0"
   "Galekid\0"
   "Stollunior\0"
   "可可多拉\0"
   "가보리\0"
+  "ココドラ\0"
   "Lairon\0"
   "Galegon\0"
   "Stollrak\0"
   "可多拉\0"
   "갱도라\0"
+  "コドラ\0"
   "Aggron\0"
   "Galeking\0"
   "Stolloss\0"
   "波士可多拉\0"
   "보스로라\0"
+  "ボスゴドラ\0"
   "Meditite\0"
   "Méditikka\0"
   "Meditie\0"
   "玛沙那\0"
   "요가랑\0"
+  "アサナン\0"
   "Medicham\0"
   "Charmina\0"
   "Meditalis\0"
   "恰雷姆\0"
   "요가램\0"
+  "チャーレム\0"
   "Electrike\0"
   "Dynavolt\0"
   "Frizelbliz\0"
   "落雷兽\0"
   "썬더라이\0"
+  "ラクライ\0"
   "Manectric\0"
   "Élecsprint\0"
   "Voltenso\0"
   "雷电兽\0"
   "썬더볼트\0"
+  "ライボルト\0"
   "Plusle\0"
   "Posipi\0"
   "正电拍拍\0"
   "플러시\0"
+  "プラスル\0"
   "Minun\0"
   "Négapi\0"
   "负电拍拍\0"
   "마이농\0"
+  "マイナン\0"
   "Volbeat\0"
   "Muciole\0"
   "电萤虫\0"
   "볼비트\0"
+  "バルビート\0"
   "Illumise\0"
   "Lumivole\0"
   "甜甜萤\0"
   "네오비트\0"
+  "イルミーゼ\0"
   "Roselia\0"
   "Rosélia\0"
   "毒蔷薇\0"
   "로젤리아\0"
+  "ロゼリア\0"
   "Gulpin\0"
   "Gloupti\0"
   "Schluppuck\0"
   "溶食兽\0"
   "꼴깍몬\0"
+  "ゴクリン\0"
   "Swalot\0"
   "Avaltout\0"
   "Schlukwech\0"
   "吞食兽\0"
   "꿀꺽몬\0"
+  "マルノーム\0"
   "Carvanha\0"
   "Kanivanha\0"
   "利牙鱼\0"
   "샤프니아\0"
+  "キバニア\0"
   "Sharpedo\0"
   "Tohaido\0"
   "巨牙鲨\0"
   "샤크니아\0"
+  "サメハダー\0"
   "Wailmer\0"
   "吼吼鲸\0"
   "고래왕자\0"
+  "ホエルコ\0"
   "Wailord\0"
   "吼鲸王\0"
   "고래왕\0"
+  "ホエルオー\0"
   "Numel\0"
   "Chamallot\0"
   "Camaub\0"
   "呆火驼\0"
   "둔타\0"
+  "ドンメル\0"
   "Camerupt\0"
   "Camérupt\0"
   "喷火驼\0"
   "폭타\0"
+  "バクーダ\0"
   "Torkoal\0"
   "Chartor\0"
   "Qurtel\0"
   "煤炭龟\0"
   "코터스\0"
+  "コータス\0"
   "Spoink\0"
   "跳跳猪\0"
   "피그점프\0"
+  "バネブー\0"
   "Grumpig\0"
   "Groret\0"
   "Groink\0"
   "噗噗猪\0"
   "피그킹\0"
+  "ブーピッグ\0"
   "Spinda\0"
   "Pandir\0"
   "晃晃斑\0"
   "얼루기\0"
+  "パッチール\0"
   "Trapinch\0"
   "Kraknoix\0"
   "Knacklion\0"
   "大颚蚁\0"
   "톱치\0"
+  "ナックラー\0"
   "Vibrava\0"
   "Vibraninf\0"
   "超音波幼虫\0"
   "비브라바\0"
+  "ビブラーバ\0"
   "Flygon\0"
   "Libégon\0"
   "Libelldra\0"
   "沙漠蜻蜓\0"
   "플라이곤\0"
+  "フライゴン\0"
   "Cacnea\0"
   "Tuska\0"
   "刺球仙人掌\0"
   "선인왕\0"
+  "サボネア\0"
   "Cacturne\0"
   "Noktuska\0"
   "梦歌仙人掌\0"
   "밤선인\0"
+  "ノクタス\0"
   "Swablu\0"
   "Tylton\0"
   "Wablu\0"
   "青绵鸟\0"
   "파비코\0"
+  "チルット\0"
   "Altaria\0"
   "七夕青鸟\0"
   "파비코리\0"
+  "チルタリス\0"
   "Zangoose\0"
   "Mangriff\0"
   "Sengo\0"
   "猫鼬斩\0"
   "쟝고\0"
+  "ザングース\0"
   "Seviper\0"
   "Séviper\0"
   "Vipitis\0"
   "饭匙蛇\0"
   "세비퍼\0"
+  "ハブネーク\0"
   "Lunatone\0"
   "Séléroc\0"
   "Lunastein\0"
   "月石\0"
   "루나톤\0"
+  "ルナトーン\0"
   "Solrock\0"
   "Solaroc\0"
   "Sonnfel\0"
   "太阳岩\0"
   "솔록\0"
+  "ソルロック\0"
   "Barboach\0"
   "Barloche\0"
   "Schmerbe\0"
   "泥泥鳅\0"
   "미꾸리\0"
+  "ドジョッチ\0"
   "Whiscash\0"
   "Barbicha\0"
   "Welsar\0"
   "鲶鱼王\0"
   "메깅\0"
+  "ナマズン\0"
   "Corphish\0"
   "Écrapince\0"
   "Krebscorps\0"
   "龙虾小兵\0"
   "가재군\0"
+  "ヘイガニ\0"
   "Crawdaunt\0"
   "Colhomard\0"
   "Krebutack\0"
   "铁螯龙虾\0"
   "가재장군\0"
+  "シザリガー\0"
   "Baltoy\0"
   "Balbuto\0"
   "Puppance\0"
   "天秤偶\0"
   "오뚝군\0"
+  "ヤジロン\0"
   "Claydol\0"
   "Kaorine\0"
   "Lepumentas\0"
   "念力土偶\0"
   "점토도리\0"
+  "ネンドール\0"
   "Lileep\0"
   "Lilia\0"
   "Liliep\0"
   "触手百合\0"
   "릴링\0"
+  "リリーラ\0"
   "Cradily\0"
   "Vacilys\0"
   "Wielie\0"
   "摇篮百合\0"
   "릴리요\0"
+  "ユレイドル\0"
   "Anorith\0"
   "太古羽虫\0"
   "아노딥스\0"
+  "アノプス\0"
   "Armaldo\0"
   "太古盔甲\0"
   "아말도\0"
+  "アーマルド\0"
   "Feebas\0"
   "Barpau\0"
   "Barschwa\0"
   "丑丑鱼\0"
   "빈티나\0"
+  "ヒンバス\0"
   "Milotic\0"
   "Milobellus\0"
   "美纳斯\0"
   "밀로틱\0"
+  "ミロカロス\0"
   "Castform\0"
   "Morphéo\0"
   "Formeo\0"
   "飘浮泡泡\0"
   "캐스퐁\0"
+  "ポワルン\0"
   "Kecleon\0"
   "变隐龙\0"
   "켈리몬\0"
+  "カクレオン\0"
   "Shuppet\0"
   "Polichombr\0"
   "怨影娃娃\0"
   "어둠대신\0"
+  "カゲボウズ\0"
   "Banette\0"
   "Branette\0"
   "诅咒娃娃\0"
   "다크펫\0"
+  "ジュペッタ\0"
   "Duskull\0"
   "Skelénox\0"
   "Zwirrlicht\0"
   "夜巡灵\0"
   "해골몽\0"
+  "ヨマワル\0"
   "Dusclops\0"
   "Téraclope\0"
   "Zwirrklop\0"
   "彷徨夜灵\0"
   "미라몽\0"
+  "サマヨール\0"
   "Tropius\0"
   "热带龙\0"
   "트로피우스\0"
+  "トロピウス\0"
   "Chimecho\0"
   "Éoko\0"
   "Palimpalim\0"
   "风铃铃\0"
   "치렁\0"
+  "チリーン\0"
   "Absol\0"
   "阿勃梭鲁\0"
   "앱솔\0"
+  "アブソル\0"
   "Wynaut\0"
   "Okéoké\0"
   "Isso\0"
   "小果然\0"
   "마자\0"
+  "ソーナノ\0"
   "Snorunt\0"
   "Stalgamin\0"
   "Schneppke\0"
   "雪童子\0"
   "눈꼬마\0"
+  "ユキワラシ\0"
   "Glalie\0"
   "Oniglali\0"
   "Firnontor\0"
   "冰鬼护\0"
   "얼음귀신\0"
+  "オニゴーリ\0"
   "Spheal\0"
   "Obalie\0"
   "Seemops\0"
   "海豹球\0"
   "대굴레오\0"
+  "タマザラシ\0"
   "Sealeo\0"
   "Phogleur\0"
   "Seejong\0"
   "海魔狮\0"
   "씨레오\0"
+  "トドグラー\0"
   "Walrein\0"
   "Kaimorse\0"
   "Walraisa\0"
   "帝牙海狮\0"
   "씨카이저\0"
+  "トドゼルガ\0"
   "Clamperl\0"
   "Coquiperl\0"
   "Perlu\0"
   "珍珠贝\0"
   "진주몽\0"
+  "パールル\0"
   "Huntail\0"
   "Serpang\0"
   "Aalabyss\0"
   "猎斑鱼\0"
   "헌테일\0"
+  "ハンテール\0"
   "Gorebyss\0"
   "Rosabyss\0"
   "Saganabyss\0"
   "樱花鱼\0"
   "분홍장이\0"
+  "サクラビス\0"
   "Relicanth\0"
   "古空棘鱼\0"
   "시라칸\0"
+  "ジーランス\0"
   "Luvdisc\0"
   "Lovdisc\0"
   "Liebiskus\0"
   "爱心鱼\0"
   "사랑동이\0"
+  "ラブカス\0"
   "Bagon\0"
   "Draby\0"
   "Kindwurm\0"
   "宝贝龙\0"
   "아공이\0"
+  "タツベイ\0"
   "Shelgon\0"
   "Drackhaus\0"
   "Draschel\0"
   "甲壳龙\0"
   "쉘곤\0"
+  "コモルー\0"
   "Salamence\0"
   "Drattak\0"
   "Brutalanda\0"
   "暴飞龙\0"
   "보만다\0"
+  "ボーマンダ\0"
   "Beldum\0"
   "Terhal\0"
   "Tanhel\0"
   "铁哑铃\0"
   "메탕\0"
+  "ダンバル\0"
   "Metang\0"
   "Métang\0"
   "金属怪\0"
   "메탕구\0"
+  "メタング\0"
   "Metagross\0"
   "Métalosse\0"
   "巨金怪\0"
   "메타그로스\0"
+  "メタグロス\0"
   "Regirock\0"
   "雷吉洛克\0"
   "레지락\0"
+  "レジロック\0"
   "Regice\0"
   "雷吉艾斯\0"
   "레지아이스\0"
+  "レジアイス\0"
   "Registeel\0"
   "雷吉斯奇鲁\0"
   "레지스틸\0"
+  "レジスチル\0"
   "Latias\0"
   "拉帝亚斯\0"
   "라티아스\0"
+  "ラティアス\0"
   "Latios\0"
   "拉帝欧斯\0"
   "라티오스\0"
+  "ラティオス\0"
   "Kyogre\0"
   "盖欧卡\0"
   "가이오가\0"
+  "カイオーガ\0"
   "Groudon\0"
   "固拉多\0"
   "그란돈\0"
+  "グラードン\0"
   "Rayquaza\0"
   "烈空坐\0"
   "레쿠쟈\0"
+  "レックウザ\0"
   "Jirachi\0"
   "基拉祈\0"
   "지라치\0"
+  "ジラーチ\0"
   "Deoxys\0"
   "代欧奇希斯\0"
   "테오키스\0"
+  "デオキシス\0"
   "Turtwig\0"
   "Tortipouss\0"
   "Chelast\0"
   "草苗龟\0"
   "모부기\0"
+  "ナエトル\0"
   "Grotle\0"
   "Boskara\0"
   "Chelcarain\0"
   "树林龟\0"
   "수풀부기\0"
+  "ハヤシガメ\0"
   "Torterra\0"
   "Chelterrar\0"
   "土台龟\0"
   "토대부기\0"
+  "ドダイトス\0"
   "Chimchar\0"
   "Ouisticram\0"
   "Panflam\0"
   "小火焰猴\0"
   "불꽃숭이\0"
+  "ヒコザル\0"
   "Monferno\0"
   "Chimpenfeu\0"
   "Panpyro\0"
   "猛火猴\0"
   "파이숭이\0"
+  "モウカザル\0"
   "Infernape\0"
   "Simiabraz\0"
   "Panferno\0"
   "烈焰猴\0"
   "초염몽\0"
+  "ゴウカザル\0"
   "Piplup\0"
   "Tiplouf\0"
   "Plinfa\0"
   "波加曼\0"
   "팽도리\0"
+  "ポッチャマ\0"
   "Prinplup\0"
   "Prinplouf\0"
   "Pliprin\0"
   "波皇子\0"
   "팽태자\0"
+  "ポッタイシ\0"
   "Empoleon\0"
   "Pingoléon\0"
   "Impoleon\0"
   "帝王拿波\0"
   "엠페르트\0"
+  "エンペルト\0"
   "Starly\0"
   "Étourmi\0"
   "Staralili\0"
   "姆克儿\0"
   "찌르꼬\0"
+  "ムックル\0"
   "Staravia\0"
   "Étourvol\0"
   "姆克鸟\0"
   "찌르버드\0"
+  "ムクバード\0"
   "Staraptor\0"
   "Étouraptor\0"
   "姆克鹰\0"
   "찌르호크\0"
+  "ムクホーク\0"
   "Bidoof\0"
   "Keunotor\0"
   "Bidiza\0"
   "大牙狸\0"
   "비버니\0"
+  "ビッパ\0"
   "Bibarel\0"
   "Castorno\0"
   "Bidifas\0"
   "大尾狸\0"
   "비버통\0"
+  "ビーダル\0"
   "Kricketot\0"
   "Crikzik\0"
   "Zirpurze\0"
   "圆法师\0"
   "귀뚤뚜기\0"
+  "コロボーシ\0"
   "Kricketune\0"
   "Mélokrik\0"
   "Zirpeise\0"
   "音箱蟀\0"
   "귀뚤톡크\0"
+  "コロトック\0"
   "Shinx\0"
   "Lixy\0"
   "Sheinux\0"
   "小猫怪\0"
   "꼬링크\0"
+  "コリンク\0"
   "Luxio\0"
   "勒克猫\0"
   "럭시오\0"
+  "ルクシオ\0"
   "Luxray\0"
   "Luxtra\0"
   "伦琴猫\0"
   "렌트라\0"
+  "レントラー\0"
   "Budew\0"
   "Rozbouton\0"
   "Knospi\0"
   "含羞苞\0"
   "꼬몽울\0"
+  "スボミー\0"
   "Roserade\0"
   "罗丝雷朵\0"
   "로즈레이드\0"
+  "ロズレイド\0"
   "Cranidos\0"
   "Kranidos\0"
   "Koknodon\0"
   "头盖龙\0"
   "두개도스\0"
+  "ズガイドス\0"
   "Rampardos\0"
   "Charkos\0"
   "Rameidon\0"
   "战槌龙\0"
   "램펄드\0"
+  "ラムパルド\0"
   "Shieldon\0"
   "Dinoclier\0"
   "Schilterus\0"
   "盾甲龙\0"
   "방패톱스\0"
+  "タテトプス\0"
   "Bastiodon\0"
   "Bollterus\0"
   "护城龙\0"
   "바리톱스\0"
+  "トリデプス\0"
   "Burmy\0"
   "Cheniti\0"
   "结草儿\0"
   "도롱충이\0"
+  "ミノムッチ\0"
   "Wormadam\0"
   "Cheniselle\0"
   "Burmadame\0"
   "结草贵妇\0"
   "도롱마담\0"
+  "ミノマダム\0"
   "Mothim\0"
   "Papilord\0"
   "Moterpel\0"
   "绅士蛾\0"
   "나메일\0"
+  "ガーメイル\0"
   "Combee\0"
   "Apitrini\0"
   "Wadribie\0"
   "三蜜蜂\0"
   "세꿀버리\0"
+  "ミツハニー\0"
   "Vespiquen\0"
   "Apireine\0"
   "Honweisel\0"
   "蜂女王\0"
   "비퀸\0"
+  "ビークイン\0"
   "Pachirisu\0"
   "帕奇利兹\0"
   "파치리스\0"
+  "パチリス\0"
   "Buizel\0"
   "Mustébouée\0"
   "Bamelin\0"
   "泳圈鼬\0"
   "브이젤\0"
+  "ブイゼル\0"
   "Floatzel\0"
   "Mustéflott\0"
   "Bojelin\0"
   "浮潜鼬\0"
   "플로젤\0"
+  "フローゼル\0"
   "Cherubi\0"
   "Ceribou\0"
   "Kikugi\0"
   "樱花宝\0"
   "체리버\0"
+  "チェリンボ\0"
   "Cherrim\0"
   "Ceriflor\0"
   "Kinoso\0"
   "樱花儿\0"
   "체리꼬\0"
+  "チェリム\0"
   "Shellos\0"
   "Sancoki\0"
   "Schalellos\0"
   "无壳海兔\0"
   "깝질무\0"
+  "カラナクシ\0"
   "Gastrodon\0"
   "Tritosor\0"
   "海兔兽\0"
   "트리토돈\0"
+  "トリトドン\0"
   "Ambipom\0"
   "Capidextre\0"
   "Ambidiffel\0"
   "双尾怪手\0"
   "겟핸보숭\0"
+  "エテボース\0"
   "Drifloon\0"
   "Baudrive\0"
   "Driftlon\0"
   "飘飘球\0"
   "흔들풍손\0"
+  "フワンテ\0"
   "Drifblim\0"
   "Grodrive\0"
   "Drifzepeli\0"
   "随风球\0"
   "둥실라이드\0"
+  "フワライド\0"
   "Buneary\0"
   "Laporeille\0"
   "Haspiror\0"
   "卷卷耳\0"
   "이어롤\0"
+  "ミミロル\0"
   "Lopunny\0"
   "Lockpin\0"
   "Schlapor\0"
   "长耳兔\0"
   "이어롭\0"
+  "ミミロップ\0"
   "Mismagius\0"
   "Magirêve\0"
   "Traunmagil\0"
   "梦妖魔\0"
   "무우마직\0"
+  "ムウマージ\0"
   "Honchkrow\0"
   "Corboss\0"
   "Kramshef\0"
   "乌鸦头头\0"
   "돈크로우\0"
+  "ドンカラス\0"
   "Glameow\0"
   "Chaglam\0"
   "Charmian\0"
   "魅力喵\0"
   "나옹마\0"
+  "ニャルマー\0"
   "Purugly\0"
   "Chaffreux\0"
   "Shnurgarst\0"
   "东施喵\0"
   "몬냥이\0"
+  "ブニャット\0"
   "Chingling\0"
   "Korillon\0"
   "Klingplim\0"
   "铃铛响\0"
   "랑딸랑\0"
+  "リーシャン\0"
   "Stunky\0"
   "Moufouette\0"
   "Skunkapuh\0"
   "臭鼬噗\0"
   "스컹뿡\0"
+  "スカンプー\0"
   "Skuntank\0"
   "Moufflair\0"
   "坦克臭鼬\0"
   "스컹탱크\0"
+  "スカタンク\0"
   "Bronzor\0"
   "Archéomire\0"
   "Bronzel\0"
   "铜镜怪\0"
   "동미러\0"
+  "ドーミラー\0"
   "Bronzong\0"
   "Archéodong\0"
   "青铜钟\0"
   "동탁군\0"
+  "ドータクン\0"
   "Bonsly\0"
   "Manzaï\0"
   "Mobai\0"
   "盆才怪\0"
   "꼬지지\0"
+  "ウソハチ\0"
   "Mime Jr.\0"
   "Pantimimi\0"
   "魔尼尼\0"
   "흉내내\0"
+  "マネネ\0"
   "Happiny\0"
   "Ptiravi\0"
   "Wonneira\0"
   "小福蛋\0"
   "핑복\0"
+  "ピンプク\0"
   "Chatot\0"
   "Pijako\0"
   "Plaudagei\0"
   "聒噪鸟\0"
   "페라페\0"
+  "ペラップ\0"
   "Spiritomb\0"
   "Kryppuk\0"
   "花岩怪\0"
   "화강돌\0"
+  "ミカルゲ\0"
   "Gible\0"
   "Griknot\0"
   "Kaumalat\0"
   "圆陆鲨\0"
   "딥상어동\0"
+  "フカマル\0"
   "Gabite\0"
   "Carmache\0"
   "Knarksel\0"
   "尖牙陆鲨\0"
   "한바이트\0"
+  "ガバイト\0"
   "Garchomp\0"
   "Carchacrok\0"
   "Knakrack\0"
   "烈咬陆鲨\0"
   "한카리아스\0"
+  "ガブリアス\0"
   "Munchlax\0"
   "Goinfrex\0"
   "Mampfaxo\0"
   "小卡比兽\0"
   "먹고자\0"
+  "ゴンベ\0"
   "Riolu\0"
   "利欧路\0"
   "리오르\0"
+  "リオル\0"
   "Lucario\0"
   "路卡利欧\0"
   "루카리오\0"
+  "ルカリオ\0"
   "Hippopotas\0"
   "沙河马\0"
   "히포포타스\0"
+  "ヒポポタス\0"
   "Hippowdon\0"
   "Hippodocus\0"
   "Hippoterus\0"
   "河马兽\0"
   "하마돈\0"
+  "カバルドン\0"
   "Skorupi\0"
   "Rapion\0"
   "Pionskora\0"
   "钳尾蝎\0"
   "스콜피\0"
+  "スコルピ\0"
   "Drapion\0"
   "Drascore\0"
   "Piondragi\0"
   "龙王蝎\0"
   "드래피온\0"
+  "ドラピオン\0"
   "Croagunk\0"
   "Cradopaud\0"
   "Glibunkel\0"
   "不良蛙\0"
   "삐딱구리\0"
+  "グレッグル\0"
   "Toxicroak\0"
   "Coatox\0"
   "Toxiquak\0"
   "毒骷蛙\0"
   "독개굴\0"
+  "ドクロッグ\0"
   "Carnivine\0"
   "Vortente\0"
   "Venuflibis\0"
   "尖牙笼\0"
   "무스틈니\0"
+  "マスキッパ\0"
   "Finneon\0"
   "Écayon\0"
   "荧光鱼\0"
   "형광어\0"
+  "ケイコウオ\0"
   "Lumineon\0"
   "Luminéon\0"
   "霓虹鱼\0"
   "네오라이트\0"
+  "ネオラント\0"
   "Mantyke\0"
   "Babimanta\0"
   "Mantirps\0"
   "小球飞鱼\0"
   "타만타\0"
+  "タマンタ\0"
   "Snover\0"
   "Blizzi\0"
   "Shnebedeck\0"
   "雪笠怪\0"
   "눈쓰개\0"
+  "ユキカブリ\0"
   "Abomasnow\0"
   "Blizzaroi\0"
   "Rexblisar\0"
   "暴雪王\0"
   "눈설왕\0"
+  "ユキノオー\0"
   "Weavile\0"
   "Dimoret\0"
   "Snibunna\0"
   "玛狃拉\0"
   "포푸니라\0"
+  "マニューラ\0"
   "Magnezone\0"
   "Magnézone\0"
   "自爆磁怪\0"
   "자포코일\0"
+  "ジバコイル\0"
   "Lickilicky\0"
   "Coudlangue\0"
   "Schlurplek\0"
   "大舌舔\0"
   "내룸벨트\0"
+  "ベロベルト\0"
   "Rhyperior\0"
   "Rhinastoc\0"
   "Rihornior\0"
   "超甲狂犀\0"
   "거대코뿌리\0"
+  "ドサイドン\0"
   "Tangrowth\0"
   "Bouldeneu\0"
   "Tangoloss\0"
   "巨蔓藤\0"
   "덩쿠림보\0"
+  "モジャンボ\0"
   "Electivire\0"
   "Élekable\0"
   "Elevoltek\0"
   "电击魔兽\0"
   "에레키블\0"
+  "エレキブル\0"
   "Magmortar\0"
   "Maganon\0"
   "Magbrant\0"
   "鸭嘴炎兽\0"
   "마그마번\0"
+  "ブーバーン\0"
   "Togekiss\0"
   "波克基斯\0"
   "토게키스\0"
+  "トゲキッス\0"
   "Yanmega\0"
   "远古巨蜓\0"
   "메가자리\0"
+  "メガヤンマ\0"
   "Leafeon\0"
   "Phyllali\0"
   "Folipurba\0"
   "叶伊布\0"
   "리피아\0"
+  "リーフィア\0"
   "Glaceon\0"
   "Givrali\0"
   "Glaziola\0"
   "冰伊布\0"
   "글레이시아\0"
+  "グレイシア\0"
   "Gliscor\0"
   "Scorvol\0"
   "Skorgro\0"
   "天蝎王\0"
   "글라이온\0"
+  "グライオン\0"
   "Mamoswine\0"
   "Mammochon\0"
   "Mamutel\0"
   "象牙猪\0"
   "맘모꾸리\0"
+  "マンムー\0"
   "Porygon-Z\0"
   "多边兽乙型\0"
   "폴리곤Z\0"
+  "ポリゴンＺ\0"
   "Gallade\0"
   "Gallame\0"
   "Galagladi\0"
   "艾路雷朵\0"
   "엘레이드\0"
+  "エルレイド\0"
   "Probopass\0"
   "Tarinorme\0"
   "Voluminas\0"
   "大朝北鼻\0"
   "대코파스\0"
+  "ダイノーズ\0"
   "Dusknoir\0"
   "Noctunoir\0"
   "Zwirrfinst\0"
   "黑夜魔灵\0"
   "야느와르몽\0"
+  "ヨノワール\0"
   "Froslass\0"
   "Momartik\0"
   "Frosdedje\0"
   "雪妖女\0"
   "눈여아\0"
+  "ユキメノコ\0"
   "Rotom\0"
   "Motisma\0"
   "洛托姆\0"
   "로토무\0"
+  "ロトム\0"
   "Uxie\0"
   "Créhelf\0"
   "Selfe\0"
   "由克希\0"
   "유크시\0"
+  "ユクシー\0"
   "Mesprit\0"
   "Créfollet\0"
   "Vesprit\0"
   "艾姆利多\0"
   "엠라이트\0"
+  "エムリット\0"
   "Azelf\0"
   "Créfadet\0"
   "Tobutz\0"
   "亚克诺姆\0"
   "아그놈\0"
+  "アグノム\0"
   "Dialga\0"
   "帝牙卢卡\0"
   "디아루가\0"
+  "ディアルガ\0"
   "Palkia\0"
   "帕路奇亚\0"
   "펄기아\0"
+  "パルキア\0"
   "Heatran\0"
   "席多蓝恩\0"
   "히드런\0"
+  "ヒードラン\0"
   "Regigigas\0"
   "雷吉奇卡斯\0"
   "레지기가스\0"
+  "レジギガス\0"
   "Giratina\0"
   "骑拉帝纳\0"
   "기라티나\0"
+  "ギラティナ\0"
   "Cresselia\0"
   "克雷色利亚\0"
   "크레세리아\0"
+  "クレセリア\0"
   "Phione\0"
   "霏欧纳\0"
   "피오네\0"
+  "フィオネ\0"
   "Manaphy\0"
   "玛纳霏\0"
   "마나피\0"
+  "マナフィ\0"
   "Darkrai\0"
   "达克莱伊\0"
   "다크라이\0"
+  "ダークライ\0"
   "Shaymin\0"
   "谢米\0"
   "쉐이미\0"
+  "シェイミ\0"
   "Arceus\0"
   "阿尔宙斯\0"
   "아르세우스\0"
+  "アルセウス\0"
   "Victini\0"
   "比克提尼\0"
   "비크티니\0"
+  "ビクティニ\0"
   "Snivy\0"
   "Vipélierre\0"
   "Serpifeu\0"
   "藤藤蛇\0"
   "주리비얀\0"
+  "ツタージャ\0"
   "Servine\0"
   "Lianaja\0"
   "Efoserp\0"
   "青藤蛇\0"
   "샤비\0"
+  "ジャノビー\0"
   "Serperior\0"
   "Majaspic\0"
   "Serpiroyal\0"
   "君主蛇\0"
   "샤로다\0"
+  "ジャローダ\0"
   "Tepig\0"
   "Gruikui\0"
   "Floink\0"
   "暖暖猪\0"
   "뚜꾸리\0"
+  "ポカブ\0"
   "Pignite\0"
   "Grotichon\0"
   "Ferkokel\0"
   "炒炒猪\0"
   "차오꿀\0"
+  "チャオブー\0"
   "Emboar\0"
   "Roitiflam\0"
   "Flambirex\0"
   "炎武王\0"
   "염무왕\0"
+  "エンブオー\0"
   "Oshawott\0"
   "Moustillon\0"
   "Ottaro\0"
   "水水獭\0"
   "수댕이\0"
+  "ミジュマル\0"
   "Dewott\0"
   "Mateloutre\0"
   "Zwottronin\0"
   "双刃丸\0"
   "쌍검자비\0"
+  "フタチマル\0"
   "Samurott\0"
   "Clamiral\0"
   "Admurai\0"
   "大剑鬼\0"
   "대검귀\0"
+  "ダイケンキ\0"
   "Patrat\0"
   "Ratentif\0"
   "Nagelotz\0"
   "探探鼠\0"
   "보르쥐\0"
+  "ミネズミ\0"
   "Watchog\0"
   "Miradar\0"
   "Kukmarda\0"
   "步哨鼠\0"
   "보르그\0"
+  "ミルホッグ\0"
   "Lillipup\0"
   "Ponchiot\0"
   "Yorkleff\0"
   "小约克\0"
   "요테리\0"
+  "ヨーテリー\0"
   "Herdier\0"
   "Ponchien\0"
   "Terribark\0"
   "哈约克\0"
   "하데리어\0"
+  "ハーデリア\0"
   "Stoutland\0"
   "Mastouffe\0"
   "Bissbark\0"
   "长毛狗\0"
   "바랜드\0"
+  "ムーランド\0"
   "Purrloin\0"
   "Chacripan\0"
   "Felilou\0"
   "扒手猫\0"
   "쌔비냥\0"
+  "チョロネコ\0"
   "Liepard\0"
   "Léopardus\0"
   "Kleoparda\0"
   "酷豹\0"
   "레파르다스\0"
+  "レパルダス\0"
   "Pansage\0"
   "Feuillajou\0"
   "Vegimak\0"
   "花椰猴\0"
   "야나프\0"
+  "ヤナップ\0"
   "Simisage\0"
   "Feuiloutan\0"
   "Vegichita\0"
   "花椰猿\0"
   "야나키\0"
+  "ヤナッキー\0"
   "Pansear\0"
   "Flamajou\0"
   "Grillmak\0"
   "爆香猴\0"
   "바오프\0"
+  "バオップ\0"
   "Simisear\0"
   "Flamoutan\0"
   "Grillchita\0"
   "爆香猿\0"
   "바오키\0"
+  "バオッキー\0"
   "Panpour\0"
   "Flotajou\0"
   "Sodamak\0"
   "冷水猴\0"
   "앗차프\0"
+  "ヒヤップ\0"
   "Simipour\0"
   "Flotoutan\0"
   "Sodachita\0"
   "冷水猿\0"
   "앗차키\0"
+  "ヒヤッキー\0"
   "Munna\0"
   "Somniam\0"
   "食梦梦\0"
   "몽나\0"
+  "ムンナ\0"
   "Musharna\0"
   "Mushana\0"
   "Somnivora\0"
   "梦梦蚀\0"
   "몽얌나\0"
+  "ムシャーナ\0"
   "Pidove\0"
   "Poichigeon\0"
   "Dusselgurr\0"
   "豆豆鸽\0"
   "콩둘기\0"
+  "マメパト\0"
   "Tranquill\0"
   "Colombeau\0"
   "Navitaub\0"
   "咕咕鸽\0"
   "유토브\0"
+  "ハトーボー\0"
   "Unfezant\0"
   "Déflaisan\0"
   "Fasasnob\0"
   "高傲雉鸡\0"
   "켄호로우\0"
+  "ケンホロウ\0"
   "Blitzle\0"
   "Zébibron\0"
   "Elezeba\0"
   "斑斑马\0"
   "줄뮤마\0"
+  "シママ\0"
   "Zebstrika\0"
   "Zéblitz\0"
   "Zebritz\0"
   "雷电斑马\0"
   "제브라이카\0"
+  "ゼブライカ\0"
   "Roggenrola\0"
   "Nodulithe\0"
   "Kiesling\0"
   "石丸子\0"
   "단굴\0"
+  "ダンゴロ\0"
   "Boldore\0"
   "Géolithe\0"
   "Sedimantur\0"
   "地幔岩\0"
   "암트르\0"
+  "ガントル\0"
   "Gigalith\0"
   "Gigalithe\0"
   "Brockoloss\0"
   "庞岩怪\0"
   "기가이어스\0"
+  "ギガイアス\0"
   "Woobat\0"
   "Chovsourir\0"
   "Fleknoil\0"
   "滚滚蝙蝠\0"
   "또르박쥐\0"
+  "コロモリ\0"
   "Swoobat\0"
   "Rhinolove\0"
   "Fletiamo\0"
   "心蝙蝠\0"
   "맘박쥐\0"
+  "ココロモリ\0"
   "Drilbur\0"
   "Rototaupe\0"
   "Rotomurf\0"
   "螺钉地鼠\0"
   "두더류\0"
+  "モグリュー\0"
   "Excadrill\0"
   "Minotaupe\0"
   "Stalobor\0"
   "龙头地鼠\0"
   "몰드류\0"
+  "ドリュウズ\0"
   "Audino\0"
   "Nanméouïe\0"
   "Ohrdoch\0"
   "差不多娃娃\0"
   "다부니\0"
+  "タブンネ\0"
   "Timburr\0"
   "Charpenti\0"
   "Praktibalk\0"
   "搬运小匠\0"
   "으랏차\0"
+  "ドッコラー\0"
   "Gurdurr\0"
   "Ouvrifier\0"
   "Strepoli\0"
   "铁骨土人\0"
   "토쇠골\0"
+  "ドテッコツ\0"
   "Conkeldurr\0"
   "Bétochef\0"
   "Meistagrif\0"
   "修建老匠\0"
   "노보청\0"
+  "ローブシン\0"
   "Tympole\0"
   "Tritonde\0"
   "Schallquap\0"
   "圆蝌蚪\0"
   "동챙이\0"
+  "オタマロ\0"
   "Palpitoad\0"
   "Batracné\0"
   "Mebrana\0"
   "蓝蟾蜍\0"
   "두까비\0"
+  "ガマガル\0"
   "Seismitoad\0"
   "Crapustule\0"
   "Branawarz\0"
   "蟾蜍王\0"
   "두빅굴\0"
+  "ガマゲロゲ\0"
   "Throh\0"
   "Judokrak\0"
   "Jiutesto\0"
   "投摔鬼\0"
   "던지미\0"
+  "ナゲキ\0"
   "Sawk\0"
   "Karaclée\0"
   "Karadonis\0"
   "打击鬼\0"
   "타격귀\0"
+  "ダゲキ\0"
   "Sewaddle\0"
   "Larveyette\0"
   "Strawickl\0"
   "虫宝包\0"
   "두르보\0"
+  "クルミル\0"
   "Swadloon\0"
   "Couverdure\0"
   "Folikon\0"
   "宝包茧\0"
   "두르쿤\0"
+  "クルマユ\0"
   "Leavanny\0"
   "Manternel\0"
   "Matrifol\0"
   "保姆虫\0"
   "모아머\0"
+  "ハハコモリ\0"
   "Venipede\0"
   "Venipatte\0"
   "Toxiped\0"
   "百足蜈蚣\0"
   "마디네\0"
+  "フシデ\0"
   "Whirlipede\0"
   "Scobolide\0"
   "Rollum\0"
   "车轮球\0"
   "휠구\0"
+  "ホイーガ\0"
   "Scolipede\0"
   "Brutapode\0"
   "Cerapendra\0"
   "蜈蚣王\0"
   "펜드라\0"
+  "ペンドラー\0"
   "Cottonee\0"
   "Doudouvet\0"
   "Waumboll\0"
   "木棉球\0"
   "소미안\0"
+  "モンメン\0"
   "Whimsicott\0"
   "Farfaduvet\0"
   "Elfun\0"
   "风妖精\0"
   "엘풍\0"
+  "エルフーン\0"
   "Petilil\0"
   "Chlorobule\0"
   "Lilminip\0"
   "百合根娃娃\0"
   "치릴리\0"
+  "チュリネ\0"
   "Lilligant\0"
   "Fragilady\0"
   "Dressella\0"
   "裙儿小姐\0"
   "드레디어\0"
+  "ドレディア\0"
   "Basculin\0"
   "Bargantua\0"
   "Barschuft\0"
   "野蛮鲈鱼\0"
   "배쓰나이\0"
+  "バスラオ\0"
   "Sandile\0"
   "Mascaïman\0"
   "Ganovil\0"
   "黑眼鳄\0"
   "깜눈크\0"
+  "メグロコ\0"
   "Krokorok\0"
   "Escroco\0"
   "Rokkaiman\0"
   "混混鳄\0"
   "악비르\0"
+  "ワルビル\0"
   "Krookodile\0"
   "Crocorible\0"
   "Rabigator\0"
   "流氓鳄\0"
   "악비아르\0"
+  "ワルビアル\0"
   "Darumaka\0"
   "Darumarond\0"
   "Flampion\0"
   "火红不倒翁\0"
   "달막화\0"
+  "ダルマッカ\0"
   "Darmanitan\0"
   "Darumacho\0"
   "Flampivian\0"
   "达摩狒狒\0"
   "불비달마\0"
+  "ヒヒダルマ\0"
   "Maractus\0"
   "Maracachi\0"
   "Maracamba\0"
   "沙铃仙人掌\0"
   "마라카치\0"
+  "マラカッチ\0"
   "Dwebble\0"
   "Crabicoque\0"
   "Lithomith\0"
   "石居蟹\0"
   "돌살이\0"
+  "イシズマイ\0"
   "Crustle\0"
   "Crabaraque\0"
   "Castellith\0"
   "岩殿居蟹\0"
   "암팰리스\0"
+  "イワパレス\0"
   "Scraggy\0"
   "Baggiguane\0"
   "Zurrokex\0"
   "滑滑小子\0"
   "곤율랭\0"
+  "ズルッグ\0"
   "Scrafty\0"
   "Baggaïd\0"
   "Irokex\0"
   "头巾混混\0"
   "곤율거니\0"
+  "ズルズキン\0"
   "Sigilyph\0"
   "Cryptéro\0"
   "Symvolara\0"
   "象征鸟\0"
   "심보러\0"
+  "シンボラー\0"
   "Yamask\0"
   "Tutafeh\0"
   "Makabaja\0"
   "哭哭面具\0"
   "데스마스\0"
+  "デスマス\0"
   "Cofagrigus\0"
   "Tutankafer\0"
   "Echnatoll\0"
   "迭失棺\0"
   "데스니칸\0"
+  "デスカーン\0"
   "Tirtouga\0"
   "Carapagos\0"
   "Galapaflos\0"
   "原盖海龟\0"
   "프로토가\0"
+  "プロトーガ\0"
   "Carracosta\0"
   "Mégapagos\0"
   "Karippas\0"
   "肋骨海龟\0"
   "늑골라\0"
+  "アバゴーラ\0"
   "Archen\0"
   "Arkéapti\0"
   "Flapteryx\0"
   "始祖小鸟\0"
   "아켄\0"
+  "アーケン\0"
   "Archeops\0"
   "Aéroptéryx\0"
   "Aeropteryx\0"
   "始祖大鸟\0"
   "아케오스\0"
+  "アーケオス\0"
   "Trubbish\0"
   "Miamiasme\0"
   "Unratütox\0"
   "破破袋\0"
   "깨봉이\0"
+  "ヤブクロン\0"
   "Garbodor\0"
   "Miasmax\0"
   "Deponitox\0"
   "灰尘山\0"
   "더스트나\0"
+  "ダストダス\0"
   "Zorua\0"
   "索罗亚\0"
   "조로아\0"
+  "ゾロア\0"
   "Zoroark\0"
   "索罗亚克\0"
   "조로아크\0"
+  "ゾロアーク\0"
   "Minccino\0"
   "Chinchidou\0"
   "Picochilla\0"
   "泡沫栗鼠\0"
   "치라미\0"
+  "チラーミィ\0"
   "Cinccino\0"
   "Pashmilla\0"
   "Chillabell\0"
   "奇诺栗鼠\0"
   "치라치노\0"
+  "チラチーノ\0"
   "Gothita\0"
   "Scrutella\0"
   "Mollimorba\0"
   "哥德宝宝\0"
   "고디탱\0"
+  "ゴチム\0"
   "Gothorita\0"
   "Mesmérella\0"
   "Hypnomorba\0"
   "哥德小童\0"
   "고디보미\0"
+  "ゴチミル\0"
   "Gothitelle\0"
   "Sidérella\0"
   "Morbitesse\0"
   "哥德小姐\0"
   "고디모아젤\0"
+  "ゴチルゼル\0"
   "Solosis\0"
   "Nucléos\0"
   "Monozyto\0"
   "单卵细胞球\0"
   "유니란\0"
+  "ユニラン\0"
   "Duosion\0"
   "Méios\0"
   "Mitodos\0"
   "双卵细胞球\0"
   "듀란\0"
+  "ダブラン\0"
   "Reuniclus\0"
   "Symbios\0"
   "Zytomega\0"
   "人造细胞卵\0"
   "란쿨루스\0"
+  "ランクルス\0"
   "Ducklett\0"
   "Couaneton\0"
   "Piccolente\0"
   "鸭宝宝\0"
   "꼬지보리\0"
+  "コアルヒー\0"
   "Swanna\0"
   "Lakmécygne\0"
   "Swaroness\0"
   "舞天鹅\0"
   "스완나\0"
+  "スワンナ\0"
   "Vanillite\0"
   "Sorbébé\0"
   "Gelatini\0"
   "迷你冰\0"
   "바닐프티\0"
+  "バニプッチ\0"
   "Vanillish\0"
   "Sorboul\0"
   "Gelatroppo\0"
   "多多冰\0"
   "바닐리치\0"
+  "バニリッチ\0"
   "Vanilluxe\0"
   "Sorbouboul\0"
   "Gelatwino\0"
   "双倍多多冰\0"
   "배바닐라\0"
+  "バイバニラ\0"
   "Deerling\0"
   "Vivaldaim\0"
   "Sesokitz\0"
   "四季鹿\0"
   "사철록\0"
+  "シキジカ\0"
   "Sawsbuck\0"
   "Haydaim\0"
   "Kronjuwild\0"
   "萌芽鹿\0"
   "바라철록\0"
+  "メブキジカ\0"
   "Emolga\0"
   "电飞鼠\0"
   "에몽가\0"
+  "エモンガ\0"
   "Karrablast\0"
   "Carabing\0"
   "Laukaps\0"
   "盖盖虫\0"
   "딱정곤\0"
+  "カブルモ\0"
   "Escavalier\0"
   "Lançargot\0"
   "Cavalanzas\0"
   "骑士蜗牛\0"
   "슈바르고\0"
+  "シュバルゴ\0"
   "Foongus\0"
   "Trompignon\0"
   "Tarnpignon\0"
   "哎呀球菇\0"
   "깜놀버슬\0"
+  "タマゲタケ\0"
   "Amoonguss\0"
   "Gaulet\0"
   "Hutsassa\0"
   "败露球菇\0"
   "뽀록나\0"
+  "モロバレル\0"
   "Frillish\0"
   "Viskuse\0"
   "Quabbel\0"
   "轻飘飘\0"
   "탱그릴\0"
+  "プルリル\0"
   "Jellicent\0"
   "Moyade\0"
   "Apoquallyp\0"
   "胖嘟嘟\0"
   "탱탱겔\0"
+  "ブルンゲル\0"
   "Alomomola\0"
   "Mamanbo\0"
   "Mamolida\0"
   "保姆曼波\0"
   "맘복치\0"
+  "ママンボウ\0"
   "Joltik\0"
   "Statitik\0"
   "Wattzapf\0"
   "电电虫\0"
   "파쪼옥\0"
+  "バチュル\0"
   "Galvantula\0"
   "Mygavolt\0"
   "Voltula\0"
   "电蜘蛛\0"
   "전툴라\0"
+  "デンチュラ\0"
   "Ferroseed\0"
   "Grindur\0"
   "Kastadur\0"
   "种子铁球\0"
   "철시드\0"
+  "テッシード\0"
   "Ferrothorn\0"
   "Noacier\0"
   "Tentantel\0"
   "坚果哑铃\0"
   "너트령\0"
+  "ナットレイ\0"
   "Klink\0"
   "Tic\0"
   "Klikk\0"
   "齿轮儿\0"
   "기어르\0"
+  "ギアル\0"
   "Klang\0"
   "Clic\0"
   "Kliklak\0"
   "齿轮组\0"
   "기기어르\0"
+  "ギギアル\0"
   "Klinklang\0"
   "Cliticlic\0"
   "Klikdiklak\0"
   "齿轮怪\0"
   "기기기어르\0"
+  "ギギギアル\0"
   "Tynamo\0"
   "Anchwatt\0"
   "Zapplardin\0"
   "麻麻小鱼\0"
   "저리어\0"
+  "シビシラス\0"
   "Eelektrik\0"
   "Lampéroie\0"
   "Zapplalek\0"
   "麻麻鳗\0"
   "저리릴\0"
+  "シビビール\0"
   "Eelektross\0"
   "Ohmassacre\0"
   "Zapplarang\0"
   "麻麻鳗鱼王\0"
   "저리더프\0"
+  "シビルドン\0"
   "Elgyem\0"
   "Lewsor\0"
   "Pygraulon\0"
   "小灰怪\0"
   "리그레\0"
+  "リグレー\0"
   "Beheeyem\0"
   "Neitram\0"
   "Megalon\0"
   "大宇怪\0"
   "벰크\0"
+  "オーベム\0"
   "Litwick\0"
   "Funécire\0"
   "Lichtel\0"
   "烛光灵\0"
   "불켜미\0"
+  "ヒトモシ\0"
   "Lampent\0"
   "Mélancolux\0"
   "Laternecto\0"
   "灯火幽灵\0"
   "램프라\0"
+  "ランプラー\0"
   "Chandelure\0"
   "Lugulabre\0"
   "Skelabra\0"
   "水晶灯火灵\0"
   "샹델라\0"
+  "シャンデラ\0"
   "Axew\0"
   "Coupenotte\0"
   "Milza\0"
   "牙牙\0"
   "터검니\0"
+  "キバゴ\0"
   "Fraxure\0"
   "Incisache\0"
   "Sharfax\0"
   "斧牙龙\0"
   "액슨도\0"
+  "オノンド\0"
   "Haxorus\0"
   "Tranchodon\0"
   "Maxax\0"
   "双斧战龙\0"
   "액스라이즈\0"
+  "オノノクス\0"
   "Cubchoo\0"
   "Polarhume\0"
   "Petznief\0"
   "喷嚏熊\0"
   "코고미\0"
+  "クマシュン\0"
   "Beartic\0"
   "Polagriffe\0"
   "Siberio\0"
   "冻原熊\0"
   "툰베어\0"
+  "ツンベアー\0"
   "Cryogonal\0"
   "Hexagel\0"
   "Frigometri\0"
   "几何雪花\0"
   "프리지오\0"
+  "フリージオ\0"
   "Shelmet\0"
   "Escargaume\0"
   "Schnuthelm\0"
   "小嘴蜗\0"
   "쪼마리\0"
+  "チョボマキ\0"
   "Accelgor\0"
   "Limaspeed\0"
   "Hydragil\0"
   "敏捷虫\0"
   "어지리더\0"
+  "アギルダー\0"
   "Stunfisk\0"
   "Limonde\0"
   "Flunschlik\0"
   "泥巴鱼\0"
   "메더\0"
+  "マッギョ\0"
   "Mienfoo\0"
   "Kungfouine\0"
   "Lin-Fu\0"
   "功夫鼬\0"
   "비조푸\0"
+  "コジョフー\0"
   "Mienshao\0"
   "Shaofouine\0"
   "Wie-Shu\0"
   "师父鼬\0"
   "비조도\0"
+  "コジョンド\0"
   "Druddigon\0"
   "Drakkarmin\0"
   "Shardrago\0"
   "赤面龙\0"
   "크리만\0"
+  "クリムガン\0"
   "Golett\0"
   "Gringolem\0"
   "Golbit\0"
   "泥偶小人\0"
   "골비람\0"
+  "ゴビット\0"
   "Golurk\0"
   "Golemastoc\0"
   "Golgantes\0"
   "泥偶巨人\0"
   "골루그\0"
+  "ゴルーグ\0"
   "Pawniard\0"
   "Scalpion\0"
   "Gladiantri\0"
   "驹刀小兵\0"
   "자망칼\0"
+  "コマタナ\0"
   "Bisharp\0"
   "Scalproie\0"
   "Caesurio\0"
   "劈斩司令\0"
   "절각참\0"
+  "キリキザン\0"
   "Bouffalant\0"
   "Frison\0"
   "Bisofank\0"
   "爆炸头水牛\0"
   "버프론\0"
+  "バッフロン\0"
   "Rufflet\0"
   "Furaiglon\0"
   "Geronimatz\0"
   "毛头小鹰\0"
   "수리둥보\0"
+  "ワシボン\0"
   "Braviary\0"
   "Gueriaigle\0"
   "Washakwil\0"
   "勇士雄鹰\0"
   "워글\0"
+  "ウォーグル\0"
   "Vullaby\0"
   "Vostourno\0"
   "Skallyk\0"
   "秃鹰丫头\0"
   "벌차이\0"
+  "バルチャイ\0"
   "Mandibuzz\0"
   "Vaututrice\0"
   "Grypheldis\0"
   "秃鹰娜\0"
   "버랜지나\0"
+  "バルジーナ\0"
   "Heatmor\0"
   "Aflamanoir\0"
   "Furnifraß\0"
   "熔蚁兽\0"
   "앤티골\0"
+  "クイタラン\0"
   "Durant\0"
   "Fermite\0"
   "Fermicula\0"
   "铁蚁\0"
   "아이앤트\0"
+  "アイアント\0"
   "Deino\0"
   "Solochi\0"
   "Kapuno\0"
   "单首龙\0"
   "모노두\0"
+  "モノズ\0"
   "Zweilous\0"
   "Diamat\0"
   "Duodino\0"
   "双首暴龙\0"
   "디헤드\0"
+  "ジヘッド\0"
   "Hydreigon\0"
   "Trioxhydre\0"
   "Trikephalo\0"
   "三首恶龙\0"
   "삼삼드래\0"
+  "サザンドラ\0"
   "Larvesta\0"
   "Pyronille\0"
   "Ignivor\0"
   "燃烧虫\0"
   "활화르바\0"
+  "メラルバ\0"
   "Volcarona\0"
   "Pyrax\0"
   "Ramoth\0"
   "火神蛾\0"
   "불카모스\0"
+  "ウルガモス\0"
   "Cobalion\0"
   "Cobaltium\0"
   "Kobalium\0"
   "勾帕路翁\0"
   "코바르온\0"
+  "コバルオン\0"
   "Terrakion\0"
   "Terrakium\0"
   "代拉基翁\0"
   "테라키온\0"
+  "テラキオン\0"
   "Virizion\0"
   "Viridium\0"
   "毕力吉翁\0"
   "비리디온\0"
+  "ビリジオン\0"
   "Tornadus\0"
   "Boréas\0"
   "Boreos\0"
   "龙卷云\0"
   "토네로스\0"
+  "トルネロス\0"
   "Thundurus\0"
   "Fulguris\0"
   "Voltolos\0"
   "雷电云\0"
   "볼트로스\0"
+  "ボルトロス\0"
   "Reshiram\0"
   "莱希拉姆\0"
   "레시라무\0"
+  "レシラム\0"
   "Zekrom\0"
   "捷克罗姆\0"
   "제크로무\0"
+  "ゼクロム\0"
   "Landorus\0"
   "Démétéros\0"
   "Demeteros\0"
   "土地云\0"
   "랜드로스\0"
+  "ランドロス\0"
   "Kyurem\0"
   "酋雷姆\0"
   "큐레무\0"
+  "キュレム\0"
   "Keldeo\0"
   "凯路迪欧\0"
   "케르디오\0"
+  "ケルディオ\0"
   "Meloetta\0"
   "美洛耶塔\0"
   "메로엣타\0"
+  "メロエッタ\0"
   "Genesect\0"
   "盖诺赛克特\0"
   "게노세크트\0"
+  "ゲノセクト\0"
   "Chespin\0"
   "Marisson\0"
   "Igamaro\0"
   "哈力栗\0"
   "도치마론\0"
+  "ハリマロン\0"
   "Quilladin\0"
   "Boguérisse\0"
   "Igastarnish\0"
   "胖胖哈力\0"
   "도치보구\0"
+  "ハリボーグ\0"
   "Chesnaught\0"
   "Blindépique\0"
   "Brigaron\0"
   "布里卡隆\0"
   "브리가론\0"
+  "ブリガロン\0"
   "Fennekin\0"
   "Feunnec\0"
   "Fynx\0"
   "火狐狸\0"
   "푸호꼬\0"
+  "フォッコ\0"
   "Braixen\0"
   "Roussil\0"
   "Rutena\0"
   "长尾火狐\0"
   "테르나\0"
+  "テールナー\0"
   "Delphox\0"
   "Goupelin\0"
   "Fennexis\0"
   "妖火红狐\0"
   "마폭시\0"
+  "マフォクシー\0"
   "Froakie\0"
   "Grenousse\0"
   "Froxy\0"
   "呱呱泡蛙\0"
   "개구마르\0"
+  "ケロマツ\0"
   "Frogadier\0"
   "Croâporal\0"
   "Amphizel\0"
   "呱头蛙\0"
   "개굴반장\0"
+  "ゲコガシラ\0"
   "Greninja\0"
   "Amphinobi\0"
   "Quajutsu\0"
   "甲贺忍蛙\0"
   "개굴닌자\0"
+  "ゲッコウガ\0"
   "Bunnelby\0"
   "Sapereau\0"
   "Scoppel\0"
   "掘掘兔\0"
   "파르빗\0"
+  "ホルビー\0"
   "Diggersby\0"
   "Excavarenne\0"
   "Grebbit\0"
   "掘地兔\0"
   "파르토\0"
+  "ホルード\0"
   "Fletchling\0"
   "Passerouge\0"
   "Dartiri\0"
   "小箭雀\0"
   "화살꼬빈\0"
+  "ヤヤコマ\0"
   "Fletchinder\0"
   "Braisillon\0"
   "Dartignis\0"
   "火箭雀\0"
   "불화살빈\0"
+  "ヒノヤコマ\0"
   "Talonflame\0"
   "Flambusard\0"
   "Fiaro\0"
   "烈箭鹰\0"
   "파이어로\0"
+  "ファイアロー\0"
   "Scatterbug\0"
   "Lépidonille\0"
   "Purmel\0"
   "粉蝶虫\0"
   "분이벌레\0"
+  "コフキムシ\0"
   "Spewpa\0"
   "Pérégrain\0"
   "Puponcho\0"
   "粉蝶蛹\0"
   "분떠도리\0"
+  "コフーライ\0"
   "Vivillon\0"
   "Prismillon\0"
   "彩粉蝶\0"
   "비비용\0"
+  "ビビヨン\0"
   "Litleo\0"
   "Hélionceau\0"
   "Leufeo\0"
   "小狮狮\0"
   "레오꼬\0"
+  "シシコ\0"
   "Pyroar\0"
   "Némélios\0"
   "Pyroleo\0"
   "火炎狮\0"
   "화염레오\0"
+  "カエンジシ\0"
   "Flabébé\0"
   "花蓓蓓\0"
   "플라베베\0"
+  "フラベベ\0"
   "Floette\0"
   "花叶蒂\0"
   "플라엣테\0"
+  "フラエッテ\0"
   "Florges\0"
   "花洁夫人\0"
   "플라제스\0"
+  "フラージェス\0"
   "Skiddo\0"
   "Cabriolaine\0"
   "Mähikel\0"
   "坐骑小羊\0"
   "메이클\0"
+  "メェークル\0"
   "Gogoat\0"
   "Chevroum\0"
   "Chevrumm\0"
   "坐骑山羊\0"
   "고고트\0"
+  "ゴーゴート\0"
   "Pancham\0"
   "Pandespiègle\0"
   "Pam-Pam\0"
   "顽皮熊猫\0"
   "판짱\0"
+  "ヤンチャム\0"
   "Pangoro\0"
   "Pandarbare\0"
   "Pandagro\0"
   "霸道熊猫\0"
   "부란다\0"
+  "ゴロンダ\0"
   "Furfrou\0"
   "Couafarel\0"
   "Coiffwaff\0"
   "多丽米亚\0"
   "트리미앙\0"
+  "トリミアン\0"
   "Espurr\0"
   "Psystigri\0"
   "Psiau\0"
   "妙喵\0"
   "냐스퍼\0"
+  "ニャスパー\0"
   "Meowstic\0"
   "Mistigrix\0"
   "Psiaugon\0"
   "超能妙喵\0"
   "냐오닉스\0"
+  "ニャオニクス\0"
   "Honedge\0"
   "Monorpale\0"
   "Gramokles\0"
   "独剑鞘\0"
   "단칼빙\0"
+  "ヒトツキ\0"
   "Doublade\0"
   "Dimoclès\0"
   "Duokles\0"
   "双剑鞘\0"
   "쌍검킬\0"
+  "ニダンギル\0"
   "Aegislash\0"
   "Exagide\0"
   "Durengard\0"
   "坚盾剑怪\0"
   "킬가르도\0"
+  "ギルガルド\0"
   "Spritzee\0"
   "Fluvetin\0"
   "Parfi\0"
   "粉香香\0"
   "슈쁘\0"
+  "シュシュプ\0"
   "Aromatisse\0"
   "Cocotine\0"
   "Parfinesse\0"
   "芳香精\0"
   "프레프티르\0"
+  "フレフワン\0"
   "Swirlix\0"
   "Sucroquin\0"
   "Flauschling\0"
   "绵绵泡芙\0"
   "나룸퍼프\0"
+  "ペロッパフ\0"
   "Slurpuff\0"
   "Cupcanaille\0"
   "Sabbaione\0"
   "胖甜妮\0"
   "나루림\0"
+  "ペロリーム\0"
   "Inkay\0"
   "Sepiatop\0"
   "Iscalar\0"
   "好啦鱿\0"
   "오케이징\0"
+  "マーイーカ\0"
   "Malamar\0"
   "Sepiatroce\0"
   "Calamanero\0"
   "乌贼王\0"
   "칼라마네로\0"
+  "カラマネロ\0"
   "Binacle\0"
   "Opermine\0"
   "Bithora\0"
   "龟脚脚\0"
   "거북손손\0"
+  "カメテテ\0"
   "Barbaracle\0"
   "Golgopathe\0"
   "Thanathora\0"
   "龟足巨铠\0"
   "거북손데스\0"
+  "ガメノデス\0"
   "Skrelp\0"
   "Venalgue\0"
   "Algitt\0"
   "垃垃藻\0"
   "수레기\0"
+  "クズモー\0"
   "Dragalge\0"
   "Kravarech\0"
   "Tandrak\0"
   "毒藻龙\0"
   "드래캄\0"
+  "ドラミドロ\0"
   "Clauncher\0"
   "Flingouste\0"
   "Scampisto\0"
   "铁臂枪虾\0"
   "완철포\0"
+  "ウデッポウ\0"
   "Clawitzer\0"
   "Gamblast\0"
   "Wummer\0"
   "钢炮臂虾\0"
   "블로스터\0"
+  "ブロスター\0"
   "Helioptile\0"
   "Galvaran\0"
   "Eguana\0"
   "伞电蜥\0"
   "목도리키텔\0"
+  "エリキテル\0"
   "Heliolisk\0"
   "Iguolta\0"
   "Elezard\0"
   "光电伞蜥\0"
   "일레도리자드\0"
+  "エレザード\0"
   "Tyrunt\0"
   "Ptyranidur\0"
   "Balgoras\0"
   "宝宝暴龙\0"
   "티고라스\0"
+  "チゴラス\0"
   "Tyrantrum\0"
   "Rexillius\0"
   "Monargoras\0"
   "怪颚龙\0"
   "견고라스\0"
+  "ガチゴラス\0"
   "Amaura\0"
   "Amagara\0"
   "Amarino\0"
   "冰雪龙\0"
   "아마루스\0"
+  "アマルス\0"
   "Aurorus\0"
   "Dragmara\0"
   "Amagarga\0"
   "冰雪巨龙\0"
   "아마루르가\0"
+  "アマルルガ\0"
   "Sylveon\0"
   "Nymphali\0"
   "Feelinara\0"
   "仙子伊布\0"
   "님피아\0"
+  "ニンフィア\0"
   "Hawlucha\0"
   "Brutalibré\0"
   "Resladero\0"
   "摔角鹰人\0"
   "루차불\0"
+  "ルチャブル\0"
   "Dedenne\0"
   "咚咚鼠\0"
   "데덴네\0"
+  "デデンネ\0"
   "Carbink\0"
   "Strassie\0"
   "Rocara\0"
   "小碎钻\0"
   "멜리시\0"
+  "メレシー\0"
   "Goomy\0"
   "Mucuscule\0"
   "Viscora\0"
   "黏黏宝\0"
   "미끄메라\0"
+  "ヌメラ\0"
   "Sliggoo\0"
   "Colimucus\0"
   "Viscargot\0"
   "黏美儿\0"
   "미끄네일\0"
+  "ヌメイル\0"
   "Goodra\0"
   "Muplodocus\0"
   "Viscogon\0"
   "黏美龙\0"
   "미끄래곤\0"
+  "ヌメルゴン\0"
   "Klefki\0"
   "Trousselin\0"
   "Clavion\0"
   "钥圈儿\0"
   "클레피\0"
+  "クレッフィ\0"
   "Phantump\0"
   "Brocélôme\0"
   "Paragoni\0"
   "小木灵\0"
   "나목령\0"
+  "ボクレー\0"
   "Trevenant\0"
   "Desséliande\0"
   "Trombork\0"
   "朽木妖\0"
   "대로트\0"
+  "オーロット\0"
   "Pumpkaboo\0"
   "Pitrouille\0"
   "Irrbis\0"
   "南瓜精\0"
   "호바귀\0"
+  "バケッチャ\0"
   "Gourgeist\0"
   "Banshitrouye\0"
   "Pumpdjinn\0"
   "南瓜怪人\0"
   "펌킨인\0"
+  "パンプジン\0"
   "Bergmite\0"
   "Grelaçon\0"
   "Arktip\0"
   "冰宝\0"
   "꽁어름\0"
+  "カチコール\0"
   "Avalugg\0"
   "Séracrawl\0"
   "Arktilas\0"
   "冰岩怪\0"
   "크레베이스\0"
+  "クレベース\0"
   "Noibat\0"
   "Sonistrelle\0"
   "eF-eM\0"
   "嗡蝠\0"
   "음뱃\0"
+  "オンバット\0"
   "Noivern\0"
   "Bruyverne\0"
   "UHaFnir\0"
   "音波龙\0"
   "음번\0"
+  "オンバーン\0"
   "Xerneas\0"
   "哲尔尼亚斯\0"
   "제르네아스\0"
+  "ゼルネアス\0"
   "Yveltal\0"
   "伊裴尔塔尔\0"
   "이벨타르\0"
+  "イベルタル\0"
   "Zygarde\0"
   "基格尔德\0"
   "지가르데\0"
+  "ジガルデ\0"
   "Diancie\0"
   "蒂安希\0"
   "디안시\0"
+  "ディアンシー\0"
   "Hoopa\0"
   "胡帕\0"
   "후파\0"
+  "フーパ\0"
   "Volcanion\0"
   "波尔凯尼恩\0"
   "볼케니온\0"
+  "ボルケニオン\0"
   "Rowlet\0"
   "Brindibou\0"
   "Bauz\0"
   "木木枭\0"
   "나몰빼미\0"
+  "モクロー\0"
   "Dartrix\0"
   "Efflèche\0"
   "Arboretoss\0"
   "投羽枭\0"
   "빼미스로우\0"
+  "フクスロー\0"
   "Decidueye\0"
   "Archéduc\0"
   "Silvarro\0"
   "狙射树枭\0"
   "모크나이퍼\0"
+  "ジュナイパー\0"
   "Litten\0"
   "Flamiaou\0"
   "Flamiau\0"
   "火斑喵\0"
   "냐오불\0"
+  "ニャビー\0"
   "Torracat\0"
   "Matoufeu\0"
   "Miezunder\0"
   "炎热喵\0"
   "냐오히트\0"
+  "ニャヒート\0"
   "Incineroar\0"
   "Félinferno\0"
   "Fuegro\0"
   "炽焰咆哮虎\0"
   "어흥염\0"
+  "ガオガエン\0"
   "Popplio\0"
   "Otaquin\0"
   "Robball\0"
   "球球海狮\0"
   "누리공\0"
+  "アシマリ\0"
   "Brionne\0"
   "Otarlette\0"
   "Marikeck\0"
   "花漾海狮\0"
   "키요공\0"
+  "オシャマリ\0"
   "Primarina\0"
   "Oratoria\0"
   "Primarene\0"
   "西狮海壬\0"
   "누리레느\0"
+  "アシレーヌ\0"
   "Pikipek\0"
   "Picassaut\0"
   "Peppeck\0"
   "小笃儿\0"
   "콕코구리\0"
+  "ツツケラ\0"
   "Trumbeak\0"
   "Piclairon\0"
   "Trompeck\0"
   "喇叭啄鸟\0"
   "크라파\0"
+  "ケララッパ\0"
   "Toucannon\0"
   "Bazoucan\0"
   "Tukanon\0"
   "铳嘴大鸟\0"
   "왕큰부리\0"
+  "ドデカバシ\0"
   "Yungoos\0"
   "Manglouton\0"
   "Mangunior\0"
   "猫鼬少\0"
   "영구스\0"
+  "ヤングース\0"
   "Gumshoos\0"
   "Argouste\0"
   "Manguspektor\0"
   "猫鼬探长\0"
   "형사구스\0"
+  "デカグース\0"
   "Grubbin\0"
   "Larvibule\0"
   "Mabula\0"
   "强颚鸡母虫\0"
   "턱지충이\0"
+  "アゴジムシ\0"
   "Charjabug\0"
   "Chrysapile\0"
   "Akkup\0"
   "虫电宝\0"
   "전지충이\0"
+  "デンヂムシ\0"
   "Vikavolt\0"
   "Lucanon\0"
   "Donarion\0"
   "锹农炮虫\0"
   "투구뿌논\0"
+  "クワガノン\0"
   "Crabrawler\0"
   "Crabagarre\0"
   "Krabbox\0"
   "好胜蟹\0"
   "오기지게\0"
+  "マケンカニ\0"
   "Crabominable\0"
   "Krawell\0"
   "好胜毛蟹\0"
   "모단단게\0"
+  "ケケンカニ\0"
   "Oricorio\0"
   "Plumeline\0"
   "Choreogel\0"
   "花舞鸟\0"
   "춤추새\0"
+  "オドリドリ\0"
   "Cutiefly\0"
   "Bombydou\0"
   "Wommel\0"
   "萌虻\0"
   "에블리\0"
+  "アブリー\0"
   "Ribombee\0"
   "Rubombelle\0"
   "Bandelby\0"
   "蝶结萌虻\0"
   "에리본\0"
+  "アブリボン\0"
   "Rockruff\0"
   "Rocabot\0"
   "Wuffels\0"
   "岩狗狗\0"
   "암멍이\0"
+  "イワンコ\0"
   "Lycanroc\0"
   "Lougaroc\0"
   "Wolwerock\0"
   "鬃岩狼人\0"
   "루가루암\0"
+  "ルガルガン\0"
   "Wishiwashi\0"
   "Froussardine\0"
   "Lusardin\0"
   "弱丁鱼\0"
   "약어리\0"
+  "ヨワシ\0"
   "Mareanie\0"
   "Vorastérie\0"
   "Garstella\0"
   "好坏星\0"
   "시마사리\0"
+  "ヒドイデ\0"
   "Toxapex\0"
   "Prédastérie\0"
   "Aggrostella\0"
   "超坏星\0"
   "더시마사리\0"
+  "ドヒドイデ\0"
   "Mudbray\0"
   "Tiboudet\0"
   "Pampuli\0"
   "泥驴仔\0"
   "머드나기\0"
+  "ドロバンコ\0"
   "Mudsdale\0"
   "Bourrinos\0"
   "Pampross\0"
   "重泥挽马\0"
   "만마드\0"
+  "バンバドロ\0"
   "Dewpider\0"
   "Araqua\0"
   "滴蛛\0"
   "물거미\0"
+  "シズクモ\0"
   "Araquanid\0"
   "Tarenbulle\0"
   "Aranestro\0"
   "滴蛛霸\0"
   "깨비물거미\0"
+  "オニシズクモ\0"
   "Fomantis\0"
   "Mimantis\0"
   "Imantis\0"
   "伪螳草\0"
   "짜랑랑\0"
+  "カリキリ\0"
   "Lurantis\0"
   "Floramantis\0"
   "Mantidea\0"
   "兰螳花\0"
   "라란티스\0"
+  "ラランテス\0"
   "Morelull\0"
   "Spododo\0"
   "Bubungus\0"
   "睡睡菇\0"
   "자마슈\0"
+  "ネマシュ\0"
   "Shiinotic\0"
   "Lampignon\0"
   "Lamellux\0"
   "灯罩夜菇\0"
   "마셰이드\0"
+  "マシェード\0"
   "Salandit\0"
   "Tritox\0"
   "Molunk\0"
   "夜盗火蜥\0"
   "야도뇽\0"
+  "ヤトウモリ\0"
   "Salazzle\0"
   "Malamandre\0"
   "Amfira\0"
   "焰后蜥\0"
   "염뉴트\0"
+  "エンニュート\0"
   "Stufful\0"
   "Nounourson\0"
   "Velursi\0"
   "童偶熊\0"
   "포곰곰\0"
+  "ヌイコグマ\0"
   "Bewear\0"
   "Chelours\0"
   "Kosturso\0"
   "穿着熊\0"
   "이븐곰\0"
+  "キテルグマ\0"
   "Bounsweet\0"
   "Croquine\0"
   "Frubberl\0"
   "甜竹竹\0"
   "달콤아\0"
+  "アマカジ\0"
   "Steenee\0"
   "Candine\0"
   "Frubaila\0"
   "甜舞妮\0"
   "달무리나\0"
+  "アママイコ\0"
   "Tsareena\0"
   "Sucreine\0"
   "Fruyal\0"
   "甜冷美后\0"
   "달코퀸\0"
+  "アマージョ\0"
   "Comfey\0"
   "Guérilande\0"
   "Curelei\0"
   "花疗环环\0"
   "큐아링\0"
+  "キュワワー\0"
   "Oranguru\0"
   "Gouroutan\0"
   "Kommandutan\0"
   "智挥猩\0"
   "하랑우탄\0"
+  "ヤレユータン\0"
   "Passimian\0"
   "Quartermac\0"
   "Quartermak\0"
   "投掷猴\0"
   "내던숭이\0"
+  "ナゲツケサル\0"
   "Wimpod\0"
   "Sovkipou\0"
   "Reißlaus\0"
   "胆小虫\0"
   "꼬시레\0"
+  "コソクムシ\0"
   "Golisopod\0"
   "Sarmuraï\0"
   "Tectass\0"
   "具甲武者\0"
   "갑주무사\0"
+  "グソクムシャ\0"
   "Sandygast\0"
   "Bacabouh\0"
   "Sankabuh\0"
   "沙丘娃\0"
   "모래꿍\0"
+  "スナバァ\0"
   "Palossand\0"
   "Trépassable\0"
   "Colossand\0"
   "噬沙堡爷\0"
   "모래성이당\0"
+  "シロデスナ\0"
   "Pyukumuku\0"
   "Concombaffe\0"
   "Gufa\0"
   "拳海参\0"
   "해무기\0"
+  "ナマコブシ\0"
   "Código Cero\0"
   "Type: Null\0"
   "Type:0\0"
@@ -3567,1021 +4339,1233 @@ static const char speciesNames[] =
   "Tipo Zero\0"
   "属性：空\0"
   "타입:널\0"
+  "タイプ：ヌル\0"
   "Silvally\0"
   "Silvallié\0"
   "Amigento\0"
   "银伴战兽\0"
   "실버디\0"
+  "シルヴァディ\0"
   "Minior\0"
   "Météno\0"
   "Meteno\0"
   "小陨星\0"
   "메테노\0"
+  "メテノ\0"
   "Komala\0"
   "Dodoala\0"
   "Koalelu\0"
   "树枕尾熊\0"
   "자말라\0"
+  "ネッコアラ\0"
   "Turtonator\0"
   "Boumata\0"
   "Tortunator\0"
   "爆焰龟兽\0"
   "폭거북스\0"
+  "バクガメス\0"
   "Togedemaru\0"
   "托戈德玛尔\0"
   "토게데마루\0"
+  "トゲデマル\0"
   "Mimikyu\0"
   "Mimiqui\0"
   "Mimigma\0"
   "谜拟丘\0"
   "따라큐\0"
+  "ミミッキュ\0"
   "Bruxish\0"
   "Denticrisse\0"
   "Knirfish\0"
   "磨牙彩皮鱼\0"
   "치갈기\0"
+  "ハギギシリ\0"
   "Drampa\0"
   "Draïeul\0"
   "Sen-Long\0"
   "老翁龙\0"
   "할비롱\0"
+  "ジジーロン\0"
   "Dhelmise\0"
   "Sinistrail\0"
   "Moruda\0"
   "破破舵轮\0"
   "타타륜\0"
+  "ダダリン\0"
   "Jangmo-o\0"
   "Bébécaille\0"
   "Miniras\0"
   "心鳞宝\0"
   "짜랑꼬\0"
+  "ジャラコ\0"
   "Hakamo-o\0"
   "Écaïd\0"
   "Mediras\0"
   "鳞甲龙\0"
   "짜랑고우\0"
+  "ジャランゴ\0"
   "Kommo-o\0"
   "Ékaïser\0"
   "Grandiras\0"
   "杖尾鳞甲龙\0"
   "짜랑고우거\0"
+  "ジャラランガ\0"
   "Tapu Koko\0"
   "Tokorico\0"
   "Kapu-Riki\0"
   "卡璞・鸣鸣\0"
   "카푸꼬꼬꼭\0"
+  "カプ・コケコ\0"
   "Tapu Lele\0"
   "Tokopiyon\0"
   "Kapu-Fala\0"
   "卡璞・蝶蝶\0"
   "카푸나비나\0"
+  "カプ・テテフ\0"
   "Tapu Bulu\0"
   "Tokotoro\0"
   "Kapu-Toro\0"
   "卡璞・哞哞\0"
   "카푸브루루\0"
+  "カプ・ブルル\0"
   "Tapu Fini\0"
   "Tokopisco\0"
   "Kapu-Kime\0"
   "卡璞・鳍鳍\0"
   "카푸느지느\0"
+  "カプ・レヒレ\0"
   "Cosmog\0"
   "科斯莫古\0"
   "코스모그\0"
+  "コスモッグ\0"
   "Cosmoem\0"
   "Cosmovum\0"
   "科斯莫姆\0"
   "코스모움\0"
+  "コスモウム\0"
   "Solgaleo\0"
   "索尔迦雷欧\0"
   "솔가레오\0"
+  "ソルガレオ\0"
   "Lunala\0"
   "露奈雅拉\0"
   "루나아라\0"
+  "ルナアーラ\0"
   "Nihilego\0"
   "Zéroïd\0"
   "Anego\0"
   "虚吾伊德\0"
   "텅비드\0"
+  "ウツロイド\0"
   "Buzzwole\0"
   "Mouscoto\0"
   "Masskito\0"
   "爆肌蚊\0"
   "매시붕\0"
+  "マッシブーン\0"
   "Pheromosa\0"
   "Cancrelove\0"
   "Schabelle\0"
   "费洛美螂\0"
   "페로코체\0"
+  "フェローチェ\0"
   "Xurkitree\0"
   "Câblifère\0"
   "Voltriant\0"
   "电束木\0"
   "전수목\0"
+  "デンジュモク\0"
   "Celesteela\0"
   "Bamboiselle\0"
   "Kaguron\0"
   "铁火辉夜\0"
   "철화구야\0"
+  "テッカグヤ\0"
   "Kartana\0"
   "Katagami\0"
   "纸御剑\0"
   "종이신도\0"
+  "カミツルギ\0"
   "Guzzlord\0"
   "Engloutyran\0"
   "Schlingking\0"
   "恶食大王\0"
   "악식킹\0"
+  "アクジキング\0"
   "Necrozma\0"
   "奈克洛兹玛\0"
   "네크로즈마\0"
+  "ネクロズマ\0"
   "Magearna\0"
   "玛机雅娜\0"
   "마기아나\0"
+  "マギアナ\0"
   "Marshadow\0"
   "玛夏多\0"
   "마샤도\0"
+  "マーシャドー\0"
   "Poipole\0"
   "Vémini\0"
   "Venicro\0"
   "毒贝比\0"
   "베베놈\0"
+  "ベベノム\0"
   "Naganadel\0"
   "Mandrillon\0"
   "Agoyon\0"
   "四颚针龙\0"
   "아고용\0"
+  "アーゴヨン\0"
   "Stakataka\0"
   "Ama-Ama\0"
   "Muramura\0"
   "垒磊石\0"
   "차곡차곡\0"
+  "ツンデツンデ\0"
   "Blacephalon\0"
   "Pierroteknik\0"
   "Kopplosio\0"
   "砰头小丑\0"
   "두파팡\0"
+  "ズガドーン\0"
   "Zeraora\0"
   "捷拉奥拉\0"
   "제라오라\0"
+  "ゼラオラ\0"
   "Meltan\0"
   "美录坦\0"
   "멜탄\0"
+  "メルタン\0"
   "Melmetal\0"
   "美录梅塔\0"
   "멜메탈\0"
+  "メルメタル\0"
   "Grookey\0"
   "Ouistempo\0"
   "Chimpep\0"
   "敲音猴\0"
   "흥나숭\0"
+  "サルノリ\0"
   "Thwackey\0"
   "Badabouin\0"
   "Chimstix\0"
   "啪咚猴\0"
   "채키몽\0"
+  "バチンキー\0"
   "Rillaboom\0"
   "Gorythmic\0"
   "Gortrom\0"
   "轰擂金刚猩\0"
   "고릴타\0"
+  "ゴリランダー\0"
   "Scorbunny\0"
   "Flambino\0"
   "Hopplo\0"
   "炎兔儿\0"
   "염버니\0"
+  "ヒバニー\0"
   "Raboot\0"
   "Lapyro\0"
   "Kickerlo\0"
   "腾蹴小将\0"
   "래비풋\0"
+  "ラビフット\0"
   "Cinderace\0"
   "Pyrobut\0"
   "Liberlo\0"
   "闪焰王牌\0"
   "에이스번\0"
+  "エースバーン\0"
   "Sobble\0"
   "Larméléon\0"
   "Memmeon\0"
   "泪眼蜥\0"
   "울머기\0"
+  "メッソン\0"
   "Drizzile\0"
   "Arrozard\0"
   "Phlegleon\0"
   "变涩蜥\0"
   "누겔레온\0"
+  "ジメレオン\0"
   "Inteleon\0"
   "Lézargus\0"
   "Intelleon\0"
   "千面避役\0"
   "인텔리레온\0"
+  "インテレオン\0"
   "Skwovet\0"
   "Rongourmand\0"
   "Raffel\0"
   "贪心栗鼠\0"
   "탐리스\0"
+  "ホシガリス\0"
   "Greedent\0"
   "Rongrigou\0"
   "Schlaraffel\0"
   "藏饱栗鼠\0"
   "요씽리스\0"
+  "ヨクバリス\0"
   "Rookidee\0"
   "Minisange\0"
   "Meikro\0"
   "稚山雀\0"
   "파라꼬\0"
+  "ココガラ\0"
   "Corvisquire\0"
   "Bleuseille\0"
   "Kranoviz\0"
   "蓝鸦\0"
   "파크로우\0"
+  "アオガラス\0"
   "Corviknight\0"
   "Corvaillus\0"
   "Krarmor\0"
   "钢铠鸦\0"
   "아머까오\0"
+  "アーマーガア\0"
   "Blipbug\0"
   "Larvadar\0"
   "Sensect\0"
   "索侦虫\0"
   "두루지벌레\0"
+  "サッチムシ\0"
   "Dottler\0"
   "Coléodôme\0"
   "Keradar\0"
   "天罩虫\0"
   "레돔벌레\0"
+  "レドームシ\0"
   "Orbeetle\0"
   "Astronelle\0"
   "Maritellit\0"
   "以欧路普\0"
   "이올브\0"
+  "イオルブ\0"
   "Nickit\0"
   "Goupilou\0"
   "Kleptifux\0"
   "狡小狐\0"
   "훔처우\0"
+  "クスネ\0"
   "Thievul\0"
   "Roublenard\0"
   "Gaunux\0"
   "猾大狐\0"
   "폭슬라이\0"
+  "フォクスライ\0"
   "Gossifleur\0"
   "Tournicoton\0"
   "Cottini\0"
   "幼棉棉\0"
   "꼬모카\0"
+  "ヒメンカ\0"
   "Eldegoss\0"
   "Blancoton\0"
   "Cottomi\0"
   "白蓬蓬\0"
   "백솜모카\0"
+  "ワタシラガ\0"
   "Wooloo\0"
   "Moumouton\0"
   "Wolly\0"
   "毛辫羊\0"
   "우르\0"
+  "ウールー\0"
   "Dubwool\0"
   "Moumouflon\0"
   "Zwollock\0"
   "毛毛角羊\0"
   "배우르\0"
+  "バイウールー\0"
   "Chewtle\0"
   "Khélocrok\0"
   "Kamehaps\0"
   "咬咬龟\0"
   "깨물부기\0"
+  "カムカメ\0"
   "Drednaw\0"
   "Torgamord\0"
   "Kamalm\0"
   "暴噬龟\0"
   "갈가부기\0"
+  "カジリガメ\0"
   "Yamper\0"
   "Voltoutou\0"
   "Voldi\0"
   "来电汪\0"
   "멍파치\0"
+  "ワンパチ\0"
   "Boltund\0"
   "Fulgudog\0"
   "Bellektro\0"
   "逐电犬\0"
   "펄스멍\0"
+  "パルスワン\0"
   "Rolycoly\0"
   "Charbi\0"
   "Klonkett\0"
   "小炭仔\0"
   "탄동\0"
+  "タンドン\0"
   "Carkol\0"
   "Wagomine\0"
   "Wagong\0"
   "大炭车\0"
   "탄차곤\0"
+  "トロッゴン\0"
   "Coalossal\0"
   "Monthracite\0"
   "Montecarbo\0"
   "巨炭山\0"
   "석탄산\0"
+  "セキタンザン\0"
   "Applin\0"
   "Verpom\0"
   "Knapfel\0"
   "啃果虫\0"
   "과사삭벌레\0"
+  "カジッチュ\0"
   "Flapple\0"
   "Pomdrapi\0"
   "Drapfel\0"
   "苹裹龙\0"
   "애프룡\0"
+  "アップリュー\0"
   "Appletun\0"
   "Dratatin\0"
   "Schlapfel\0"
   "丰蜜龙\0"
   "단지래플\0"
+  "タルップル\0"
   "Silicobra\0"
   "Dunaja\0"
   "Salanga\0"
   "沙包蛇\0"
   "모래뱀\0"
+  "スナヘビ\0"
   "Sandaconda\0"
   "Dunaconda\0"
   "Sanaconda\0"
   "沙螺蟒\0"
   "사다이사\0"
+  "サダイジャ\0"
   "Cramorant\0"
   "Nigosier\0"
   "Urgl\0"
   "古月鸟\0"
   "윽우지\0"
+  "ウッウ\0"
   "Arrokuda\0"
   "Embrochet\0"
   "Pikuda\0"
   "刺梭鱼\0"
   "찌로꼬치\0"
+  "サシカマス\0"
   "Barraskewda\0"
   "Hastacuda\0"
   "Barrakiefa\0"
   "戽斗尖梭\0"
   "꼬치조\0"
+  "カマスジョー\0"
   "Toxel\0"
   "Toxizap\0"
   "电音婴\0"
   "일레즌\0"
+  "エレズン\0"
   "Toxtricity\0"
   "Salarsen\0"
   "Riffex\0"
   "颤弦蝾螈\0"
   "스트린더\0"
+  "ストリンダー\0"
   "Sizzlipede\0"
   "Grillepattes\0"
   "Thermopod\0"
   "烧火蚣\0"
   "태우지네\0"
+  "ヤクデ\0"
   "Centiskorch\0"
   "Scolocendre\0"
   "Infernopod\0"
   "焚焰蚣\0"
   "다태우지네\0"
+  "マルヤクデ\0"
   "Clobbopus\0"
   "Poulpaf\0"
   "Klopptopus\0"
   "拳拳蛸\0"
   "때때무노\0"
+  "タタッコ\0"
   "Grapploct\0"
   "Krakos\0"
   "Kaocto\0"
   "八爪武师\0"
   "케오퍼스\0"
+  "オトスパス\0"
   "Sinistea\0"
   "Théffroi\0"
   "Fatalitee\0"
   "来悲茶\0"
   "데인차\0"
+  "ヤバチャ\0"
   "Polteageist\0"
   "Polthégeist\0"
   "Mortipot\0"
   "怖思壶\0"
   "포트데스\0"
+  "ポットデス\0"
   "Hatenna\0"
   "Bibichut\0"
   "Brimova\0"
   "迷布莉姆\0"
   "몸지브림\0"
+  "ミブリム\0"
   "Hattrem\0"
   "Chapotus\0"
   "Brimano\0"
   "提布莉姆\0"
   "손지브림\0"
+  "テブリム\0"
   "Hatterene\0"
   "Sorcilence\0"
   "Silembrim\0"
   "布莉姆温\0"
   "브리무음\0"
+  "ブリムオン\0"
   "Impidimp\0"
   "Grimalin\0"
   "Bähmon\0"
   "捣蛋小妖\0"
   "메롱꿍\0"
+  "ベロバー\0"
   "Morgrem\0"
   "Fourbelin\0"
   "Pelzebub\0"
   "诈唬魔\0"
   "쏘겨모\0"
+  "ギモー\0"
   "Grimmsnarl\0"
   "Angoliath\0"
   "Olangaar\0"
   "长毛巨魔\0"
   "오롱털\0"
+  "オーロンゲ\0"
   "Obstagoon\0"
   "Ixon\0"
   "Barrikadax\0"
   "堵拦熊\0"
   "가로막구리\0"
+  "タチフサグマ\0"
   "Perrserker\0"
   "Berserkatt\0"
   "Mauzinger\0"
   "喵头目\0"
   "나이킹\0"
+  "ニャイキング\0"
   "Cursola\0"
   "Corayôme\0"
   "Gorgasonn\0"
   "魔灵珊瑚\0"
   "산호르곤\0"
+  "サニゴーン\0"
   "Sirfetch’d\0"
   "Palarticho\0"
   "Lauchzelot\0"
   "葱游兵\0"
   "창파나이트\0"
+  "ネギガナイト\0"
   "Mr. Rime\0"
   "M. Glaquette\0"
   "Pantifrost\0"
   "踏冰人偶\0"
   "마임꽁꽁\0"
+  "バリコオル\0"
   "Runerigus\0"
   "Tutétékri\0"
   "Oghnatoll\0"
   "迭失板\0"
   "데스판\0"
+  "デスバーン\0"
   "Milcery\0"
   "Crèmy\0"
   "Hokumil\0"
   "小仙奶\0"
   "마빌크\0"
+  "マホミル\0"
   "Alcremie\0"
   "Charmilly\0"
   "Pokusan\0"
   "霜奶仙\0"
   "마휘핑\0"
+  "マホイップ\0"
   "Falinks\0"
   "Hexadron\0"
   "Legios\0"
   "列阵兵\0"
   "대여르\0"
+  "タイレーツ\0"
   "Pincurchin\0"
   "Wattapik\0"
   "Britzigel\0"
   "啪嚓海胆\0"
   "찌르성게\0"
+  "バチンウニ\0"
   "Snom\0"
   "Frissonille\0"
   "Snomnom\0"
   "雪吞虫\0"
   "누니머기\0"
+  "ユキハミ\0"
   "Frosmoth\0"
   "Beldeneige\0"
   "Mottineva\0"
   "雪绒蛾\0"
   "모스노우\0"
+  "モスノウ\0"
   "Stonjourner\0"
   "Dolman\0"
   "Humanolith\0"
   "巨石丁\0"
   "돌헨진\0"
+  "イシヘンジン\0"
   "Eiscue\0"
   "Bekaglaçon\0"
   "Kubuin\0"
   "冰砌鹅\0"
   "빙큐보\0"
+  "コオリッポ\0"
   "Indeedee\0"
   "Wimessir\0"
   "Servol\0"
   "爱管侍\0"
   "에써르\0"
+  "イエッサン\0"
   "Morpeko\0"
   "莫鲁贝可\0"
   "모르페코\0"
+  "モルペコ\0"
   "Cufant\0"
   "Charibari\0"
   "Kupfanti\0"
   "铜象\0"
   "끼리동\0"
+  "ゾウドウ\0"
   "Copperajah\0"
   "Pachyradjah\0"
   "Patinaraja\0"
   "大王铜象\0"
   "대왕끼리동\0"
+  "ダイオウドウ\0"
   "Dracozolt\0"
   "Galvagon\0"
   "Lectragon\0"
   "雷鸟龙\0"
   "파치래곤\0"
+  "パッチラゴン\0"
   "Arctozolt\0"
   "Galvagla\0"
   "Lecryodon\0"
   "雷鸟海兽\0"
   "파치르돈\0"
+  "パッチルドン\0"
   "Dracovish\0"
   "Hydragon\0"
   "Pescragon\0"
   "鳃鱼龙\0"
   "어래곤\0"
+  "ウオノラゴン\0"
   "Arctovish\0"
   "Hydragla\0"
   "Pescryodon\0"
   "鳃鱼海兽\0"
   "어치르돈\0"
+  "ウオチルドン\0"
   "Duraludon\0"
   "Duralugon\0"
   "铝钢龙\0"
   "두랄루돈\0"
+  "ジュラルドン\0"
   "Dreepy\0"
   "Fantyrm\0"
   "Grolldra\0"
   "多龙梅西亚\0"
   "드라꼰\0"
+  "ドラメシヤ\0"
   "Drakloak\0"
   "Dispareptil\0"
   "Phandra\0"
   "多龙奇\0"
   "드래런치\0"
+  "ドロンチ\0"
   "Dragapult\0"
   "Lanssorien\0"
   "Katapuldra\0"
   "多龙巴鲁托\0"
   "드래펄트\0"
+  "ドラパルト\0"
   "Zacian\0"
   "苍响\0"
   "자시안\0"
+  "ザシアン\0"
   "Zamazenta\0"
   "藏玛然特\0"
   "자마젠타\0"
+  "ザマゼンタ\0"
   "Eternatus\0"
   "Éthernatos\0"
   "Endynalos\0"
   "无极汰那\0"
   "무한다이노\0"
+  "ムゲンダイナ\0"
   "Kubfu\0"
   "Wushours\0"
   "Dakuma\0"
   "熊徒弟\0"
   "치고마\0"
+  "ダクマ\0"
   "Urshifu\0"
   "Shifours\0"
   "Wulaosu\0"
   "武道熊师\0"
   "우라오스\0"
+  "ウーラオス\0"
   "Zarude\0"
   "萨戮德\0"
   "자루도\0"
+  "ザルード\0"
   "Regieleki\0"
   "雷吉艾勒奇\0"
   "레지에레키\0"
+  "レジエレキ\0"
   "Regidrago\0"
   "雷吉铎拉戈\0"
   "레지드래고\0"
+  "レジドラゴ\0"
   "Glastrier\0"
   "Blizzeval\0"
   "Polaross\0"
   "雪暴马\0"
   "블리자포스\0"
+  "ブリザポス\0"
   "Spectrier\0"
   "Spectreval\0"
   "Phantoross\0"
   "灵幽马\0"
   "레이스포스\0"
+  "レイスポス\0"
   "Calyrex\0"
   "Sylveroy\0"
   "Coronospa\0"
   "蕾冠王\0"
   "버드렉스\0"
+  "バドレックス\0"
   "Wyrdeer\0"
   "Cerbyllin\0"
   "Damythir\0"
   "诡角鹿\0"
   "신비록\0"
+  "アヤシシ\0"
   "Kleavor\0"
   "Hachécateur\0"
   "Axantor\0"
   "劈斧螳螂\0"
   "사마자르\0"
+  "バサギリ\0"
   "Ursaluna\0"
   "Ursaking\0"
   "月月熊\0"
   "다투곰\0"
+  "ガチグマ\0"
   "Basculegion\0"
   "Paragruel\0"
   "Salmagnis\0"
   "幽尾玄鱼\0"
   "대쓰여너\0"
+  "イダイトウ\0"
   "Sneasler\0"
   "Farfurex\0"
   "Snieboss\0"
   "大狃拉\0"
   "포푸니크\0"
+  "オオニューラ\0"
   "Overqwil\0"
   "Qwilpik\0"
   "Myriador\0"
   "万针鱼\0"
   "장침바루\0"
+  "ハリーマン\0"
   "Enamorus\0"
   "Amovénus\0"
   "Cupidos\0"
   "眷恋云\0"
   "러브로스\0"
+  "ラブトロス\0"
   "Sprigatito\0"
   "Poussacha\0"
   "Felori\0"
   "新叶喵\0"
   "나오하\0"
+  "ニャオハ\0"
   "Floragato\0"
   "Matourgeon\0"
   "Feliospa\0"
   "蒂蕾喵\0"
   "나로테\0"
+  "ニャローテ\0"
   "Meowscarada\0"
   "Miascarade\0"
   "Maskagato\0"
   "魔幻假面喵\0"
   "마스카나\0"
+  "マスカーニャ\0"
   "Fuecoco\0"
   "Chochodile\0"
   "Krokel\0"
   "呆火鳄\0"
   "뜨아거\0"
+  "ホゲータ\0"
   "Crocalor\0"
   "Crocogril\0"
   "Lokroko\0"
   "炙烫鳄\0"
   "악뜨거\0"
+  "アチゲータ\0"
   "Skeledirge\0"
   "Flâmigator\0"
   "Skelokrok\0"
   "骨纹巨声鳄\0"
   "라우드본\0"
+  "ラウドボーン\0"
   "Quaxly\0"
   "Coiffeton\0"
   "Kwaks\0"
   "润水鸭\0"
   "꾸왁스\0"
+  "クワッス\0"
   "Quaxwell\0"
   "Canarbello\0"
   "Fuentente\0"
   "涌跃鸭\0"
   "아꾸왁\0"
+  "ウェルカモ\0"
   "Quaquaval\0"
   "Palmaval\0"
   "Bailonda\0"
   "狂欢浪舞鸭\0"
   "웨이니발\0"
+  "ウェーニバル\0"
   "Lechonk\0"
   "Gourmelet\0"
   "Ferkuli\0"
   "爱吃豚\0"
   "맛보돈\0"
+  "グルトン\0"
   "Oinkologne\0"
   "Fragroin\0"
   "Fragrunz\0"
   "飘香豚\0"
   "퍼퓨돈\0"
+  "パフュートン\0"
   "Tarountula\0"
   "Tissenboule\0"
   "Tarundel\0"
   "团珠蛛\0"
   "타랜툴라\0"
+  "タマンチュラ\0"
   "Spidops\0"
   "Filentrappe\0"
   "Spinsidias\0"
   "操陷蛛\0"
   "트래피더\0"
+  "ワナイダー\0"
   "Nymble\0"
   "Lilliterelle\0"
   "Micrick\0"
   "豆蟋蟀\0"
   "콩알뚜기\0"
+  "マメバッタ\0"
   "Lokix\0"
   "Gambex\0"
   "Lextremo\0"
   "烈腿蝗\0"
   "엑스레그\0"
+  "エクスレッグ\0"
   "Pawmi\0"
   "Pohm\0"
   "Pamo\0"
   "布拨\0"
   "빠모\0"
+  "パモ\0"
   "Pawmo\0"
   "Pohmotte\0"
   "Pamamo\0"
   "布土拨\0"
   "빠모트\0"
+  "パモット\0"
   "Pawmot\0"
   "Pohmarmotte\0"
   "Pamomamo\0"
   "巴布土拨\0"
   "빠르모트\0"
+  "パーモット\0"
   "Tandemaus\0"
   "Compagnol\0"
   "Zwieps\0"
   "一对鼠\0"
   "두리쥐\0"
+  "ワッカネズミ\0"
   "Maushold\0"
   "Famignol\0"
   "Famieps\0"
   "一家鼠\0"
   "파밀리쥐\0"
+  "イッカネズミ\0"
   "Fidough\0"
   "Pâtachiot\0"
   "Hefel\0"
   "狗仔包\0"
   "쫀도기\0"
+  "パピモッチ\0"
   "Dachsbun\0"
   "Briochien\0"
   "Backel\0"
   "麻花犬\0"
   "바우첼\0"
+  "バウッツェル\0"
   "Smoliv\0"
   "Olivini\0"
   "Olini\0"
   "迷你芙\0"
   "미니브\0"
+  "ミニーブ\0"
   "Dolliv\0"
   "Olivado\0"
   "Olivinio\0"
   "奥利纽\0"
   "올리뇨\0"
+  "オリーニョ\0"
   "Arboliva\0"
   "Olithena\0"
   "奥利瓦\0"
   "올리르바\0"
+  "オリーヴァ\0"
   "Squawkabilly\0"
   "Tapatoès\0"
   "Krawalloro\0"
   "怒鹦哥\0"
   "시비꼬\0"
+  "イキリンコ\0"
   "Nacli\0"
   "Selutin\0"
   "Geosali\0"
   "盐石宝\0"
   "베베솔트\0"
+  "コジオ\0"
   "Naclstack\0"
   "Amassel\0"
   "Sedisal\0"
   "盐石垒\0"
   "스태솔트\0"
+  "ジオヅム\0"
   "Garganacl\0"
   "Gigansel\0"
   "Saltigant\0"
   "盐石巨灵\0"
   "콜로솔트\0"
+  "キョジオーン\0"
   "Charcadet\0"
   "Charbambin\0"
   "Knarbon\0"
   "炭小侍\0"
   "카르본\0"
+  "カルボウ\0"
   "Armarouge\0"
   "Carmadura\0"
   "Crimanzo\0"
   "红莲铠骑\0"
   "카디나르마\0"
+  "グレンアルマ\0"
   "Ceruledge\0"
   "Malvalame\0"
   "Azugladis\0"
   "苍炎刃鬼\0"
   "파라블레이즈\0"
+  "ソウブレイズ\0"
   "Tadbulb\0"
   "Têtampoule\0"
   "Blipp\0"
   "光蚪仔\0"
   "빈나두\0"
+  "ズピカ\0"
   "Bellibolt\0"
   "Ampibidou\0"
   "Wampitz\0"
   "电肚蛙\0"
   "찌리배리\0"
+  "ハラバリー\0"
   "Wattrel\0"
   "Zapétrel\0"
   "Voltrel\0"
   "电海燕\0"
   "찌리비\0"
+  "カイデン\0"
   "Kilowattrel\0"
   "Fulgulairo\0"
   "Voltrean\0"
   "大电海燕\0"
   "찌리비크\0"
+  "タイカイデン\0"
   "Maschiff\0"
   "Grondogue\0"
   "Mobtiff\0"
   "偶叫獒\0"
   "오라티프\0"
+  "オラチフ\0"
   "Mabosstiff\0"
   "Dogrino\0"
   "Mastifioso\0"
   "獒教父\0"
   "마피티프\0"
+  "マフィティフ\0"
   "Shroodle\0"
   "Gribouraigne\0"
   "Sproxi\0"
   "滋汁鼹\0"
   "땃쭈르\0"
+  "シルシュルー\0"
   "Grafaiai\0"
   "Tag-Tag\0"
   "Affiti\0"
   "涂标客\0"
   "태깅구르\0"
+  "タギングル\0"
   "Bramblin\0"
   "Virovent\0"
   "Weherba\0"
   "纳噬草\0"
   "그푸리\0"
+  "アノクサ\0"
   "Brambleghast\0"
   "Virevorreur\0"
   "Horrerba\0"
   "怖纳噬草\0"
   "공푸리\0"
+  "アノホラグサ\0"
   "Toedscool\0"
   "Terracool\0"
   "Tentagra\0"
   "原野水母\0"
   "들눈해\0"
+  "ノノクラゲ\0"
   "Toedscruel\0"
   "Terracruel\0"
   "Tenterra\0"
   "陆地水母\0"
   "육파리\0"
+  "リククラゲ\0"
   "Klawf\0"
   "Craparoi\0"
   "Klibbe\0"
   "毛崖蟹\0"
   "절벼게\0"
+  "ガケガニ\0"
   "Capsakid\0"
   "Pimito\0"
   "Chilingel\0"
   "热辣娃\0"
   "캡싸이\0"
+  "カプサイジ\0"
   "Scovillain\0"
   "Scovilain\0"
   "Halupenjo\0"
   "狠辣椒\0"
   "스코빌런\0"
+  "スコヴィラン\0"
   "Rellor\0"
   "Léboulérou\0"
   "Relluk\0"
   "虫滚泥\0"
   "구르데\0"
+  "シガロコ\0"
   "Rabsca\0"
   "Bérasca\0"
   "Skarabaks\0"
   "虫甲圣\0"
   "베라카스\0"
+  "ベラカス\0"
   "Flittle\0"
   "Flotillon\0"
   "Flattutu\0"
   "飘飘雏\0"
   "하느라기\0"
+  "ヒラヒナ\0"
   "Espathra\0"
   "Cléopsytra\0"
   "Psiopatra\0"
   "超能艳鸵\0"
   "클레스퍼트라\0"
+  "クエスパトラ\0"
   "Tinkatink\0"
   "Forgerette\0"
   "Forgita\0"
   "小锻匠\0"
   "어리짱\0"
+  "カヌチャン\0"
   "Tinkatuff\0"
   "Forgella\0"
   "Tafforgita\0"
   "巧锻匠\0"
   "벼리짱\0"
+  "ナカヌチャン\0"
   "Tinkaton\0"
   "Forgelina\0"
   "Granforgita\0"
   "巨锻匠\0"
   "두드리짱\0"
+  "デカヌチャン\0"
   "Wiglett\0"
   "Taupikeau\0"
   "Schligda\0"
   "海地鼠\0"
   "바다그다\0"
+  "ウミディグダ\0"
   "Wugtrio\0"
   "Triopikeau\0"
   "Schligdri\0"
   "三海地鼠\0"
   "바닥트리오\0"
+  "ウミトリオ\0"
   "Bombirdier\0"
   "Lestombaile\0"
   "Adebom\0"
   "下石鸟\0"
   "떨구새\0"
+  "オトシドリ\0"
   "Finizen\0"
   "Dofin\0"
   "Normifin\0"
   "波普海豚\0"
   "맨돌핀\0"
+  "ナミイルカ\0"
   "Palafin\0"
   "Superdofin\0"
   "Delfinator\0"
   "海豚侠\0"
   "돌핀맨\0"
+  "イルカマン\0"
   "Varoom\0"
   "Vrombi\0"
   "Knattox\0"
   "噗隆隆\0"
   "부르롱\0"
+  "ブロロン\0"
   "Revavroom\0"
   "Vrombotor\0"
   "Knattatox\0"
   "普隆隆姆\0"
   "부르르룸\0"
+  "ブロロローム\0"
   "Cyclizar\0"
   "Motorizard\0"
   "Mopex\0"
   "摩托蜥\0"
   "모토마\0"
+  "モトトカゲ\0"
   "Orthworm\0"
   "Ferdeter\0"
   "Schlurm\0"
   "拖拖蚓\0"
   "꿈트렁\0"
+  "ミミズズ\0"
   "Glimmet\0"
   "Germéclat\0"
   "Lumispross\0"
   "晶光芽\0"
   "초롱순\0"
+  "キラーメ\0"
   "Glimmora\0"
   "Floréclat\0"
   "Lumiflora\0"
   "晶光花\0"
   "킬라플로르\0"
+  "キラフロル\0"
   "Greavard\0"
   "Toutombe\0"
   "Gruff\0"
   "墓仔狗\0"
   "망망이\0"
+  "ボチ\0"
   "Houndstone\0"
   "Tomberro\0"
   "Friedwuff\0"
   "墓扬犬\0"
   "묘두기\0"
+  "ハカドッグ\0"
   "Flamigo\0"
   "Flamenroule\0"
   "Flaminkno\0"
   "缠红鹤\0"
   "꼬이밍고\0"
+  "カラミンゴ\0"
   "Cetoddle\0"
   "Piétacé\0"
   "Flaniwal\0"
   "走鲸\0"
   "터벅고래\0"
+  "アルクジラ\0"
   "Cetitan\0"
   "Balbalèze\0"
   "Kolowal\0"
   "浩大鲸\0"
   "우락고래\0"
+  "ハルクジラ\0"
   "Veluza\0"
   "Délestin\0"
   "Agiluza\0"
   "轻身鳕\0"
   "가비루사\0"
+  "ミガルーサ\0"
   "Dondozo\0"
   "Oyacata\0"
   "Heerashai\0"
   "吃吼霸\0"
   "어써러셔\0"
+  "ヘイラッシャ\0"
   "Tatsugiri\0"
   "Nigirigon\0"
   "Nigiragi\0"
   "米立龙\0"
   "싸리용\0"
+  "シャリタツ\0"
   "Annihilape\0"
   "Courrousinge\0"
   "Epitaff\0"
   "弃世猴\0"
   "저승갓숭\0"
+  "コノヨザル\0"
   "Clodsire\0"
   "Terraiste\0"
   "Suelord\0"
   "土王\0"
   "토오\0"
+  "ドオー\0"
   "Farigiraf\0"
   "奇麒麟\0"
   "키키링\0"
+  "リキキリン\0"
   "Dudunsparce\0"
   "Deusolourdo\0"
   "Dummimisel\0"
   "土龙节节\0"
   "노고고치\0"
+  "ノココッチ\0"
   "Kingambit\0"
   "Scalpereur\0"
   "Gladimperio\0"
   "仆刀将军\0"
   "대도각참\0"
+  "ドドゲザン\0"
   "Colmilargo\0"
   "Great Tusk\0"
   "Fort-Ivoire\0"
@@ -4589,6 +5573,7 @@ static const char speciesNames[] =
   "Grandizanne\0"
   "雄伟牙\0"
   "위대한엄니\0"
+  "イダイナキバ\0"
   "Colagrito\0"
   "Scream Tail\0"
   "Hurle-Queue\0"
@@ -4596,6 +5581,7 @@ static const char speciesNames[] =
   "Codaurlante\0"
   "吼叫尾\0"
   "우렁찬꼬리\0"
+  "サケブシッポ\0"
   "Furioseta\0"
   "Brute Bonnet\0"
   "Fongus-Furie\0"
@@ -4603,6 +5589,7 @@ static const char speciesNames[] =
   "Fungofurioso\0"
   "猛恶菇\0"
   "사나운버섯\0"
+  "アラブルタケ\0"
   "Melenaleteo\0"
   "Flutter Mane\0"
   "Flotte-Mèche\0"
@@ -4610,6 +5597,7 @@ static const char speciesNames[] =
   "Crinealato\0"
   "振翼发\0"
   "날개치는머리\0"
+  "ハバタクカミ\0"
   "Reptalada\0"
   "Slither Wing\0"
   "Rampe-Ailes\0"
@@ -4617,6 +5605,7 @@ static const char speciesNames[] =
   "Alirasenti\0"
   "爬地翅\0"
   "땅을기는날개\0"
+  "チヲハウハネ\0"
   "Pelarena\0"
   "Sandy Shocks\0"
   "Pelage-Sablé\0"
@@ -4624,6 +5613,7 @@ static const char speciesNames[] =
   "Peldisabbia\0"
   "沙铁皮\0"
   "모래털가죽\0"
+  "スナノケガワ\0"
   "Ferrodada\0"
   "Iron Treads\0"
   "Roue-de-Fer\0"
@@ -4631,6 +5621,7 @@ static const char speciesNames[] =
   "Solcoferreo\0"
   "铁辙迹\0"
   "무쇠바퀴\0"
+  "テツノワダチ\0"
   "Ferrosaco\0"
   "Iron Bundle\0"
   "Hotte-de-Fer\0"
@@ -4638,6 +5629,7 @@ static const char speciesNames[] =
   "Saccoferreo\0"
   "铁包袱\0"
   "무쇠보따리\0"
+  "テツノツツミ\0"
   "Ferropalmas\0"
   "Iron Hands\0"
   "Paume-de-Fer\0"
@@ -4645,6 +5637,7 @@ static const char speciesNames[] =
   "Manoferrea\0"
   "铁臂膀\0"
   "무쇠손\0"
+  "テツノカイナ\0"
   "Ferrocuello\0"
   "Iron Jugulis\0"
   "Têtes-de-Fer\0"
@@ -4652,6 +5645,7 @@ static const char speciesNames[] =
   "Colloferreo\0"
   "铁脖颈\0"
   "무쇠머리\0"
+  "テツノコウベ\0"
   "Ferropolilla\0"
   "Iron Moth\0"
   "Mite-de-Fer\0"
@@ -4659,6 +5653,7 @@ static const char speciesNames[] =
   "Falenaferrea\0"
   "铁毒蛾\0"
   "무쇠독나방\0"
+  "テツノドクガ\0"
   "Ferropúas\0"
   "Iron Thorns\0"
   "Épine-de-Fer\0"
@@ -4666,47 +5661,57 @@ static const char speciesNames[] =
   "Spineferree\0"
   "铁荆棘\0"
   "무쇠가시\0"
+  "テツノイバラ\0"
   "Frigibax\0"
   "Frigodo\0"
   "Frospino\0"
   "凉脊龙\0"
   "드니차\0"
+  "セビエ\0"
   "Arctibax\0"
   "Cryodo\0"
   "Cryospino\0"
   "冻脊龙\0"
   "드니꽁\0"
+  "セゴール\0"
   "Baxcalibur\0"
   "Glaivodo\0"
   "Espinodon\0"
   "戟脊龙\0"
   "드닐레이브\0"
+  "セグレイブ\0"
   "Gimmighoul\0"
   "Mordudor\0"
   "Gierspenst\0"
   "索财灵\0"
   "모으령\0"
+  "コレクレー\0"
   "Gholdengo\0"
   "Gromago\0"
   "Monetigo\0"
   "赛富豪\0"
   "타부자고\0"
+  "サーフゴー\0"
   "Wo-Chien\0"
   "Chongjian\0"
   "古简蜗\0"
   "총지엔\0"
+  "チオンジェン\0"
   "Chien-Pao\0"
   "Baojian\0"
   "古剑豹\0"
   "파오젠\0"
+  "パオジアン\0"
   "Ting-Lu\0"
   "Dinglu\0"
   "古鼎鹿\0"
   "딩루\0"
+  "ディンルー\0"
   "Chi-Yu\0"
   "Yuyu\0"
   "古玉鱼\0"
   "위유이\0"
+  "イーユイ\0"
   "Bramaluna\0"
   "Roaring Moon\0"
   "Rugit-Lune\0"
@@ -4714,6 +5719,7 @@ static const char speciesNames[] =
   "Lunaruggente\0"
   "轰鸣月\0"
   "고동치는달\0"
+  "トドロクツキ\0"
   "Ferropaladín\0"
   "Iron Valiant\0"
   "Garde-de-Fer\0"
@@ -4721,12 +5727,15 @@ static const char speciesNames[] =
   "Eroeferreo\0"
   "铁武者\0"
   "무쇠무인\0"
+  "テツノブジン\0"
   "Koraidon\0"
   "故勒顿\0"
   "코라이돈\0"
+  "コライドン\0"
   "Miraidon\0"
   "密勒顿\0"
   "미라이돈\0"
+  "ミライドン\0"
   "Ondulagua\0"
   "Walking Wake\0"
   "Serpente-Eau\0"
@@ -4734,6 +5743,7 @@ static const char speciesNames[] =
   "Acquecrespe\0"
   "波荡水\0"
   "굽이치는물결\0"
+  "ウネルミナモ\0"
   "Ferroverdor\0"
   "Iron Leaves\0"
   "Vert-de-Fer\0"
@@ -4741,48 +5751,58 @@ static const char speciesNames[] =
   "Fogliaferrea\0"
   "铁斑叶\0"
   "무쇠잎새\0"
+  "テツノイサハ\0"
   "Dipplin\0"
   "Pomdramour\0"
   "Sirapfel\0"
   "裹蜜虫\0"
   "과미르\0"
+  "カミッチュ\0"
   "Poltchageist\0"
   "Mortcha\0"
   "斯魔茶\0"
   "차데스\0"
+  "チャデス\0"
   "Sinistcha\0"
   "Théffroyable\0"
   "Fatalitcha\0"
   "来悲粗茶\0"
   "그우린차\0"
+  "ヤバソチャ\0"
   "Okidogi\0"
   "Félicanis\0"
   "Boninu\0"
   "够赞狗\0"
   "조타구\0"
+  "イイネイヌ\0"
   "Munkidori\0"
   "Fortusimia\0"
   "Benesaru\0"
   "愿增猿\0"
   "이야후\0"
+  "マシマシラ\0"
   "Fezandipiti\0"
   "Favianos\0"
   "Beatori\0"
   "吉雉鸡\0"
   "기로치\0"
+  "キチキギス\0"
   "Ogerpon\0"
   "厄诡椪\0"
   "오거폰\0"
+  "オーガポン\0"
   "Archaludon\0"
   "Pondralugon\0"
   "Briduradon\0"
   "铝钢桥龙\0"
   "브리두라스\0"
+  "ブリジュラス\0"
   "Hydrapple\0"
   "Pomdorochi\0"
   "Hydrapfel\0"
   "蜜集大蛇\0"
   "과미드라\0"
+  "カミツオロチ\0"
   "Flamariete\0"
   "Gouging Fire\0"
   "Feu-Perçant\0"
@@ -4790,6 +5810,7 @@ static const char speciesNames[] =
   "Vampeaguzze\0"
   "破空焰\0"
   "꿰뚫는화염\0"
+  "ウガツホムラ\0"
   "Electrofuria\0"
   "Raging Bolt\0"
   "Ire-Foudre\0"
@@ -4797,6 +5818,7 @@ static const char speciesNames[] =
   "Furiatonante\0"
   "猛雷鼓\0"
   "날뛰는우레\0"
+  "タケルライコ\0"
   "Ferromole\0"
   "Iron Boulder\0"
   "Roc-de-Fer\0"
@@ -4804,6 +5826,7 @@ static const char speciesNames[] =
   "Massoferreo\0"
   "铁磐岩\0"
   "무쇠암석\0"
+  "テツノイワオ\0"
   "Ferrotesta\0"
   "Iron Crown\0"
   "Chef-de-Fer\0"
@@ -4811,1038 +5834,1041 @@ static const char speciesNames[] =
   "Capoferreo\0"
   "铁头壳\0"
   "무쇠감투\0"
+  "テツノカシラ\0"
   "Terapagos\0"
   "太乐巴戈斯\0"
   "테라파고스\0"
+  "テラパゴス\0"
   "Pecharunt\0"
   "Pêchaminus\0"
   "Infamomo\0"
   "桃歹郎\0"
-  "복숭악동\0";
+  "복숭악동\0"
+  "モモワロウ\0";
 static const uint16_t speciesOffsets[][LANG_COUNT] = {
-  {0, 0, 10, 21, 0, 0, 29, 42},
-  {55, 55, 63, 74, 55, 55, 84, 94},
-  {107, 107, 116, 127, 107, 107, 136, 146},
-  {159, 159, 170, 181, 159, 159, 190, 200},
-  {210, 210, 221, 231, 210, 210, 239, 249},
-  {259, 259, 269, 279, 259, 259, 286, 296},
-  {306, 306, 315, 324, 306, 306, 332, 342},
-  {352, 352, 362, 372, 352, 352, 381, 391},
-  {404, 404, 414, 422, 404, 404, 429, 439},
-  {449, 449, 458, 467, 449, 449, 473, 483},
-  {493, 493, 501, 512, 493, 493, 519, 529},
-  {539, 539, 550, 561, 539, 539, 569, 579},
-  {589, 589, 596, 604, 589, 589, 612, 622},
-  {632, 632, 639, 649, 632, 632, 656, 666},
-  {676, 676, 685, 696, 676, 676, 702, 712},
-  {722, 722, 729, 737, 722, 722, 744, 751},
-  {758, 758, 768, 777, 758, 758, 785, 795},
-  {802, 802, 810, 821, 802, 802, 829, 839},
-  {849, 849, 849, 857, 849, 849, 867, 877},
-  {884, 884, 893, 902, 884, 884, 912, 919},
-  {929, 929, 937, 946, 929, 929, 954, 961},
-  {971, 971, 978, 989, 971, 971, 996, 1006},
-  {1022, 1022, 1028, 1032, 1022, 1022, 1039, 1049},
-  {1056, 1056, 1056, 1056, 1056, 1056, 1062, 1072},
-  {1082, 1082, 1082, 1082, 1082, 1082, 1090, 1100},
-  {1110, 1110, 1110, 1110, 1110, 1110, 1117, 1124},
-  {1134, 1134, 1144, 1154, 1134, 1134, 1161, 1171},
-  {1184, 1184, 1194, 1205, 1184, 1184, 1214, 1224},
-  {1231, 1231, 1231, 1231, 1231, 1231, 1242, 1252},
-  {1265, 1265, 1265, 1265, 1265, 1265, 1274, 1284},
-  {1297, 1297, 1297, 1297, 1297, 1297, 1307, 1317},
-  {1327, 1327, 1327, 1327, 1327, 1327, 1338, 1348},
-  {1361, 1361, 1361, 1361, 1361, 1361, 1370, 1383},
-  {1396, 1396, 1396, 1396, 1396, 1396, 1405, 1415},
-  {1425, 1425, 1434, 1444, 1425, 1425, 1450, 1457},
-  {1464, 1464, 1473, 1484, 1464, 1464, 1489, 1499},
-  {1506, 1506, 1513, 1506, 1506, 1506, 1520, 1527},
-  {1540, 1540, 1550, 1558, 1540, 1540, 1566, 1573},
-  {1586, 1586, 1597, 1607, 1586, 1586, 1617, 1624},
-  {1631, 1631, 1642, 1652, 1631, 1631, 1663, 1673},
-  {1683, 1683, 1689, 1683, 1683, 1683, 1700, 1710},
-  {1717, 1717, 1724, 1717, 1717, 1717, 1735, 1745},
-  {1752, 1752, 1759, 1769, 1752, 1752, 1777, 1787},
-  {1797, 1797, 1803, 1810, 1797, 1797, 1817, 1827},
-  {1837, 1837, 1847, 1857, 1837, 1837, 1864, 1874},
-  {1890, 1890, 1890, 1890, 1890, 1890, 1896, 1906},
-  {1916, 1916, 1916, 1925, 1916, 1916, 1933, 1946},
-  {1959, 1959, 1967, 1976, 1959, 1959, 1983, 1990},
-  {1997, 1997, 2006, 2016, 1997, 1997, 2021, 2031},
-  {2041, 2041, 2049, 2060, 2041, 2041, 2066, 2073},
-  {2083, 2083, 2091, 2102, 2083, 2083, 2109, 2119},
-  {2132, 2132, 2139, 2147, 2132, 2132, 2153, 2160},
-  {2167, 2167, 2167, 2175, 2167, 2167, 2186, 2196},
-  {2209, 2209, 2217, 2227, 2209, 2209, 2233, 2243},
-  {2256, 2256, 2264, 2273, 2256, 2256, 2281, 2291},
-  {2298, 2298, 2305, 2316, 2298, 2298, 2322, 2329},
-  {2336, 2336, 2345, 2356, 2336, 2336, 2363, 2373},
-  {2383, 2383, 2393, 2401, 2383, 2383, 2408, 2418},
-  {2425, 2425, 2434, 2442, 2425, 2425, 2449, 2459},
-  {2466, 2466, 2474, 2482, 2466, 2466, 2490, 2503},
-  {2513, 2513, 2523, 2532, 2513, 2513, 2541, 2551},
-  {2564, 2564, 2574, 2582, 2564, 2564, 2589, 2602},
-  {2612, 2612, 2612, 2612, 2612, 2612, 2617, 2624},
-  {2634, 2634, 2634, 2634, 2634, 2634, 2642, 2652},
-  {2662, 2662, 2662, 2671, 2662, 2662, 2679, 2686},
-  {2693, 2693, 2700, 2707, 2693, 2693, 2716, 2723},
-  {2733, 2733, 2741, 2751, 2733, 2733, 2760, 2767},
-  {2777, 2777, 2785, 2796, 2777, 2777, 2805, 2812},
-  {2822, 2822, 2833, 2844, 2822, 2822, 2853, 2863},
-  {2873, 2873, 2884, 2895, 2873, 2873, 2906, 2916},
-  {2926, 2926, 2937, 2946, 2926, 2926, 2955, 2965},
-  {2978, 2978, 2978, 2988, 2978, 2978, 2997, 3010},
-  {3020, 3020, 3020, 3031, 3020, 3020, 3039, 3052},
-  {3062, 3062, 3070, 3080, 3062, 3062, 3091, 3101},
-  {3111, 3111, 3120, 3131, 3111, 3111, 3138, 3148},
-  {3158, 3158, 3164, 3171, 3158, 3158, 3178, 3188},
-  {3198, 3198, 3198, 3205, 3198, 3198, 3212, 3222},
-  {3232, 3232, 3241, 3248, 3232, 3232, 3256, 3266},
-  {3276, 3276, 3285, 3294, 3276, 3276, 3302, 3312},
-  {3319, 3319, 3327, 3337, 3319, 3319, 3344, 3354},
-  {3364, 3364, 3374, 3383, 3364, 3364, 3393, 3403},
-  {3410, 3410, 3419, 3410, 3410, 3410, 3429, 3445},
-  {3458, 3458, 3471, 3482, 3458, 3458, 3490, 3500},
-  {3510, 3510, 3510, 3516, 3510, 3510, 3521, 3528},
-  {3535, 3535, 3535, 3542, 3535, 3535, 3548, 3558},
-  {3571, 3571, 3576, 3583, 3571, 3571, 3589, 3599},
-  {3606, 3606, 3614, 3624, 3606, 3606, 3631, 3641},
-  {3651, 3651, 3658, 3666, 3651, 3651, 3673, 3680},
-  {3690, 3690, 3694, 3705, 3690, 3690, 3713, 3723},
-  {3733, 3733, 3742, 3750, 3733, 3733, 3758, 3768},
-  {3775, 3775, 3784, 3794, 3775, 3775, 3801, 3811},
-  {3821, 3821, 3828, 3839, 3821, 3821, 3847, 3854},
-  {3864, 3864, 3872, 3881, 3864, 3864, 3889, 3899},
-  {3912, 3912, 3919, 3912, 3912, 3912, 3930, 3937},
-  {3944, 3944, 3944, 3944, 3944, 3944, 3949, 3959},
-  {3969, 3969, 3977, 3987, 3969, 3969, 3996, 4006},
-  {4016, 4016, 4022, 4016, 4016, 4016, 4032, 4045},
-  {4055, 4055, 4055, 4055, 4055, 4055, 4062, 4072},
-  {4079, 4079, 4087, 4079, 4079, 4079, 4096, 4106},
-  {4116, 4116, 4124, 4133, 4116, 4116, 4142, 4155},
-  {4168, 4168, 4178, 4189, 4168, 4168, 4199, 4212},
-  {4219, 4219, 4229, 4239, 4219, 4219, 4244, 4251},
-  {4261, 4261, 4271, 4280, 4261, 4261, 4288, 4298},
-  {4305, 4305, 4312, 4321, 4305, 4305, 4330, 4343},
-  {4353, 4353, 4361, 4371, 4353, 4353, 4378, 4391},
-  {4401, 4401, 4411, 4411, 4401, 4401, 4419, 4429},
-  {4442, 4442, 4453, 4460, 4442, 4442, 4469, 4479},
-  {4489, 4489, 4499, 4510, 4489, 4489, 4518, 4528},
-  {4538, 4538, 4546, 4552, 4538, 4538, 4559, 4569},
-  {4579, 4579, 4587, 4595, 4579, 4579, 4603, 4616},
-  {4629, 4629, 4637, 4648, 4629, 4629, 4655, 4668},
-  {4678, 4678, 4685, 4697, 4678, 4678, 4705, 4718},
-  {4728, 4728, 4736, 4746, 4728, 4728, 4755, 4765},
-  {4772, 4772, 4780, 4772, 4772, 4772, 4791, 4801},
-  {4811, 4811, 4822, 4832, 4811, 4811, 4840, 4847},
-  {4854, 4854, 4861, 4872, 4854, 4854, 4879, 4889},
-  {4899, 4899, 4906, 4916, 4899, 4899, 4923, 4933},
-  {4943, 4943, 4951, 4963, 4943, 4943, 4971, 4981},
-  {4988, 4988, 4996, 5006, 4988, 4988, 5014, 5024},
-  {5034, 5034, 5041, 5047, 5034, 5034, 5055, 5065},
-  {5078, 5078, 5086, 5078, 5078, 5078, 5094, 5107},
-  {5120, 5120, 5129, 5137, 5120, 5120, 5146, 5159},
-  {5169, 5169, 5177, 5189, 5169, 5169, 5197, 5210},
-  {5220, 5220, 5225, 5235, 5220, 5220, 5243, 5253},
-  {5263, 5263, 5274, 5283, 5263, 5263, 5291, 5301},
-  {5311, 5311, 5311, 5311, 5311, 5311, 5318, 5331},
-  {5341, 5341, 5348, 5341, 5341, 5341, 5359, 5369},
-  {5382, 5382, 5382, 5382, 5382, 5382, 5389, 5399},
-  {5412, 5412, 5421, 5431, 5412, 5412, 5440, 5450},
-  {5460, 5460, 5469, 5479, 5460, 5460, 5487, 5497},
-  {5510, 5510, 5517, 5510, 5510, 5510, 5526, 5539},
-  {5552, 5552, 5558, 5552, 5552, 5552, 5569, 5579},
-  {5589, 5589, 5595, 5602, 5589, 5589, 5608, 5615},
-  {5625, 5625, 5634, 5641, 5625, 5625, 5648, 5658},
-  {5668, 5668, 5676, 5684, 5668, 5668, 5691, 5701},
-  {5714, 5714, 5722, 5729, 5714, 5714, 5737, 5747},
-  {5757, 5757, 5757, 5757, 5757, 5757, 5765, 5775},
-  {5785, 5785, 5793, 5801, 5785, 5785, 5810, 5820},
-  {5833, 5833, 5841, 5851, 5833, 5833, 5859, 5875},
-  {5885, 5885, 5885, 5885, 5885, 5885, 5892, 5902},
-  {5909, 5909, 5909, 5909, 5909, 5909, 5918, 5928},
-  {5941, 5941, 5952, 5941, 5941, 5941, 5959, 5972},
-  {5982, 5982, 5990, 5998, 5982, 5982, 6005, 6015},
-  {6025, 6025, 6034, 6044, 6025, 6025, 6051, 6061},
-  {6071, 6071, 6078, 6071, 6071, 6071, 6088, 6098},
-  {6105, 6105, 6113, 6121, 6105, 6105, 6129, 6139},
-  {6149, 6149, 6157, 6149, 6149, 6149, 6167, 6177},
-  {6184, 6184, 6194, 6200, 6184, 6184, 6209, 6219},
-  {6226, 6226, 6236, 6247, 6226, 6226, 6256, 6263},
-  {6273, 6273, 6273, 6280, 6273, 6273, 6286, 6293},
-  {6300, 6300, 6300, 6300, 6300, 6300, 6304, 6311},
-  {6315, 6315, 6325, 6335, 6315, 6315, 6343, 6353},
-  {6366, 6366, 6374, 6384, 6366, 6366, 6393, 6403},
-  {6416, 6416, 6425, 6435, 6416, 6416, 6443, 6453},
-  {6466, 6466, 6476, 6488, 6466, 6466, 6497, 6507},
-  {6517, 6517, 6525, 6535, 6517, 6517, 6544, 6554},
-  {6567, 6567, 6567, 6578, 6567, 6567, 6587, 6597},
-  {6610, 6610, 6619, 6628, 6610, 6610, 6638, 6648},
-  {6658, 6658, 6667, 6677, 6658, 6658, 6686, 6693},
-  {6706, 6706, 6717, 6728, 6706, 6706, 6739, 6749},
-  {6765, 6765, 6773, 6783, 6765, 6765, 6790, 6797},
-  {6807, 6807, 6814, 6822, 6807, 6807, 6832, 6842},
-  {6852, 6852, 6852, 6852, 6852, 6852, 6861, 6868},
-  {6878, 6878, 6886, 6895, 6878, 6878, 6902, 6915},
-  {6925, 6925, 6932, 6925, 6925, 6925, 6937, 6947},
-  {6957, 6957, 6964, 6957, 6957, 6957, 6975, 6985},
-  {6995, 6995, 7004, 7012, 6995, 6995, 7020, 7030},
-  {7040, 7040, 7048, 7040, 7040, 7040, 7056, 7069},
-  {7085, 7085, 7092, 7102, 7085, 7085, 7109, 7119},
-  {7129, 7129, 7138, 7145, 7129, 7129, 7151, 7161},
-  {7171, 7171, 7171, 7171, 7171, 7171, 7179, 7189},
-  {7196, 7196, 7196, 7196, 7196, 7196, 7202, 7209},
-  {7216, 7216, 7223, 7229, 7216, 7216, 7233, 7243},
-  {7247, 7247, 7257, 7267, 7247, 7247, 7278, 7288},
-  {7298, 7298, 7298, 7298, 7298, 7298, 7305, 7315},
-  {7325, 7325, 7325, 7325, 7325, 7325, 7333, 7346},
-  {7356, 7356, 7356, 7356, 7356, 7356, 7361, 7371},
-  {7381, 7381, 7381, 7381, 7381, 7381, 7386, 7396},
-  {7409, 7409, 7416, 7425, 7409, 7409, 7435, 7445},
-  {7455, 7455, 7463, 7473, 7455, 7455, 7479, 7489},
-  {7499, 7499, 7508, 7499, 7499, 7499, 7516, 7523},
-  {7530, 7530, 7540, 7549, 7530, 7530, 7558, 7568},
-  {7578, 7578, 7578, 7578, 7578, 7578, 7585, 7595},
-  {7602, 7602, 7602, 7602, 7602, 7602, 7612, 7625},
-  {7635, 7635, 7645, 7656, 7635, 7635, 7666, 7676},
-  {7686, 7686, 7695, 7703, 7686, 7686, 7709, 7722},
-  {7732, 7732, 7739, 7748, 7732, 7732, 7759, 7769},
-  {7779, 7779, 7788, 7797, 7779, 7779, 7806, 7816},
-  {7823, 7823, 7832, 7840, 7823, 7823, 7849, 7859},
-  {7869, 7869, 7875, 7884, 7869, 7869, 7892, 7905},
-  {7915, 7915, 7923, 7934, 7915, 7915, 7943, 7956},
-  {7966, 7966, 7975, 7987, 7966, 7966, 7997, 8010},
-  {8020, 8020, 8020, 8020, 8020, 8020, 8026, 8036},
-  {8046, 8046, 8053, 8061, 8046, 8046, 8068, 8075},
-  {8082, 8082, 8091, 8100, 8082, 8082, 8108, 8115},
-  {8122, 8122, 8129, 8137, 8122, 8122, 8144, 8157},
-  {8167, 8167, 8175, 8183, 8167, 8167, 8192, 8205},
-  {8215, 8215, 8223, 8233, 8215, 8215, 8241, 8251},
-  {8261, 8261, 8270, 8278, 8261, 8261, 8289, 8299},
-  {8309, 8309, 8320, 8331, 8309, 8309, 8342, 8349},
-  {8359, 8359, 8365, 8371, 8359, 8359, 8380, 8393},
-  {8400, 8400, 8410, 8421, 8400, 8400, 8431, 8441},
-  {8451, 8451, 8451, 8451, 8451, 8451, 8461, 8471},
-  {8481, 8481, 8488, 8497, 8481, 8481, 8504, 8514},
-  {8521, 8521, 8532, 8542, 8521, 8521, 8553, 8566},
-  {8573, 8573, 8583, 8594, 8573, 8573, 8603, 8616},
-  {8626, 8626, 8633, 8643, 8626, 8626, 8651, 8658},
-  {8671, 8671, 8671, 8679, 8671, 8671, 8687, 8697},
-  {8707, 8707, 8707, 8707, 8707, 8707, 8716, 8723},
-  {8730, 8730, 8730, 8730, 8730, 8730, 8739, 8749},
-  {8762, 8762, 8762, 8771, 8762, 8762, 8782, 8792},
-  {8802, 8802, 8809, 8817, 8802, 8802, 8825, 8838},
-  {8845, 8845, 8853, 8862, 8845, 8845, 8871, 8878},
-  {8888, 8888, 8898, 8907, 8888, 8888, 8917, 8933},
-  {8949, 8949, 8957, 8966, 8949, 8949, 8974, 8981},
-  {8991, 8991, 8991, 8991, 8991, 8991, 9001, 9011},
-  {9021, 9021, 9021, 9021, 9021, 9021, 9030, 9040},
-  {9047, 9047, 9054, 9062, 9047, 9047, 9073, 9083},
-  {9096, 9096, 9105, 9096, 9096, 9096, 9116, 9129},
-  {9145, 9145, 9152, 9162, 9145, 9145, 9170, 9180},
-  {9190, 9190, 9200, 9210, 9190, 9190, 9217, 9227},
-  {9237, 9237, 9245, 9253, 9237, 9237, 9262, 9275},
-  {9285, 9285, 9294, 9285, 9285, 9285, 9304, 9314},
-  {9321, 9321, 9321, 9321, 9321, 9321, 9331, 9341},
-  {9354, 9354, 9363, 9371, 9354, 9354, 9379, 9389},
-  {9402, 9402, 9410, 9419, 9402, 9402, 9426, 9439},
-  {9449, 9449, 9458, 9466, 9449, 9449, 9476, 9486},
-  {9496, 9496, 9505, 9513, 9496, 9496, 9523, 9533},
-  {9540, 9540, 9549, 9560, 9540, 9540, 9569, 9579},
-  {9586, 9586, 9594, 9602, 9586, 9586, 9613, 9623},
-  {9633, 9633, 9633, 9633, 9633, 9633, 9640, 9650},
-  {9660, 9660, 9660, 9660, 9660, 9660, 9668, 9675},
-  {9685, 9685, 9685, 9685, 9685, 9685, 9694, 9710},
-  {9721, 9721, 9730, 9741, 9721, 9721, 9752, 9762},
-  {9772, 9772, 9781, 9792, 9772, 9772, 9802, 9812},
-  {9822, 9822, 9830, 9839, 9822, 9822, 9846, 9859},
-  {9869, 9869, 9879, 9879, 9869, 9869, 9887, 9897},
-  {9910, 9910, 9919, 9928, 9910, 9910, 9937, 9947},
-  {9957, 9957, 9964, 9957, 9957, 9957, 9972, 9982},
-  {9995, 9995, 9995, 9995, 9995, 9995, 10001, 10014},
-  {10024, 10024, 10032, 10024, 10024, 10024, 10043, 10053},
-  {10063, 10063, 10071, 10081, 10063, 10063, 10090, 10100},
-  {10113, 10113, 10113, 10113, 10113, 10113, 10120, 10127},
-  {10137, 10137, 10137, 10137, 10137, 10137, 10143, 10150},
-  {10160, 10160, 10160, 10160, 10160, 10160, 10168, 10175},
-  {10185, 10185, 10194, 10185, 10185, 10185, 10203, 10216},
-  {10229, 10229, 10237, 10229, 10229, 10229, 10245, 10258},
-  {10271, 10271, 10281, 10291, 10271, 10271, 10300, 10313},
-  {10326, 10326, 10326, 10326, 10326, 10326, 10332, 10342},
-  {10352, 10352, 10352, 10352, 10352, 10352, 10358, 10365},
-  {10375, 10375, 10375, 10375, 10375, 10375, 10382, 10392},
-  {10402, 10402, 10410, 10416, 10402, 10402, 10426, 10436},
-  {10449, 10449, 10457, 10464, 10449, 10449, 10472, 10485},
-  {10498, 10498, 10507, 10514, 10498, 10498, 10523, 10533},
-  {10543, 10543, 10551, 10561, 10543, 10543, 10569, 10579},
-  {10589, 10589, 10599, 10607, 10589, 10589, 10616, 10626},
-  {10636, 10636, 10645, 10656, 10636, 10636, 10664, 10674},
-  {10684, 10684, 10691, 10697, 10684, 10684, 10705, 10715},
-  {10725, 10725, 10735, 10742, 10725, 10725, 10752, 10762},
-  {10772, 10772, 10781, 10789, 10772, 10772, 10796, 10806},
-  {10816, 10816, 10826, 10836, 10816, 10816, 10844, 10854},
-  {10864, 10864, 10874, 10884, 10864, 10864, 10893, 10903},
-  {10916, 10916, 10926, 10935, 10916, 10916, 10944, 10954},
-  {10970, 10970, 10978, 10986, 10970, 10970, 10995, 11005},
-  {11015, 11015, 11023, 11034, 11015, 11015, 11042, 11052},
-  {11062, 11062, 11070, 11078, 11062, 11062, 11087, 11097},
-  {11104, 11104, 11114, 11125, 11104, 11104, 11135, 11148},
-  {11164, 11164, 11172, 11182, 11164, 11164, 11190, 11200},
-  {11210, 11210, 11217, 11225, 11210, 11210, 11231, 11241},
-  {11251, 11251, 11257, 11267, 11251, 11251, 11276, 11289},
-  {11299, 11299, 11299, 11306, 11299, 11299, 11315, 11328},
-  {11338, 11338, 11338, 11347, 11338, 11338, 11358, 11371},
-  {11381, 11381, 11388, 11399, 11381, 11381, 11408, 11418},
-  {11428, 11428, 11436, 11444, 11428, 11428, 11451, 11461},
-  {11471, 11471, 11479, 11489, 11471, 11471, 11499, 11512},
-  {11522, 11522, 11530, 11541, 11522, 11522, 11552, 11562},
-  {11572, 11572, 11580, 11592, 11572, 11572, 11603, 11613},
-  {11623, 11623, 11631, 11623, 11623, 11623, 11640, 11650},
-  {11660, 11660, 11669, 11660, 11660, 11660, 11677, 11687},
-  {11697, 11697, 11703, 11710, 11697, 11697, 11717, 11730},
-  {11740, 11740, 11740, 11740, 11740, 11740, 11747, 11760},
-  {11770, 11770, 11770, 11780, 11770, 11770, 11791, 11801},
-  {11811, 11811, 11819, 11826, 11811, 11811, 11836, 11849},
-  {11859, 11859, 11870, 11879, 11859, 11859, 11890, 11900},
-  {11910, 11910, 11920, 11929, 11910, 11910, 11935, 11945},
-  {11955, 11955, 11963, 11973, 11955, 11955, 11980, 11990},
-  {12000, 12000, 12008, 12017, 12000, 12000, 12025, 12035},
-  {12045, 12045, 12045, 12054, 12045, 12045, 12062, 12072},
-  {12082, 12082, 12090, 12102, 12082, 12082, 12112, 12122},
-  {12132, 12132, 12140, 12132, 12132, 12132, 12148, 12161},
-  {12171, 12171, 12171, 12171, 12171, 12171, 12179, 12192},
-  {12205, 12205, 12214, 12220, 12205, 12205, 12229, 12242},
-  {12252, 12252, 12260, 12269, 12252, 12252, 12277, 12287},
-  {12297, 12297, 12305, 12313, 12297, 12297, 12322, 12332},
-  {12342, 12342, 12350, 12360, 12342, 12342, 12369, 12379},
-  {12389, 12389, 12389, 12389, 12389, 12389, 12398, 12411},
-  {12421, 12421, 12421, 12421, 12421, 12421, 12430, 12443},
-  {12453, 12453, 12453, 12453, 12453, 12453, 12461, 12471},
-  {12481, 12481, 12490, 12498, 12481, 12481, 12506, 12516},
-  {12529, 12529, 12529, 12536, 12529, 12529, 12542, 12552},
-  {12562, 12562, 12562, 12571, 12562, 12562, 12579, 12589},
-  {12599, 12599, 12607, 12617, 12599, 12599, 12625, 12635},
-  {12645, 12645, 12652, 12662, 12645, 12645, 12672, 12682},
-  {12692, 12692, 12697, 12705, 12692, 12692, 12716, 12729},
-  {12739, 12739, 12746, 12754, 12739, 12739, 12763, 12773},
-  {12783, 12783, 12790, 12799, 12783, 12783, 12808, 12824},
-  {12837, 12837, 12846, 12857, 12837, 12837, 12865, 12875},
-  {12885, 12885, 12894, 12903, 12885, 12885, 12913, 12923},
-  {12933, 12933, 12943, 12952, 12933, 12933, 12963, 12973},
-  {12986, 12986, 12996, 13008, 12986, 12986, 13017, 13027},
-  {13040, 13040, 13047, 13040, 13040, 13040, 13054, 13067},
-  {13077, 13077, 13083, 13077, 13077, 13077, 13091, 13104},
-  {13114, 13114, 13122, 13114, 13114, 13114, 13130, 13140},
-  {13150, 13150, 13159, 13150, 13150, 13150, 13168, 13178},
-  {13191, 13191, 13199, 13191, 13191, 13191, 13208, 13218},
-  {13231, 13231, 13238, 13246, 13231, 13231, 13257, 13267},
-  {13277, 13277, 13284, 13293, 13277, 13277, 13304, 13314},
-  {13324, 13324, 13324, 13333, 13324, 13324, 13343, 13353},
-  {13366, 13366, 13366, 13375, 13366, 13366, 13383, 13393},
-  {13406, 13406, 13406, 13406, 13406, 13406, 13414, 13424},
-  {13437, 13437, 13437, 13437, 13437, 13437, 13445, 13455},
-  {13465, 13465, 13471, 13481, 13465, 13465, 13488, 13498},
-  {13505, 13505, 13514, 13505, 13505, 13505, 13524, 13534},
-  {13541, 13541, 13549, 13557, 13541, 13541, 13564, 13574},
-  {13584, 13584, 13584, 13584, 13584, 13584, 13591, 13601},
-  {13614, 13614, 13622, 13629, 13614, 13614, 13636, 13646},
-  {13656, 13656, 13656, 13663, 13656, 13656, 13670, 13680},
-  {13690, 13690, 13699, 13708, 13690, 13690, 13718, 13728},
-  {13735, 13735, 13743, 13735, 13735, 13735, 13753, 13769},
-  {13782, 13782, 13789, 13798, 13782, 13782, 13808, 13821},
-  {13834, 13834, 13834, 13841, 13834, 13834, 13847, 13863},
-  {13873, 13873, 13873, 13882, 13873, 13873, 13891, 13907},
-  {13917, 13917, 13924, 13931, 13917, 13917, 13937, 13947},
-  {13957, 13957, 13957, 13957, 13957, 13957, 13965, 13978},
-  {13991, 13991, 14000, 14009, 13991, 13991, 14015, 14025},
-  {14032, 14032, 14040, 14049, 14032, 14032, 14057, 14067},
-  {14077, 14077, 14086, 14096, 14077, 14077, 14106, 14113},
-  {14123, 14123, 14131, 14139, 14123, 14123, 14147, 14157},
-  {14164, 14164, 14173, 14182, 14164, 14164, 14191, 14201},
-  {14211, 14211, 14220, 14229, 14211, 14211, 14236, 14246},
-  {14253, 14253, 14262, 14273, 14253, 14253, 14284, 14297},
-  {14307, 14307, 14317, 14327, 14307, 14307, 14337, 14350},
-  {14363, 14363, 14370, 14378, 14363, 14363, 14387, 14397},
-  {14407, 14407, 14415, 14423, 14407, 14407, 14434, 14447},
-  {14460, 14460, 14467, 14473, 14460, 14460, 14480, 14493},
-  {14500, 14500, 14508, 14516, 14500, 14500, 14523, 14536},
-  {14546, 14546, 14546, 14546, 14546, 14546, 14554, 14567},
-  {14580, 14580, 14580, 14580, 14580, 14580, 14588, 14601},
-  {14611, 14611, 14618, 14625, 14611, 14611, 14634, 14644},
-  {14654, 14654, 14662, 14654, 14654, 14654, 14673, 14683},
-  {14693, 14693, 14702, 14711, 14693, 14693, 14718, 14731},
-  {14741, 14741, 14741, 14741, 14741, 14741, 14749, 14759},
-  {14769, 14769, 14777, 14769, 14769, 14769, 14788, 14801},
-  {14814, 14814, 14822, 14814, 14814, 14814, 14831, 14844},
-  {14854, 14854, 14862, 14872, 14854, 14854, 14883, 14893},
-  {14903, 14903, 14912, 14923, 14903, 14903, 14933, 14946},
-  {14956, 14956, 14956, 14956, 14956, 14956, 14964, 14974},
-  {14990, 14990, 14999, 15005, 14990, 14990, 15016, 15026},
-  {15033, 15033, 15033, 15033, 15033, 15033, 15039, 15052},
-  {15059, 15059, 15066, 15075, 15059, 15059, 15080, 15090},
-  {15097, 15097, 15105, 15115, 15097, 15097, 15125, 15135},
-  {15145, 15145, 15152, 15161, 15145, 15145, 15171, 15181},
-  {15194, 15194, 15201, 15208, 15194, 15194, 15216, 15226},
-  {15239, 15239, 15246, 15255, 15239, 15239, 15263, 15273},
-  {15283, 15283, 15291, 15300, 15283, 15283, 15309, 15322},
-  {15335, 15335, 15344, 15354, 15335, 15335, 15360, 15370},
-  {15380, 15380, 15388, 15396, 15380, 15380, 15405, 15415},
-  {15425, 15425, 15434, 15443, 15425, 15425, 15454, 15464},
-  {15477, 15477, 15477, 15477, 15477, 15477, 15487, 15500},
-  {15510, 15510, 15518, 15526, 15510, 15510, 15536, 15546},
-  {15559, 15559, 15565, 15571, 15559, 15559, 15580, 15590},
-  {15600, 15600, 15608, 15618, 15600, 15600, 15627, 15637},
-  {15644, 15644, 15654, 15662, 15644, 15644, 15673, 15683},
-  {15693, 15693, 15700, 15707, 15693, 15693, 15714, 15724},
-  {15731, 15731, 15738, 15731, 15731, 15731, 15746, 15756},
-  {15766, 15766, 15776, 15766, 15766, 15766, 15787, 15797},
-  {15813, 15813, 15813, 15813, 15813, 15813, 15822, 15835},
-  {15845, 15845, 15845, 15845, 15845, 15845, 15852, 15865},
-  {15881, 15881, 15881, 15881, 15881, 15881, 15891, 15907},
-  {15920, 15920, 15920, 15920, 15920, 15920, 15927, 15940},
-  {15953, 15953, 15953, 15953, 15953, 15953, 15960, 15973},
-  {15986, 15986, 15986, 15986, 15986, 15986, 15993, 16003},
-  {16016, 16016, 16016, 16016, 16016, 16016, 16024, 16034},
-  {16044, 16044, 16044, 16044, 16044, 16044, 16053, 16063},
-  {16073, 16073, 16073, 16073, 16073, 16073, 16081, 16091},
-  {16101, 16101, 16101, 16101, 16101, 16101, 16108, 16124},
-  {16137, 16137, 16145, 16156, 16137, 16137, 16164, 16174},
-  {16184, 16184, 16191, 16199, 16184, 16184, 16210, 16220},
-  {16233, 16233, 16233, 16242, 16233, 16233, 16253, 16263},
-  {16276, 16276, 16285, 16296, 16276, 16276, 16304, 16317},
-  {16330, 16330, 16339, 16350, 16330, 16330, 16358, 16368},
-  {16381, 16381, 16391, 16401, 16381, 16381, 16410, 16420},
-  {16430, 16430, 16437, 16445, 16430, 16430, 16452, 16462},
-  {16472, 16472, 16481, 16491, 16472, 16472, 16499, 16509},
-  {16519, 16519, 16528, 16539, 16519, 16519, 16548, 16561},
-  {16574, 16574, 16581, 16590, 16574, 16574, 16600, 16610},
-  {16620, 16620, 16629, 16620, 16620, 16620, 16639, 16649},
-  {16662, 16662, 16672, 16662, 16662, 16662, 16684, 16694},
-  {16707, 16707, 16714, 16723, 16707, 16707, 16730, 16740},
-  {16750, 16750, 16758, 16767, 16750, 16750, 16775, 16785},
-  {16795, 16795, 16805, 16813, 16795, 16795, 16822, 16832},
-  {16845, 16845, 16856, 16866, 16845, 16845, 16875, 16885},
-  {16898, 16898, 16904, 16909, 16898, 16898, 16917, 16927},
-  {16937, 16937, 16937, 16937, 16937, 16937, 16943, 16953},
-  {16963, 16963, 16963, 16970, 16963, 16963, 16977, 16987},
-  {16997, 16997, 17003, 17013, 16997, 16997, 17020, 17030},
-  {17040, 17040, 17040, 17040, 17040, 17040, 17049, 17062},
-  {17078, 17078, 17087, 17096, 17078, 17078, 17105, 17115},
-  {17128, 17128, 17138, 17146, 17128, 17128, 17155, 17165},
-  {17175, 17175, 17184, 17194, 17175, 17175, 17205, 17215},
-  {17228, 17228, 17228, 17238, 17228, 17228, 17248, 17258},
-  {17271, 17271, 17277, 17271, 17271, 17271, 17285, 17295},
-  {17308, 17308, 17317, 17328, 17308, 17308, 17338, 17351},
-  {17364, 17364, 17371, 17380, 17364, 17364, 17389, 17399},
-  {17409, 17409, 17416, 17425, 17409, 17409, 17434, 17444},
-  {17457, 17457, 17467, 17476, 17457, 17457, 17486, 17496},
-  {17503, 17503, 17503, 17503, 17503, 17503, 17513, 17526},
-  {17539, 17539, 17546, 17559, 17539, 17539, 17567, 17577},
-  {17587, 17587, 17596, 17608, 17587, 17587, 17616, 17626},
-  {17636, 17636, 17644, 17652, 17636, 17636, 17659, 17669},
-  {17679, 17679, 17687, 17696, 17679, 17679, 17703, 17713},
-  {17723, 17723, 17731, 17739, 17723, 17723, 17750, 17763},
-  {17773, 17773, 17783, 17773, 17773, 17773, 17792, 17802},
-  {17815, 17815, 17823, 17834, 17815, 17815, 17845, 17858},
-  {17871, 17871, 17880, 17889, 17871, 17871, 17898, 17908},
-  {17921, 17921, 17930, 17939, 17921, 17921, 17950, 17960},
-  {17976, 17976, 17984, 17995, 17976, 17976, 18004, 18014},
-  {18024, 18024, 18032, 18040, 18024, 18024, 18049, 18059},
-  {18069, 18069, 18079, 18089, 18069, 18069, 18100, 18110},
-  {18123, 18123, 18133, 18141, 18123, 18123, 18150, 18163},
-  {18176, 18176, 18184, 18192, 18176, 18176, 18201, 18211},
-  {18221, 18221, 18229, 18239, 18221, 18221, 18250, 18260},
-  {18270, 18270, 18280, 18289, 18270, 18270, 18299, 18309},
-  {18319, 18319, 18326, 18337, 18319, 18319, 18347, 18357},
-  {18367, 18367, 18376, 18367, 18367, 18367, 18386, 18399},
-  {18412, 18412, 18420, 18432, 18412, 18412, 18440, 18450},
-  {18460, 18460, 18469, 18460, 18460, 18460, 18481, 18491},
-  {18501, 18501, 18508, 18516, 18501, 18501, 18522, 18532},
-  {18542, 18542, 18542, 18551, 18542, 18542, 18561, 18571},
-  {18581, 18581, 18589, 18597, 18581, 18581, 18606, 18616},
-  {18623, 18623, 18630, 18637, 18623, 18623, 18647, 18657},
-  {18667, 18667, 18667, 18677, 18667, 18667, 18685, 18695},
-  {18705, 18705, 18711, 18719, 18705, 18705, 18728, 18738},
-  {18751, 18751, 18758, 18767, 18751, 18751, 18776, 18789},
-  {18802, 18802, 18811, 18822, 18802, 18802, 18831, 18844},
-  {18860, 18860, 18869, 18878, 18860, 18860, 18887, 18900},
-  {18910, 18910, 18910, 18910, 18910, 18910, 18916, 18926},
-  {18936, 18936, 18936, 18936, 18936, 18936, 18944, 18957},
-  {18970, 18970, 18970, 18970, 18970, 18970, 18981, 18991},
-  {19007, 19007, 19017, 19028, 19007, 19007, 19039, 19049},
-  {19059, 19059, 19067, 19074, 19059, 19059, 19084, 19094},
-  {19104, 19104, 19112, 19121, 19104, 19104, 19131, 19141},
-  {19154, 19154, 19163, 19173, 19154, 19154, 19183, 19193},
-  {19206, 19206, 19216, 19223, 19206, 19206, 19232, 19242},
-  {19252, 19252, 19262, 19271, 19252, 19252, 19282, 19292},
-  {19305, 19305, 19313, 19305, 19305, 19305, 19321, 19331},
-  {19341, 19341, 19350, 19341, 19341, 19341, 19360, 19370},
-  {19386, 19386, 19394, 19404, 19386, 19386, 19413, 19426},
-  {19436, 19436, 19443, 19450, 19436, 19436, 19461, 19471},
-  {19481, 19481, 19491, 19501, 19481, 19481, 19511, 19521},
-  {19531, 19531, 19539, 19547, 19531, 19531, 19556, 19566},
-  {19579, 19579, 19589, 19579, 19579, 19579, 19600, 19613},
-  {19626, 19626, 19637, 19648, 19626, 19626, 19659, 19669},
-  {19682, 19682, 19692, 19702, 19682, 19682, 19712, 19725},
-  {19741, 19741, 19751, 19761, 19741, 19741, 19771, 19781},
-  {19794, 19794, 19805, 19815, 19794, 19794, 19825, 19838},
-  {19851, 19851, 19861, 19869, 19851, 19851, 19878, 19891},
-  {19904, 19904, 19904, 19904, 19904, 19904, 19913, 19926},
-  {19939, 19939, 19939, 19939, 19939, 19939, 19947, 19960},
-  {19973, 19973, 19981, 19990, 19973, 19973, 20000, 20010},
-  {20020, 20020, 20028, 20036, 20020, 20020, 20045, 20055},
-  {20071, 20071, 20079, 20087, 20071, 20071, 20095, 20105},
-  {20118, 20118, 20128, 20138, 20118, 20118, 20146, 20156},
-  {20169, 20169, 20169, 20169, 20169, 20169, 20179, 20195},
-  {20206, 20206, 20214, 20222, 20206, 20206, 20232, 20245},
-  {20258, 20258, 20268, 20278, 20258, 20258, 20288, 20301},
-  {20314, 20314, 20323, 20333, 20314, 20314, 20344, 20357},
-  {20373, 20373, 20382, 20391, 20373, 20373, 20401, 20411},
-  {20421, 20421, 20427, 20421, 20421, 20421, 20435, 20445},
-  {20455, 20455, 20460, 20469, 20455, 20455, 20475, 20485},
-  {20495, 20495, 20503, 20514, 20495, 20495, 20522, 20535},
-  {20548, 20548, 20554, 20564, 20548, 20548, 20571, 20584},
-  {20594, 20594, 20594, 20594, 20594, 20594, 20601, 20614},
-  {20627, 20627, 20627, 20627, 20627, 20627, 20634, 20647},
-  {20657, 20657, 20657, 20657, 20657, 20657, 20665, 20678},
-  {20688, 20688, 20688, 20688, 20688, 20688, 20698, 20714},
-  {20730, 20730, 20730, 20730, 20730, 20730, 20739, 20752},
-  {20765, 20765, 20765, 20765, 20765, 20765, 20775, 20791},
-  {20807, 20807, 20807, 20807, 20807, 20807, 20814, 20824},
-  {20834, 20834, 20834, 20834, 20834, 20834, 20842, 20852},
-  {20862, 20862, 20862, 20862, 20862, 20862, 20870, 20883},
-  {20896, 20896, 20896, 20896, 20896, 20896, 20904, 20911},
-  {20921, 20921, 20921, 20921, 20921, 20921, 20928, 20941},
-  {20957, 20957, 20957, 20957, 20957, 20957, 20965, 20978},
-  {20991, 20991, 20997, 21009, 20991, 20991, 21018, 21028},
-  {21041, 21041, 21049, 21057, 21041, 21041, 21065, 21075},
-  {21082, 21082, 21092, 21101, 21082, 21082, 21112, 21122},
-  {21132, 21132, 21138, 21146, 21132, 21132, 21153, 21163},
-  {21173, 21173, 21181, 21191, 21173, 21173, 21200, 21210},
-  {21220, 21220, 21227, 21237, 21220, 21220, 21247, 21257},
-  {21267, 21267, 21276, 21287, 21267, 21267, 21294, 21304},
-  {21314, 21314, 21321, 21332, 21314, 21314, 21343, 21353},
-  {21366, 21366, 21375, 21384, 21366, 21366, 21392, 21402},
-  {21412, 21412, 21419, 21428, 21412, 21412, 21437, 21447},
-  {21457, 21457, 21465, 21473, 21457, 21457, 21482, 21492},
-  {21502, 21502, 21511, 21520, 21502, 21502, 21529, 21539},
-  {21549, 21549, 21557, 21566, 21549, 21549, 21576, 21586},
-  {21599, 21599, 21609, 21619, 21599, 21599, 21628, 21638},
-  {21648, 21648, 21657, 21667, 21648, 21648, 21675, 21685},
-  {21695, 21695, 21703, 21714, 21695, 21695, 21724, 21731},
-  {21747, 21747, 21755, 21766, 21747, 21747, 21774, 21784},
-  {21794, 21794, 21803, 21814, 21794, 21794, 21824, 21834},
-  {21844, 21844, 21852, 21861, 21844, 21844, 21870, 21880},
-  {21890, 21890, 21899, 21909, 21890, 21890, 21920, 21930},
-  {21940, 21940, 21948, 21957, 21940, 21940, 21965, 21975},
-  {21985, 21985, 21994, 22004, 21985, 21985, 22014, 22024},
-  {22034, 22034, 22034, 22040, 22034, 22034, 22048, 22058},
-  {22065, 22065, 22074, 22082, 22065, 22065, 22092, 22102},
-  {22112, 22112, 22119, 22130, 22112, 22112, 22141, 22151},
-  {22161, 22161, 22171, 22181, 22161, 22161, 22190, 22200},
-  {22210, 22210, 22219, 22230, 22210, 22210, 22239, 22252},
-  {22265, 22265, 22273, 22283, 22265, 22265, 22291, 22301},
-  {22311, 22311, 22321, 22330, 22311, 22311, 22338, 22351},
-  {22367, 22367, 22378, 22388, 22367, 22367, 22397, 22407},
-  {22414, 22414, 22422, 22432, 22414, 22414, 22443, 22453},
-  {22463, 22463, 22472, 22482, 22463, 22463, 22493, 22503},
-  {22519, 22519, 22526, 22537, 22519, 22519, 22546, 22559},
-  {22572, 22572, 22580, 22590, 22572, 22572, 22599, 22609},
-  {22619, 22619, 22627, 22637, 22619, 22619, 22646, 22659},
-  {22669, 22669, 22679, 22689, 22669, 22669, 22698, 22711},
-  {22721, 22721, 22728, 22740, 22721, 22721, 22748, 22764},
-  {22774, 22774, 22782, 22792, 22774, 22774, 22803, 22816},
-  {22826, 22826, 22834, 22844, 22826, 22826, 22853, 22866},
-  {22876, 22876, 22887, 22897, 22876, 22876, 22908, 22921},
-  {22931, 22931, 22939, 22948, 22931, 22931, 22959, 22969},
-  {22979, 22979, 22989, 22999, 22979, 22979, 23007, 23017},
-  {23027, 23027, 23038, 23049, 23027, 23027, 23059, 23069},
-  {23079, 23079, 23085, 23094, 23079, 23079, 23103, 23113},
-  {23123, 23123, 23128, 23138, 23123, 23123, 23148, 23158},
-  {23168, 23168, 23177, 23188, 23168, 23168, 23198, 23208},
-  {23218, 23218, 23227, 23238, 23218, 23218, 23246, 23256},
-  {23266, 23266, 23275, 23285, 23266, 23266, 23294, 23304},
-  {23314, 23314, 23323, 23333, 23314, 23314, 23341, 23354},
-  {23364, 23364, 23375, 23385, 23364, 23364, 23392, 23402},
-  {23409, 23409, 23419, 23429, 23409, 23409, 23440, 23450},
-  {23460, 23460, 23469, 23479, 23460, 23460, 23488, 23498},
-  {23508, 23508, 23519, 23530, 23508, 23508, 23536, 23546},
-  {23553, 23553, 23561, 23572, 23553, 23553, 23581, 23597},
-  {23607, 23607, 23617, 23627, 23607, 23607, 23637, 23650},
-  {23663, 23663, 23672, 23682, 23663, 23663, 23692, 23705},
-  {23718, 23718, 23726, 23737, 23718, 23718, 23745, 23755},
-  {23765, 23765, 23774, 23782, 23765, 23765, 23792, 23802},
-  {23812, 23812, 23823, 23834, 23812, 23812, 23844, 23854},
-  {23867, 23867, 23876, 23887, 23867, 23867, 23896, 23912},
-  {23922, 23922, 23933, 23943, 23922, 23922, 23954, 23967},
-  {23980, 23980, 23989, 23999, 23980, 23980, 24009, 24025},
-  {24038, 24038, 24046, 24057, 24038, 24038, 24067, 24077},
-  {24087, 24087, 24095, 24106, 24087, 24087, 24117, 24130},
-  {24143, 24143, 24151, 24162, 24143, 24143, 24171, 24184},
-  {24194, 24194, 24202, 24211, 24194, 24194, 24218, 24231},
-  {24244, 24244, 24253, 24263, 24244, 24244, 24273, 24283},
-  {24293, 24293, 24300, 24308, 24293, 24293, 24317, 24330},
-  {24343, 24343, 24354, 24365, 24343, 24343, 24375, 24385},
-  {24398, 24398, 24407, 24417, 24398, 24398, 24428, 24441},
-  {24454, 24454, 24465, 24476, 24454, 24454, 24485, 24498},
-  {24508, 24508, 24515, 24525, 24508, 24508, 24535, 24548},
-  {24555, 24555, 24564, 24577, 24555, 24555, 24588, 24601},
-  {24614, 24614, 24623, 24633, 24614, 24614, 24644, 24654},
-  {24664, 24664, 24673, 24681, 24664, 24664, 24691, 24701},
-  {24714, 24714, 24714, 24714, 24714, 24714, 24720, 24730},
-  {24740, 24740, 24740, 24740, 24740, 24740, 24748, 24761},
-  {24774, 24774, 24783, 24794, 24774, 24774, 24805, 24818},
-  {24828, 24828, 24837, 24847, 24828, 24828, 24858, 24871},
-  {24884, 24884, 24892, 24902, 24884, 24884, 24913, 24926},
-  {24936, 24936, 24946, 24958, 24936, 24936, 24969, 24982},
-  {24995, 24995, 25006, 25017, 24995, 24995, 25028, 25041},
-  {25057, 25057, 25065, 25074, 25057, 25057, 25083, 25099},
-  {25109, 25109, 25117, 25124, 25109, 25109, 25132, 25148},
-  {25155, 25155, 25165, 25173, 25155, 25155, 25182, 25198},
-  {25211, 25211, 25220, 25230, 25211, 25211, 25241, 25251},
-  {25264, 25264, 25271, 25283, 25264, 25264, 25293, 25303},
-  {25313, 25313, 25323, 25333, 25313, 25313, 25342, 25352},
-  {25365, 25365, 25375, 25383, 25365, 25365, 25394, 25404},
-  {25417, 25417, 25427, 25438, 25417, 25417, 25448, 25464},
-  {25477, 25477, 25486, 25496, 25477, 25477, 25505, 25515},
-  {25525, 25525, 25534, 25542, 25525, 25525, 25553, 25563},
-  {25576, 25576, 25576, 25576, 25576, 25576, 25583, 25593},
-  {25603, 25603, 25614, 25623, 25603, 25603, 25631, 25641},
-  {25651, 25651, 25662, 25673, 25651, 25651, 25684, 25697},
-  {25710, 25710, 25718, 25729, 25710, 25710, 25740, 25753},
-  {25766, 25766, 25776, 25783, 25766, 25766, 25792, 25805},
-  {25815, 25815, 25824, 25832, 25815, 25815, 25840, 25850},
-  {25860, 25860, 25870, 25877, 25860, 25860, 25888, 25898},
-  {25908, 25908, 25918, 25926, 25908, 25908, 25935, 25948},
-  {25958, 25958, 25965, 25974, 25958, 25958, 25983, 25993},
-  {26003, 26003, 26014, 26023, 26003, 26003, 26031, 26041},
-  {26051, 26051, 26061, 26069, 26051, 26051, 26078, 26091},
-  {26101, 26101, 26112, 26120, 26101, 26101, 26130, 26143},
-  {26153, 26153, 26159, 26163, 26153, 26153, 26169, 26179},
-  {26189, 26189, 26195, 26200, 26189, 26189, 26208, 26218},
-  {26231, 26231, 26241, 26251, 26231, 26231, 26262, 26272},
-  {26288, 26288, 26295, 26304, 26288, 26288, 26315, 26328},
-  {26338, 26338, 26348, 26359, 26338, 26338, 26369, 26379},
-  {26389, 26389, 26400, 26411, 26389, 26389, 26422, 26438},
-  {26451, 26451, 26458, 26465, 26451, 26451, 26475, 26485},
-  {26495, 26495, 26504, 26512, 26495, 26495, 26520, 26530},
-  {26537, 26537, 26545, 26555, 26537, 26537, 26563, 26573},
-  {26583, 26583, 26591, 26603, 26583, 26583, 26614, 26627},
-  {26637, 26637, 26648, 26658, 26637, 26637, 26667, 26683},
-  {26693, 26693, 26698, 26709, 26693, 26693, 26715, 26722},
-  {26732, 26732, 26740, 26750, 26732, 26732, 26758, 26768},
-  {26778, 26778, 26786, 26797, 26778, 26778, 26803, 26816},
-  {26832, 26832, 26840, 26850, 26832, 26832, 26859, 26869},
-  {26879, 26879, 26887, 26898, 26879, 26879, 26906, 26916},
-  {26926, 26926, 26936, 26944, 26926, 26926, 26955, 26968},
-  {26981, 26981, 26989, 27000, 26981, 26981, 27011, 27021},
-  {27031, 27031, 27040, 27050, 27031, 27031, 27059, 27069},
-  {27082, 27082, 27091, 27099, 27082, 27082, 27110, 27120},
-  {27127, 27127, 27135, 27146, 27127, 27127, 27153, 27163},
-  {27173, 27173, 27182, 27193, 27173, 27173, 27201, 27211},
-  {27221, 27221, 27231, 27242, 27221, 27221, 27252, 27262},
-  {27272, 27272, 27279, 27289, 27272, 27272, 27296, 27309},
-  {27319, 27319, 27326, 27337, 27319, 27319, 27347, 27360},
-  {27370, 27370, 27379, 27388, 27370, 27370, 27399, 27412},
-  {27422, 27422, 27430, 27440, 27422, 27422, 27449, 27462},
-  {27472, 27472, 27483, 27490, 27472, 27472, 27499, 27515},
-  {27525, 27525, 27533, 27543, 27525, 27525, 27554, 27567},
-  {27580, 27580, 27589, 27600, 27580, 27580, 27610, 27623},
-  {27630, 27630, 27638, 27648, 27630, 27630, 27656, 27669},
-  {27679, 27679, 27689, 27700, 27679, 27679, 27711, 27721},
-  {27734, 27734, 27742, 27753, 27734, 27734, 27764, 27774},
-  {27784, 27784, 27791, 27799, 27784, 27784, 27809, 27816},
-  {27829, 27829, 27835, 27843, 27829, 27829, 27850, 27860},
-  {27870, 27870, 27879, 27886, 27870, 27870, 27894, 27907},
-  {27917, 27917, 27927, 27938, 27917, 27917, 27949, 27962},
-  {27975, 27975, 27984, 27994, 27975, 27975, 28002, 28012},
-  {28025, 28025, 28035, 28041, 28025, 28025, 28048, 28058},
-  {28071, 28071, 28080, 28090, 28071, 28071, 28099, 28112},
-  {28125, 28125, 28135, 28135, 28125, 28125, 28145, 28158},
-  {28171, 28171, 28180, 28180, 28171, 28171, 28189, 28202},
-  {28215, 28215, 28224, 28232, 28215, 28215, 28239, 28249},
-  {28262, 28262, 28272, 28281, 28262, 28262, 28290, 28300},
-  {28313, 28313, 28313, 28313, 28313, 28313, 28322, 28335},
-  {28348, 28348, 28348, 28348, 28348, 28348, 28355, 28368},
-  {28381, 28381, 28390, 28403, 28381, 28381, 28413, 28423},
-  {28436, 28436, 28436, 28436, 28436, 28436, 28443, 28453},
-  {28463, 28463, 28463, 28463, 28463, 28463, 28470, 28483},
-  {28496, 28496, 28496, 28496, 28496, 28496, 28505, 28518},
-  {28531, 28531, 28531, 28531, 28531, 28531, 28540, 28556},
-  {28572, 28572, 28580, 28589, 28572, 28572, 28597, 28607},
-  {28620, 28620, 28630, 28642, 28620, 28620, 28654, 28667},
-  {28680, 28680, 28691, 28704, 28680, 28680, 28713, 28726},
-  {28739, 28739, 28748, 28756, 28739, 28739, 28761, 28771},
-  {28781, 28781, 28789, 28797, 28781, 28781, 28804, 28817},
-  {28827, 28827, 28835, 28844, 28827, 28827, 28853, 28866},
-  {28876, 28876, 28884, 28894, 28876, 28876, 28900, 28913},
-  {28926, 28926, 28936, 28947, 28926, 28926, 28956, 28966},
-  {28979, 28979, 28988, 28998, 28979, 28979, 29007, 29020},
-  {29033, 29033, 29042, 29051, 29033, 29033, 29059, 29069},
-  {29079, 29079, 29089, 29101, 29079, 29079, 29109, 29119},
-  {29129, 29129, 29140, 29151, 29129, 29129, 29159, 29169},
-  {29182, 29182, 29194, 29205, 29182, 29182, 29215, 29225},
-  {29238, 29238, 29249, 29260, 29238, 29238, 29266, 29276},
-  {29289, 29289, 29300, 29313, 29289, 29289, 29320, 29330},
-  {29343, 29343, 29350, 29362, 29343, 29343, 29371, 29381},
-  {29394, 29394, 29403, 29394, 29394, 29394, 29414, 29424},
-  {29434, 29434, 29441, 29453, 29434, 29434, 29460, 29470},
-  {29480, 29480, 29487, 29498, 29480, 29480, 29506, 29516},
-  {29529, 29529, 29529, 29529, 29529, 29529, 29539, 29549},
-  {29562, 29562, 29562, 29562, 29562, 29562, 29570, 29580},
-  {29593, 29593, 29593, 29593, 29593, 29593, 29601, 29614},
-  {29627, 29627, 29634, 29646, 29627, 29627, 29655, 29668},
-  {29678, 29678, 29685, 29694, 29678, 29678, 29703, 29716},
-  {29726, 29726, 29734, 29748, 29726, 29726, 29756, 29769},
-  {29776, 29776, 29784, 29795, 29776, 29776, 29804, 29817},
-  {29827, 29827, 29835, 29845, 29827, 29827, 29855, 29868},
-  {29881, 29881, 29888, 29898, 29881, 29881, 29904, 29911},
-  {29921, 29921, 29930, 29940, 29921, 29921, 29949, 29962},
-  {29975, 29975, 29983, 29993, 29975, 29975, 30003, 30013},
-  {30023, 30023, 30032, 30042, 30023, 30023, 30050, 30060},
-  {30070, 30070, 30080, 30088, 30070, 30070, 30098, 30111},
-  {30124, 30124, 30133, 30142, 30124, 30124, 30148, 30158},
-  {30165, 30165, 30176, 30185, 30165, 30165, 30196, 30206},
-  {30222, 30222, 30230, 30240, 30222, 30222, 30252, 30265},
-  {30278, 30278, 30287, 30299, 30278, 30278, 30309, 30319},
-  {30329, 30329, 30335, 30344, 30329, 30329, 30352, 30362},
-  {30375, 30375, 30383, 30394, 30375, 30375, 30405, 30415},
-  {30431, 30431, 30439, 30448, 30431, 30431, 30456, 30466},
-  {30479, 30479, 30490, 30501, 30479, 30479, 30512, 30525},
-  {30541, 30541, 30548, 30557, 30541, 30541, 30564, 30574},
-  {30584, 30584, 30593, 30603, 30584, 30584, 30611, 30621},
-  {30631, 30631, 30641, 30652, 30631, 30631, 30662, 30675},
-  {30685, 30685, 30695, 30704, 30685, 30685, 30711, 30724},
-  {30737, 30737, 30748, 30757, 30737, 30737, 30764, 30774},
-  {30790, 30790, 30800, 30808, 30790, 30790, 30816, 30829},
-  {30848, 30848, 30855, 30866, 30848, 30848, 30875, 30888},
-  {30901, 30901, 30911, 30921, 30901, 30901, 30932, 30942},
-  {30955, 30955, 30962, 30970, 30955, 30955, 30978, 30988},
-  {31001, 31001, 31009, 31018, 31001, 31001, 31027, 31040},
-  {31056, 31056, 31064, 31073, 31056, 31056, 31083, 31096},
-  {31106, 31106, 31115, 31127, 31106, 31106, 31137, 31150},
-  {31160, 31160, 31160, 31160, 31160, 31160, 31168, 31178},
-  {31188, 31188, 31196, 31205, 31188, 31188, 31212, 31222},
-  {31232, 31232, 31238, 31248, 31232, 31232, 31256, 31266},
-  {31279, 31279, 31287, 31297, 31279, 31279, 31307, 31317},
-  {31330, 31330, 31337, 31348, 31330, 31330, 31357, 31367},
-  {31380, 31380, 31387, 31398, 31380, 31380, 31406, 31416},
-  {31426, 31426, 31435, 31447, 31426, 31426, 31456, 31466},
-  {31476, 31476, 31486, 31499, 31476, 31476, 31508, 31518},
-  {31528, 31528, 31538, 31549, 31528, 31528, 31556, 31566},
-  {31576, 31576, 31586, 31599, 31576, 31576, 31609, 31622},
-  {31632, 31632, 31641, 31651, 31632, 31632, 31658, 31665},
-  {31675, 31675, 31683, 31694, 31675, 31675, 31703, 31713},
-  {31729, 31729, 31736, 31748, 31729, 31729, 31754, 31761},
-  {31768, 31768, 31776, 31786, 31768, 31768, 31794, 31804},
-  {31811, 31811, 31811, 31811, 31811, 31811, 31819, 31835},
-  {31851, 31851, 31851, 31851, 31851, 31851, 31859, 31875},
-  {31888, 31888, 31888, 31888, 31888, 31888, 31896, 31909},
-  {31922, 31922, 31922, 31922, 31922, 31922, 31930, 31940},
-  {31950, 31950, 31950, 31950, 31950, 31950, 31956, 31963},
-  {31970, 31970, 31970, 31970, 31970, 31970, 31980, 31996},
-  {32009, 32009, 32016, 32026, 32009, 32009, 32031, 32041},
-  {32054, 32054, 32062, 32072, 32054, 32054, 32083, 32093},
-  {32109, 32109, 32119, 32129, 32109, 32109, 32138, 32151},
-  {32167, 32167, 32174, 32183, 32167, 32167, 32191, 32201},
-  {32211, 32211, 32220, 32229, 32211, 32211, 32239, 32249},
-  {32262, 32262, 32273, 32285, 32262, 32262, 32292, 32308},
-  {32318, 32318, 32326, 32334, 32318, 32318, 32342, 32355},
-  {32365, 32365, 32373, 32383, 32365, 32365, 32392, 32405},
-  {32415, 32415, 32425, 32434, 32415, 32415, 32444, 32457},
-  {32470, 32470, 32478, 32488, 32470, 32470, 32496, 32506},
-  {32519, 32519, 32528, 32538, 32519, 32519, 32547, 32560},
-  {32570, 32570, 32580, 32589, 32570, 32570, 32597, 32610},
-  {32623, 32623, 32631, 32642, 32623, 32623, 32652, 32662},
-  {32672, 32672, 32681, 32690, 32672, 32672, 32703, 32716},
-  {32729, 32729, 32737, 32747, 32729, 32729, 32754, 32770},
-  {32783, 32783, 32793, 32804, 32783, 32783, 32810, 32820},
-  {32833, 32833, 32842, 32850, 32833, 32833, 32859, 32872},
-  {32885, 32885, 32896, 32907, 32885, 32885, 32915, 32925},
-  {32938, 32938, 32938, 32951, 32938, 32938, 32959, 32972},
-  {32985, 32985, 32994, 33004, 32985, 32985, 33014, 33024},
-  {33034, 33034, 33043, 33052, 33034, 33034, 33059, 33066},
-  {33076, 33076, 33085, 33096, 33076, 33076, 33105, 33118},
-  {33128, 33128, 33137, 33145, 33128, 33128, 33153, 33163},
-  {33173, 33173, 33182, 33191, 33173, 33173, 33201, 33214},
-  {33227, 33227, 33238, 33251, 33227, 33227, 33260, 33270},
-  {33280, 33280, 33289, 33301, 33280, 33280, 33311, 33321},
-  {33334, 33334, 33342, 33356, 33334, 33334, 33368, 33378},
-  {33394, 33394, 33402, 33411, 33394, 33394, 33419, 33429},
-  {33442, 33442, 33451, 33461, 33442, 33442, 33470, 33483},
-  {33493, 33493, 33502, 33502, 33493, 33493, 33509, 33516},
-  {33526, 33526, 33536, 33547, 33526, 33526, 33557, 33567},
-  {33583, 33583, 33592, 33601, 33583, 33583, 33609, 33619},
-  {33629, 33629, 33638, 33650, 33629, 33629, 33659, 33669},
-  {33682, 33682, 33691, 33699, 33682, 33682, 33708, 33718},
-  {33728, 33728, 33738, 33748, 33728, 33728, 33757, 33770},
-  {33783, 33783, 33792, 33799, 33783, 33783, 33806, 33819},
-  {33829, 33829, 33838, 33849, 33829, 33829, 33856, 33866},
-  {33876, 33876, 33884, 33895, 33876, 33876, 33903, 33913},
-  {33923, 33923, 33930, 33939, 33923, 33923, 33948, 33958},
-  {33968, 33968, 33978, 33987, 33968, 33968, 33996, 34006},
-  {34016, 34016, 34024, 34032, 34016, 34016, 34041, 34051},
-  {34064, 34064, 34073, 34082, 34064, 34064, 34089, 34102},
-  {34112, 34112, 34119, 34131, 34112, 34112, 34139, 34152},
-  {34162, 34162, 34171, 34181, 34162, 34162, 34193, 34203},
-  {34216, 34216, 34226, 34237, 34216, 34216, 34248, 34258},
-  {34271, 34271, 34278, 34287, 34271, 34271, 34297, 34307},
-  {34317, 34317, 34327, 34337, 34317, 34317, 34345, 34358},
-  {34371, 34371, 34381, 34390, 34371, 34371, 34399, 34409},
-  {34419, 34419, 34429, 34442, 34419, 34419, 34452, 34465},
-  {34481, 34481, 34491, 34503, 34481, 34481, 34508, 34518},
-  {34528, 34541, 34552, 34559, 34568, 34541, 34578, 34591},
-  {34602, 34602, 34611, 34622, 34602, 34602, 34631, 34644},
-  {34654, 34654, 34661, 34670, 34654, 34654, 34677, 34687},
-  {34697, 34697, 34704, 34712, 34697, 34697, 34720, 34733},
-  {34743, 34743, 34754, 34762, 34743, 34743, 34773, 34786},
-  {34799, 34799, 34799, 34799, 34799, 34799, 34810, 34826},
-  {34842, 34842, 34850, 34858, 34842, 34842, 34866, 34876},
-  {34886, 34886, 34894, 34906, 34886, 34886, 34915, 34931},
-  {34941, 34941, 34948, 34957, 34941, 34941, 34966, 34976},
-  {34986, 34986, 34995, 35006, 34986, 34986, 35013, 35026},
-  {35036, 35036, 35045, 35058, 35036, 35036, 35066, 35076},
-  {35086, 35086, 35095, 35103, 35086, 35086, 35111, 35121},
-  {35134, 35134, 35142, 35152, 35134, 35134, 35162, 35178},
-  {35194, 35194, 35204, 35213, 35194, 35194, 35223, 35239},
-  {35255, 35255, 35265, 35275, 35255, 35255, 35285, 35301},
-  {35317, 35317, 35327, 35336, 35317, 35317, 35346, 35362},
-  {35378, 35378, 35388, 35398, 35378, 35378, 35408, 35424},
-  {35440, 35440, 35440, 35440, 35440, 35440, 35447, 35460},
-  {35473, 35473, 35481, 35481, 35473, 35473, 35490, 35503},
-  {35516, 35516, 35516, 35516, 35516, 35516, 35525, 35541},
-  {35554, 35554, 35554, 35554, 35554, 35554, 35561, 35574},
-  {35587, 35587, 35596, 35605, 35587, 35587, 35611, 35624},
-  {35634, 35634, 35643, 35652, 35634, 35634, 35661, 35671},
-  {35681, 35681, 35691, 35702, 35681, 35681, 35712, 35725},
-  {35738, 35738, 35748, 35760, 35738, 35738, 35770, 35780},
-  {35790, 35790, 35801, 35813, 35790, 35790, 35821, 35834},
-  {35847, 35847, 35855, 35855, 35847, 35847, 35864, 35874},
-  {35887, 35887, 35896, 35908, 35887, 35887, 35920, 35933},
-  {35943, 35943, 35943, 35943, 35943, 35943, 35952, 35968},
-  {35984, 35984, 35984, 35984, 35984, 35984, 35993, 36006},
-  {36019, 36019, 36019, 36019, 36019, 36019, 36029, 36039},
-  {36049, 36049, 36057, 36065, 36049, 36049, 36073, 36083},
-  {36093, 36093, 36103, 36114, 36093, 36093, 36121, 36134},
-  {36144, 36144, 36154, 36162, 36144, 36144, 36171, 36181},
-  {36194, 36194, 36206, 36219, 36194, 36194, 36229, 36242},
-  {36252, 36252, 36252, 36252, 36252, 36252, 36260, 36273},
-  {36286, 36286, 36286, 36286, 36286, 36286, 36293, 36303},
-  {36310, 36310, 36310, 36310, 36310, 36310, 36319, 36332},
-  {36342, 36342, 36350, 36360, 36342, 36342, 36368, 36378},
-  {36388, 36388, 36397, 36407, 36388, 36388, 36416, 36426},
-  {36436, 36436, 36446, 36456, 36436, 36436, 36464, 36480},
-  {36490, 36490, 36500, 36509, 36490, 36490, 36516, 36526},
-  {36536, 36536, 36543, 36550, 36536, 36536, 36559, 36572},
-  {36582, 36582, 36592, 36600, 36582, 36582, 36608, 36621},
-  {36634, 36634, 36641, 36653, 36634, 36634, 36661, 36671},
-  {36681, 36681, 36690, 36699, 36681, 36681, 36709, 36719},
-  {36732, 36732, 36741, 36751, 36732, 36732, 36761, 36774},
-  {36790, 36790, 36798, 36810, 36790, 36790, 36817, 36830},
-  {36840, 36840, 36849, 36859, 36840, 36840, 36871, 36884},
-  {36897, 36897, 36906, 36916, 36897, 36897, 36923, 36933},
-  {36943, 36943, 36955, 36966, 36943, 36943, 36975, 36982},
-  {36995, 36995, 37007, 37018, 36995, 36995, 37026, 37036},
-  {37049, 37049, 37057, 37066, 37049, 37049, 37074, 37084},
-  {37100, 37100, 37108, 37120, 37100, 37100, 37128, 37138},
-  {37151, 37151, 37160, 37171, 37151, 37151, 37182, 37195},
-  {37205, 37205, 37212, 37221, 37205, 37205, 37231, 37241},
-  {37251, 37251, 37259, 37270, 37251, 37251, 37277, 37287},
-  {37300, 37300, 37311, 37323, 37300, 37300, 37331, 37341},
-  {37351, 37351, 37360, 37370, 37351, 37351, 37378, 37388},
-  {37401, 37401, 37408, 37418, 37401, 37401, 37424, 37434},
-  {37441, 37441, 37449, 37460, 37441, 37441, 37469, 37482},
-  {37492, 37492, 37500, 37511, 37492, 37492, 37520, 37530},
-  {37543, 37543, 37551, 37561, 37543, 37543, 37568, 37578},
-  {37591, 37591, 37598, 37608, 37591, 37591, 37614, 37624},
-  {37634, 37634, 37642, 37651, 37634, 37634, 37661, 37671},
-  {37681, 37681, 37690, 37697, 37681, 37681, 37706, 37716},
-  {37723, 37723, 37730, 37739, 37723, 37723, 37746, 37756},
-  {37766, 37766, 37776, 37788, 37766, 37766, 37799, 37809},
-  {37819, 37819, 37826, 37833, 37819, 37819, 37841, 37851},
-  {37867, 37867, 37875, 37884, 37867, 37867, 37892, 37902},
-  {37912, 37912, 37921, 37930, 37912, 37912, 37940, 37950},
-  {37963, 37963, 37973, 37980, 37963, 37963, 37988, 37998},
-  {38008, 38008, 38019, 38029, 38008, 38008, 38039, 38049},
-  {38062, 38062, 38072, 38081, 38062, 38062, 38086, 38096},
-  {38106, 38106, 38115, 38125, 38106, 38106, 38132, 38142},
-  {38155, 38155, 38167, 38177, 38155, 38155, 38188, 38201},
-  {38211, 38211, 38217, 38211, 38211, 38211, 38225, 38235},
-  {38245, 38245, 38256, 38265, 38245, 38245, 38272, 38285},
-  {38298, 38298, 38309, 38322, 38298, 38298, 38332, 38342},
-  {38355, 38355, 38367, 38379, 38355, 38355, 38390, 38400},
-  {38416, 38416, 38426, 38434, 38416, 38416, 38445, 38455},
-  {38468, 38468, 38478, 38485, 38468, 38468, 38492, 38505},
-  {38518, 38518, 38527, 38537, 38518, 38518, 38547, 38557},
-  {38567, 38567, 38579, 38592, 38567, 38567, 38601, 38611},
-  {38624, 38624, 38632, 38641, 38624, 38624, 38649, 38662},
-  {38675, 38675, 38683, 38692, 38675, 38675, 38700, 38713},
-  {38726, 38726, 38736, 38747, 38726, 38726, 38757, 38770},
-  {38783, 38783, 38792, 38801, 38783, 38783, 38809, 38822},
-  {38832, 38832, 38840, 38850, 38832, 38832, 38859, 38869},
-  {38879, 38879, 38890, 38900, 38879, 38879, 38909, 38922},
-  {38932, 38932, 38942, 38947, 38932, 38932, 38958, 38968},
-  {38984, 38984, 38995, 39006, 38984, 38984, 39016, 39026},
-  {39036, 39036, 39044, 39054, 39036, 39036, 39064, 39077},
-  {39090, 39090, 39103, 39114, 39090, 39090, 39125, 39135},
-  {39151, 39151, 39160, 39173, 39151, 39151, 39184, 39197},
-  {39210, 39210, 39220, 39232, 39210, 39210, 39242, 39252},
-  {39262, 39262, 39270, 39277, 39262, 39262, 39285, 39295},
-  {39305, 39305, 39314, 39324, 39305, 39305, 39332, 39342},
-  {39352, 39352, 39360, 39369, 39352, 39352, 39376, 39386},
-  {39396, 39396, 39407, 39416, 39396, 39396, 39426, 39439},
-  {39452, 39452, 39457, 39469, 39452, 39452, 39477, 39487},
-  {39500, 39500, 39509, 39520, 39500, 39500, 39530, 39540},
-  {39553, 39553, 39565, 39572, 39553, 39553, 39583, 39593},
-  {39603, 39603, 39610, 39622, 39603, 39603, 39629, 39639},
-  {39649, 39649, 39658, 39667, 39649, 39649, 39674, 39684},
-  {39694, 39694, 39694, 39694, 39694, 39694, 39702, 39715},
-  {39728, 39728, 39735, 39745, 39728, 39728, 39754, 39761},
-  {39771, 39771, 39782, 39794, 39771, 39771, 39805, 39818},
-  {39834, 39834, 39844, 39853, 39834, 39834, 39863, 39873},
-  {39886, 39886, 39896, 39905, 39886, 39886, 39915, 39928},
-  {39941, 39941, 39951, 39960, 39941, 39941, 39970, 39980},
-  {39990, 39990, 40000, 40009, 39990, 39990, 40020, 40033},
-  {40046, 40046, 40056, 40046, 40046, 40046, 40066, 40076},
-  {40089, 40089, 40096, 40104, 40089, 40089, 40113, 40129},
-  {40139, 40139, 40148, 40160, 40139, 40139, 40168, 40178},
-  {40191, 40191, 40201, 40212, 40191, 40191, 40223, 40239},
-  {40252, 40252, 40252, 40252, 40252, 40252, 40259, 40266},
-  {40276, 40276, 40276, 40276, 40276, 40276, 40286, 40299},
-  {40312, 40312, 40322, 40334, 40312, 40312, 40344, 40357},
-  {40373, 40373, 40379, 40388, 40373, 40373, 40395, 40405},
-  {40415, 40415, 40423, 40432, 40415, 40415, 40440, 40453},
-  {40466, 40466, 40466, 40466, 40466, 40466, 40473, 40483},
-  {40493, 40493, 40493, 40493, 40493, 40493, 40503, 40519},
-  {40535, 40535, 40535, 40535, 40535, 40535, 40545, 40561},
-  {40577, 40577, 40587, 40597, 40577, 40577, 40606, 40616},
-  {40632, 40632, 40642, 40653, 40632, 40632, 40664, 40674},
-  {40690, 40690, 40698, 40707, 40690, 40690, 40717, 40727},
-  {40740, 40740, 40748, 40758, 40740, 40740, 40767, 40777},
-  {40787, 40787, 40795, 40808, 40787, 40787, 40816, 40829},
-  {40842, 40842, 40851, 40842, 40842, 40842, 40860, 40870},
-  {40880, 40880, 40892, 40902, 40880, 40880, 40912, 40925},
-  {40938, 40938, 40947, 40956, 40938, 40938, 40965, 40975},
-  {40988, 40988, 40997, 41005, 40988, 40988, 41014, 41024},
-  {41037, 41037, 41046, 41056, 41037, 41037, 41064, 41074},
-  {41087, 41087, 41098, 41108, 41087, 41087, 41115, 41125},
-  {41135, 41135, 41145, 41156, 41135, 41135, 41165, 41175},
-  {41185, 41185, 41197, 41208, 41185, 41185, 41218, 41234},
-  {41247, 41247, 41255, 41266, 41247, 41247, 41273, 41283},
-  {41293, 41293, 41302, 41312, 41293, 41293, 41320, 41330},
-  {41340, 41340, 41351, 41363, 41340, 41340, 41373, 41389},
-  {41402, 41402, 41409, 41419, 41402, 41402, 41425, 41435},
-  {41445, 41445, 41454, 41465, 41445, 41445, 41475, 41485},
-  {41495, 41495, 41505, 41514, 41495, 41495, 41523, 41539},
-  {41552, 41552, 41560, 41570, 41552, 41552, 41578, 41588},
-  {41598, 41598, 41609, 41618, 41598, 41598, 41627, 41637},
-  {41647, 41647, 41658, 41670, 41647, 41647, 41679, 41689},
-  {41702, 41702, 41710, 41722, 41702, 41702, 41733, 41743},
-  {41756, 41756, 41763, 41776, 41756, 41756, 41784, 41794},
-  {41807, 41807, 41813, 41820, 41807, 41807, 41829, 41839},
-  {41852, 41852, 41858, 41863, 41852, 41852, 41868, 41875},
-  {41882, 41882, 41888, 41897, 41882, 41882, 41904, 41914},
-  {41924, 41924, 41931, 41943, 41924, 41924, 41952, 41965},
-  {41978, 41978, 41988, 41998, 41978, 41978, 42005, 42015},
-  {42025, 42025, 42034, 42043, 42025, 42025, 42051, 42061},
-  {42074, 42074, 42082, 42093, 42074, 42074, 42099, 42109},
-  {42119, 42119, 42128, 42138, 42119, 42119, 42145, 42155},
-  {42165, 42165, 42172, 42180, 42165, 42165, 42186, 42196},
-  {42206, 42206, 42213, 42221, 42206, 42206, 42230, 42240},
-  {42250, 42250, 42250, 42259, 42250, 42250, 42268, 42278},
-  {42291, 42291, 42304, 42314, 42291, 42291, 42325, 42335},
-  {42345, 42345, 42351, 42359, 42345, 42345, 42367, 42377},
-  {42390, 42390, 42400, 42408, 42390, 42390, 42416, 42426},
-  {42439, 42439, 42449, 42458, 42439, 42439, 42468, 42481},
-  {42494, 42494, 42504, 42515, 42494, 42494, 42523, 42533},
-  {42543, 42543, 42553, 42563, 42543, 42543, 42572, 42585},
-  {42601, 42601, 42611, 42621, 42601, 42601, 42631, 42644},
-  {42663, 42663, 42671, 42683, 42663, 42663, 42689, 42699},
-  {42709, 42709, 42719, 42729, 42709, 42709, 42737, 42747},
-  {42760, 42760, 42768, 42778, 42760, 42760, 42786, 42796},
-  {42806, 42806, 42818, 42829, 42806, 42806, 42838, 42851},
-  {42864, 42864, 42873, 42883, 42864, 42864, 42891, 42901},
-  {42914, 42914, 42925, 42933, 42914, 42914, 42944, 42954},
-  {42967, 42967, 42976, 42989, 42967, 42967, 42996, 43006},
-  {43016, 43016, 43025, 43033, 43016, 43016, 43040, 43050},
-  {43063, 43063, 43072, 43081, 43063, 43063, 43089, 43099},
-  {43109, 43109, 43122, 43134, 43109, 43109, 43143, 43156},
-  {43166, 43166, 43176, 43186, 43166, 43166, 43195, 43208},
-  {43218, 43218, 43229, 43240, 43218, 43218, 43249, 43262},
-  {43272, 43272, 43278, 43287, 43272, 43272, 43294, 43304},
-  {43314, 43314, 43323, 43330, 43314, 43314, 43340, 43350},
-  {43360, 43360, 43371, 43381, 43360, 43360, 43391, 43401},
-  {43414, 43414, 43421, 43434, 43414, 43414, 43441, 43451},
-  {43461, 43461, 43468, 43477, 43461, 43461, 43487, 43497},
-  {43510, 43510, 43518, 43528, 43510, 43510, 43537, 43547},
-  {43560, 43560, 43569, 43581, 43560, 43560, 43591, 43604},
-  {43623, 43623, 43633, 43644, 43623, 43623, 43652, 43662},
-  {43672, 43672, 43682, 43691, 43672, 43672, 43702, 43712},
-  {43722, 43722, 43731, 43741, 43722, 43722, 43753, 43763},
-  {43776, 43776, 43784, 43794, 43776, 43776, 43803, 43813},
-  {43826, 43826, 43834, 43845, 43826, 43826, 43855, 43868},
-  {43884, 43884, 43895, 43907, 43884, 43884, 43914, 43924},
-  {43934, 43934, 43942, 43948, 43934, 43934, 43957, 43970},
-  {43980, 43980, 43988, 43999, 43980, 43980, 44010, 44020},
-  {44030, 44030, 44037, 44044, 44030, 44030, 44052, 44062},
-  {44072, 44072, 44082, 44092, 44072, 44072, 44102, 44115},
-  {44128, 44128, 44137, 44148, 44128, 44128, 44154, 44164},
-  {44174, 44174, 44183, 44192, 44174, 44174, 44200, 44210},
-  {44220, 44220, 44228, 44239, 44220, 44220, 44250, 44260},
-  {44270, 44270, 44279, 44290, 44270, 44270, 44300, 44310},
-  {44326, 44326, 44335, 44344, 44326, 44326, 44350, 44360},
-  {44370, 44370, 44381, 44390, 44370, 44370, 44400, 44410},
-  {44420, 44420, 44428, 44440, 44420, 44420, 44450, 44460},
-  {44473, 44473, 44482, 44492, 44473, 44473, 44501, 44508},
-  {44521, 44521, 44529, 44540, 44521, 44521, 44548, 44558},
-  {44571, 44571, 44578, 44588, 44571, 44571, 44596, 44606},
-  {44619, 44619, 44627, 44635, 44619, 44619, 44645, 44655},
-  {44668, 44668, 44678, 44688, 44668, 44668, 44697, 44707},
-  {44717, 44717, 44728, 44741, 44717, 44717, 44749, 44759},
-  {44772, 44772, 44781, 44791, 44772, 44772, 44799, 44806},
-  {44813, 44813, 44813, 44813, 44813, 44813, 44823, 44833},
-  {44843, 44843, 44855, 44867, 44843, 44843, 44878, 44891},
-  {44904, 44904, 44914, 44925, 44904, 44904, 44937, 44950},
-  {44963, 44974, 44985, 44997, 45008, 44974, 45020, 45030},
-  {45046, 45056, 45068, 45080, 45094, 45056, 45106, 45116},
-  {45132, 45142, 45155, 45168, 45176, 45142, 45189, 45199},
-  {45215, 45227, 45240, 45254, 45266, 45227, 45277, 45287},
-  {45306, 45316, 45329, 45341, 45355, 45316, 45366, 45376},
-  {45395, 45404, 45417, 45431, 45440, 45404, 45452, 45462},
-  {45478, 45488, 45500, 45512, 45521, 45488, 45533, 45543},
-  {45556, 45566, 45578, 45591, 45604, 45566, 45616, 45626},
-  {45642, 45654, 45665, 45678, 45688, 45654, 45699, 45709},
-  {45719, 45731, 45744, 45758, 45768, 45731, 45780, 45790},
-  {45803, 45816, 45826, 45838, 45850, 45816, 45863, 45873},
-  {45889, 45900, 45912, 45926, 45936, 45900, 45948, 45958},
-  {45971, 45971, 45980, 45988, 45971, 45971, 45997, 46007},
-  {46017, 46017, 46026, 46033, 46017, 46017, 46043, 46053},
-  {46063, 46063, 46074, 46083, 46063, 46063, 46093, 46103},
-  {46119, 46119, 46130, 46139, 46119, 46119, 46150, 46160},
-  {46170, 46170, 46180, 46188, 46170, 46170, 46197, 46207},
-  {46220, 46220, 46229, 46229, 46220, 46220, 46239, 46249},
-  {46259, 46259, 46269, 46269, 46259, 46259, 46277, 46287},
-  {46297, 46297, 46305, 46305, 46297, 46297, 46312, 46322},
-  {46329, 46329, 46336, 46336, 46329, 46329, 46341, 46351},
-  {46361, 46371, 46384, 46395, 46408, 46371, 46421, 46431},
-  {46447, 46461, 46474, 46487, 46500, 46461, 46511, 46521},
-  {46534, 46534, 46534, 46534, 46534, 46534, 46543, 46553},
-  {46566, 46566, 46566, 46566, 46566, 46566, 46575, 46585},
-  {46598, 46608, 46621, 46634, 46644, 46608, 46656, 46666},
-  {46685, 46697, 46709, 46721, 46732, 46697, 46745, 46755},
-  {46768, 46768, 46776, 46787, 46768, 46768, 46796, 46806},
-  {46816, 46816, 46816, 46829, 46816, 46816, 46837, 46847},
-  {46857, 46857, 46867, 46881, 46857, 46857, 46892, 46905},
-  {46918, 46918, 46926, 46937, 46918, 46918, 46944, 46954},
-  {46964, 46964, 46974, 46985, 46964, 46964, 46994, 47004},
-  {47014, 47014, 47026, 47035, 47014, 47014, 47043, 47053},
-  {47063, 47063, 47063, 47063, 47063, 47063, 47071, 47081},
-  {47091, 47091, 47102, 47114, 47091, 47091, 47125, 47138},
-  {47154, 47154, 47164, 47175, 47154, 47154, 47185, 47198},
-  {47211, 47222, 47235, 47248, 47259, 47222, 47271, 47281},
-  {47297, 47310, 47322, 47333, 47345, 47310, 47358, 47368},
-  {47384, 47394, 47407, 47418, 47428, 47394, 47440, 47450},
-  {47463, 47474, 47485, 47497, 47508, 47474, 47519, 47529},
-  {47542, 47542, 47542, 47542, 47542, 47542, 47552, 47568},
-  {47584, 47584, 47594, 47606, 47584, 47584, 47615, 47625},
+  {0, 0, 10, 21, 0, 0, 29, 42, 55},
+  {71, 71, 79, 90, 71, 71, 100, 110, 123},
+  {139, 139, 148, 159, 139, 139, 168, 178, 191},
+  {207, 207, 218, 229, 207, 207, 238, 248, 258},
+  {271, 271, 282, 292, 271, 271, 300, 310, 320},
+  {333, 333, 343, 353, 333, 333, 360, 370, 380},
+  {396, 396, 405, 414, 396, 396, 422, 432, 442},
+  {455, 455, 465, 475, 455, 455, 484, 494, 507},
+  {520, 520, 530, 538, 520, 520, 545, 555, 565},
+  {581, 581, 590, 599, 581, 581, 605, 615, 625},
+  {641, 641, 649, 660, 641, 641, 667, 677, 687},
+  {703, 703, 714, 725, 703, 703, 733, 743, 753},
+  {769, 769, 776, 784, 769, 769, 792, 802, 812},
+  {825, 825, 832, 842, 825, 825, 849, 859, 869},
+  {882, 882, 891, 902, 882, 882, 908, 918, 928},
+  {941, 941, 948, 956, 941, 941, 963, 970, 977},
+  {987, 987, 997, 1006, 987, 987, 1014, 1024, 1031},
+  {1044, 1044, 1052, 1063, 1044, 1044, 1071, 1081, 1091},
+  {1107, 1107, 1107, 1115, 1107, 1107, 1125, 1135, 1142},
+  {1155, 1155, 1164, 1173, 1155, 1155, 1183, 1190, 1200},
+  {1210, 1210, 1218, 1227, 1210, 1210, 1235, 1242, 1252},
+  {1268, 1268, 1275, 1286, 1268, 1268, 1293, 1303, 1319},
+  {1335, 1335, 1341, 1345, 1335, 1335, 1352, 1362, 1369},
+  {1379, 1379, 1379, 1379, 1379, 1379, 1385, 1395, 1405},
+  {1421, 1421, 1421, 1421, 1421, 1421, 1429, 1439, 1449},
+  {1465, 1465, 1465, 1465, 1465, 1465, 1472, 1479, 1489},
+  {1505, 1505, 1515, 1525, 1505, 1505, 1532, 1542, 1555},
+  {1565, 1565, 1575, 1586, 1565, 1565, 1595, 1605, 1612},
+  {1628, 1628, 1628, 1628, 1628, 1628, 1639, 1649, 1662},
+  {1678, 1678, 1678, 1678, 1678, 1678, 1687, 1697, 1710},
+  {1726, 1726, 1726, 1726, 1726, 1726, 1736, 1746, 1756},
+  {1772, 1772, 1772, 1772, 1772, 1772, 1783, 1793, 1806},
+  {1822, 1822, 1822, 1822, 1822, 1822, 1831, 1844, 1857},
+  {1873, 1873, 1873, 1873, 1873, 1873, 1882, 1892, 1902},
+  {1918, 1918, 1927, 1937, 1918, 1918, 1943, 1950, 1957},
+  {1967, 1967, 1976, 1987, 1967, 1967, 1992, 2002, 2009},
+  {2022, 2022, 2029, 2022, 2022, 2022, 2036, 2043, 2056},
+  {2066, 2066, 2076, 2084, 2066, 2066, 2092, 2099, 2112},
+  {2128, 2128, 2139, 2149, 2128, 2128, 2159, 2166, 2173},
+  {2183, 2183, 2194, 2204, 2183, 2183, 2215, 2225, 2235},
+  {2248, 2248, 2254, 2248, 2248, 2248, 2265, 2275, 2282},
+  {2295, 2295, 2302, 2295, 2295, 2295, 2313, 2323, 2330},
+  {2346, 2346, 2353, 2363, 2346, 2346, 2371, 2381, 2391},
+  {2407, 2407, 2413, 2420, 2407, 2407, 2427, 2437, 2447},
+  {2463, 2463, 2473, 2483, 2463, 2463, 2490, 2500, 2516},
+  {2532, 2532, 2532, 2532, 2532, 2532, 2538, 2548, 2558},
+  {2568, 2568, 2568, 2577, 2568, 2568, 2585, 2598, 2611},
+  {2627, 2627, 2635, 2644, 2627, 2627, 2651, 2658, 2665},
+  {2678, 2678, 2687, 2697, 2678, 2678, 2702, 2712, 2722},
+  {2738, 2738, 2746, 2757, 2738, 2738, 2763, 2770, 2780},
+  {2793, 2793, 2801, 2812, 2793, 2793, 2819, 2829, 2842},
+  {2858, 2858, 2865, 2873, 2858, 2858, 2879, 2886, 2893},
+  {2906, 2906, 2906, 2914, 2906, 2906, 2925, 2935, 2948},
+  {2964, 2964, 2972, 2982, 2964, 2964, 2988, 2998, 3011},
+  {3024, 3024, 3032, 3041, 3024, 3024, 3049, 3059, 3066},
+  {3082, 3082, 3089, 3100, 3082, 3082, 3106, 3113, 3120},
+  {3133, 3133, 3142, 3153, 3133, 3133, 3160, 3170, 3180},
+  {3196, 3196, 3206, 3214, 3196, 3196, 3221, 3231, 3238},
+  {3251, 3251, 3260, 3268, 3251, 3251, 3275, 3285, 3292},
+  {3308, 3308, 3316, 3324, 3308, 3308, 3332, 3345, 3355},
+  {3368, 3368, 3378, 3387, 3368, 3368, 3396, 3406, 3419},
+  {3432, 3432, 3442, 3450, 3432, 3432, 3457, 3470, 3480},
+  {3496, 3496, 3496, 3496, 3496, 3496, 3501, 3508, 3518},
+  {3531, 3531, 3531, 3531, 3531, 3531, 3539, 3549, 3559},
+  {3575, 3575, 3575, 3584, 3575, 3575, 3592, 3599, 3606},
+  {3622, 3622, 3629, 3636, 3622, 3622, 3645, 3652, 3662},
+  {3678, 3678, 3686, 3696, 3678, 3678, 3705, 3712, 3722},
+  {3738, 3738, 3746, 3757, 3738, 3738, 3766, 3773, 3783},
+  {3799, 3799, 3810, 3821, 3799, 3799, 3830, 3840, 3850},
+  {3866, 3866, 3877, 3888, 3866, 3866, 3899, 3909, 3919},
+  {3932, 3932, 3943, 3952, 3932, 3932, 3961, 3971, 3984},
+  {4000, 4000, 4000, 4010, 4000, 4000, 4019, 4032, 4042},
+  {4058, 4058, 4058, 4069, 4058, 4058, 4077, 4090, 4100},
+  {4116, 4116, 4124, 4134, 4116, 4116, 4145, 4155, 4165},
+  {4181, 4181, 4190, 4201, 4181, 4181, 4208, 4218, 4228},
+  {4241, 4241, 4247, 4254, 4241, 4241, 4261, 4271, 4281},
+  {4297, 4297, 4297, 4304, 4297, 4297, 4311, 4321, 4331},
+  {4344, 4344, 4353, 4360, 4344, 4344, 4368, 4378, 4388},
+  {4404, 4404, 4413, 4422, 4404, 4404, 4430, 4440, 4447},
+  {4457, 4457, 4465, 4475, 4457, 4457, 4482, 4492, 4502},
+  {4515, 4515, 4525, 4534, 4515, 4515, 4544, 4554, 4561},
+  {4571, 4571, 4580, 4571, 4571, 4571, 4590, 4606, 4619},
+  {4635, 4635, 4648, 4659, 4635, 4635, 4667, 4677, 4687},
+  {4700, 4700, 4700, 4706, 4700, 4700, 4711, 4718, 4725},
+  {4738, 4738, 4738, 4745, 4738, 4738, 4751, 4761, 4774},
+  {4790, 4790, 4795, 4802, 4790, 4790, 4808, 4818, 4825},
+  {4838, 4838, 4846, 4856, 4838, 4838, 4863, 4873, 4883},
+  {4896, 4896, 4903, 4911, 4896, 4896, 4918, 4925, 4935},
+  {4951, 4951, 4955, 4966, 4951, 4951, 4974, 4984, 4994},
+  {5010, 5010, 5019, 5027, 5010, 5010, 5035, 5045, 5052},
+  {5068, 5068, 5077, 5087, 5068, 5068, 5094, 5104, 5114},
+  {5130, 5130, 5137, 5148, 5130, 5130, 5156, 5163, 5173},
+  {5183, 5183, 5191, 5200, 5183, 5183, 5208, 5218, 5231},
+  {5244, 5244, 5251, 5244, 5244, 5244, 5262, 5269, 5276},
+  {5289, 5289, 5289, 5289, 5289, 5289, 5294, 5304, 5314},
+  {5327, 5327, 5335, 5345, 5327, 5327, 5354, 5364, 5374},
+  {5387, 5387, 5393, 5387, 5387, 5387, 5403, 5416, 5426},
+  {5442, 5442, 5442, 5442, 5442, 5442, 5449, 5459, 5466},
+  {5476, 5476, 5484, 5476, 5476, 5476, 5493, 5503, 5513},
+  {5529, 5529, 5537, 5546, 5529, 5529, 5555, 5568, 5581},
+  {5597, 5597, 5607, 5618, 5597, 5597, 5628, 5641, 5648},
+  {5664, 5664, 5674, 5684, 5664, 5664, 5689, 5696, 5706},
+  {5719, 5719, 5729, 5738, 5719, 5719, 5746, 5756, 5763},
+  {5776, 5776, 5783, 5792, 5776, 5776, 5801, 5814, 5824},
+  {5837, 5837, 5845, 5855, 5837, 5837, 5862, 5875, 5885},
+  {5898, 5898, 5908, 5908, 5898, 5898, 5916, 5926, 5939},
+  {5955, 5955, 5966, 5973, 5955, 5955, 5982, 5992, 6002},
+  {6018, 6018, 6028, 6039, 6018, 6018, 6047, 6057, 6067},
+  {6083, 6083, 6091, 6097, 6083, 6083, 6104, 6114, 6124},
+  {6137, 6137, 6145, 6153, 6137, 6137, 6161, 6174, 6187},
+  {6203, 6203, 6211, 6222, 6203, 6203, 6229, 6242, 6252},
+  {6268, 6268, 6275, 6287, 6268, 6268, 6295, 6308, 6318},
+  {6331, 6331, 6339, 6349, 6331, 6331, 6358, 6368, 6375},
+  {6388, 6388, 6396, 6388, 6388, 6388, 6407, 6417, 6427},
+  {6443, 6443, 6454, 6464, 6443, 6443, 6472, 6479, 6486},
+  {6499, 6499, 6506, 6517, 6499, 6499, 6524, 6534, 6544},
+  {6557, 6557, 6564, 6574, 6557, 6557, 6581, 6591, 6601},
+  {6614, 6614, 6622, 6634, 6614, 6614, 6642, 6652, 6659},
+  {6675, 6675, 6683, 6693, 6675, 6675, 6701, 6711, 6721},
+  {6737, 6737, 6744, 6750, 6737, 6737, 6758, 6768, 6781},
+  {6797, 6797, 6805, 6797, 6797, 6797, 6813, 6826, 6839},
+  {6855, 6855, 6864, 6872, 6855, 6855, 6881, 6894, 6904},
+  {6920, 6920, 6928, 6940, 6920, 6920, 6948, 6961, 6971},
+  {6987, 6987, 6992, 7002, 6987, 6987, 7010, 7020, 7030},
+  {7046, 7046, 7057, 7066, 7046, 7046, 7074, 7084, 7094},
+  {7107, 7107, 7107, 7107, 7107, 7107, 7114, 7127, 7137},
+  {7150, 7150, 7157, 7150, 7150, 7150, 7168, 7178, 7191},
+  {7204, 7204, 7204, 7204, 7204, 7204, 7211, 7221, 7234},
+  {7250, 7250, 7259, 7269, 7250, 7250, 7278, 7288, 7298},
+  {7314, 7314, 7323, 7333, 7314, 7314, 7341, 7351, 7364},
+  {7380, 7380, 7387, 7380, 7380, 7380, 7396, 7409, 7422},
+  {7435, 7435, 7441, 7435, 7435, 7435, 7452, 7462, 7472},
+  {7485, 7485, 7491, 7498, 7485, 7485, 7504, 7511, 7521},
+  {7534, 7534, 7543, 7550, 7534, 7534, 7557, 7567, 7577},
+  {7593, 7593, 7601, 7609, 7593, 7593, 7616, 7626, 7639},
+  {7655, 7655, 7663, 7670, 7655, 7655, 7678, 7688, 7698},
+  {7714, 7714, 7714, 7714, 7714, 7714, 7722, 7732, 7742},
+  {7755, 7755, 7763, 7771, 7755, 7755, 7780, 7790, 7803},
+  {7819, 7819, 7827, 7837, 7819, 7819, 7845, 7861, 7871},
+  {7887, 7887, 7887, 7887, 7887, 7887, 7894, 7904, 7911},
+  {7921, 7921, 7921, 7921, 7921, 7921, 7930, 7940, 7953},
+  {7969, 7969, 7980, 7969, 7969, 7969, 7987, 8000, 8010},
+  {8020, 8020, 8028, 8036, 8020, 8020, 8043, 8053, 8063},
+  {8076, 8076, 8085, 8095, 8076, 8076, 8102, 8112, 8122},
+  {8138, 8138, 8145, 8138, 8138, 8138, 8155, 8165, 8172},
+  {8185, 8185, 8193, 8201, 8185, 8185, 8209, 8219, 8229},
+  {8245, 8245, 8253, 8245, 8245, 8245, 8263, 8273, 8280},
+  {8296, 8296, 8306, 8312, 8296, 8296, 8321, 8331, 8338},
+  {8354, 8354, 8364, 8375, 8354, 8354, 8384, 8391, 8401},
+  {8417, 8417, 8417, 8424, 8417, 8417, 8430, 8437, 8444},
+  {8460, 8460, 8460, 8460, 8460, 8460, 8464, 8471, 8475},
+  {8485, 8485, 8495, 8505, 8485, 8485, 8513, 8523, 8536},
+  {8552, 8552, 8560, 8570, 8552, 8552, 8579, 8589, 8602},
+  {8618, 8618, 8627, 8637, 8618, 8618, 8645, 8655, 8668},
+  {8684, 8684, 8694, 8706, 8684, 8684, 8715, 8725, 8735},
+  {8751, 8751, 8759, 8769, 8751, 8751, 8778, 8788, 8801},
+  {8817, 8817, 8817, 8828, 8817, 8817, 8837, 8847, 8860},
+  {8876, 8876, 8885, 8894, 8876, 8876, 8904, 8914, 8924},
+  {8937, 8937, 8946, 8956, 8937, 8937, 8965, 8972, 8985},
+  {9001, 9001, 9012, 9023, 9001, 9001, 9034, 9044, 9060},
+  {9076, 9076, 9084, 9094, 9076, 9076, 9101, 9108, 9118},
+  {9128, 9128, 9135, 9143, 9128, 9128, 9153, 9163, 9173},
+  {9186, 9186, 9186, 9186, 9186, 9186, 9195, 9202, 9212},
+  {9225, 9225, 9233, 9242, 9225, 9225, 9249, 9262, 9272},
+  {9288, 9288, 9295, 9288, 9288, 9288, 9300, 9310, 9320},
+  {9333, 9333, 9340, 9333, 9333, 9333, 9351, 9361, 9371},
+  {9387, 9387, 9396, 9404, 9387, 9387, 9412, 9422, 9432},
+  {9445, 9445, 9453, 9445, 9445, 9445, 9461, 9474, 9490},
+  {9506, 9506, 9513, 9523, 9506, 9506, 9530, 9540, 9550},
+  {9566, 9566, 9575, 9582, 9566, 9566, 9588, 9598, 9608},
+  {9624, 9624, 9624, 9624, 9624, 9624, 9632, 9642, 9649},
+  {9665, 9665, 9665, 9665, 9665, 9665, 9671, 9678, 9685},
+  {9698, 9698, 9705, 9711, 9698, 9698, 9715, 9725, 9729},
+  {9736, 9736, 9746, 9756, 9736, 9736, 9767, 9777, 9787},
+  {9800, 9800, 9800, 9800, 9800, 9800, 9807, 9817, 9827},
+  {9840, 9840, 9840, 9840, 9840, 9840, 9848, 9861, 9871},
+  {9887, 9887, 9887, 9887, 9887, 9887, 9892, 9902, 9912},
+  {9925, 9925, 9925, 9925, 9925, 9925, 9930, 9940, 9953},
+  {9969, 9969, 9976, 9985, 9969, 9969, 9995, 10005, 10015},
+  {10028, 10028, 10036, 10046, 10028, 10028, 10052, 10062, 10072},
+  {10082, 10082, 10091, 10082, 10082, 10082, 10099, 10106, 10113},
+  {10129, 10129, 10139, 10148, 10129, 10129, 10157, 10167, 10177},
+  {10193, 10193, 10193, 10193, 10193, 10193, 10200, 10210, 10217},
+  {10227, 10227, 10227, 10227, 10227, 10227, 10237, 10250, 10260},
+  {10273, 10273, 10283, 10294, 10273, 10273, 10304, 10314, 10324},
+  {10340, 10340, 10349, 10357, 10340, 10340, 10363, 10376, 10386},
+  {10402, 10402, 10409, 10418, 10402, 10402, 10429, 10439, 10449},
+  {10462, 10462, 10471, 10480, 10462, 10462, 10489, 10499, 10506},
+  {10519, 10519, 10528, 10536, 10519, 10519, 10545, 10555, 10565},
+  {10578, 10578, 10584, 10593, 10578, 10578, 10601, 10614, 10624},
+  {10637, 10637, 10645, 10656, 10637, 10637, 10665, 10678, 10688},
+  {10704, 10704, 10713, 10725, 10704, 10704, 10735, 10748, 10758},
+  {10771, 10771, 10771, 10771, 10771, 10771, 10777, 10787, 10797},
+  {10813, 10813, 10820, 10828, 10813, 10813, 10835, 10842, 10849},
+  {10859, 10859, 10868, 10877, 10859, 10859, 10885, 10892, 10899},
+  {10909, 10909, 10916, 10924, 10909, 10909, 10931, 10944, 10954},
+  {10967, 10967, 10975, 10983, 10967, 10967, 10992, 11005, 11015},
+  {11031, 11031, 11039, 11049, 11031, 11031, 11057, 11067, 11077},
+  {11093, 11093, 11102, 11110, 11093, 11093, 11121, 11131, 11141},
+  {11157, 11157, 11168, 11179, 11157, 11157, 11190, 11197, 11207},
+  {11217, 11217, 11223, 11229, 11217, 11217, 11238, 11251, 11258},
+  {11274, 11274, 11284, 11295, 11274, 11274, 11305, 11315, 11325},
+  {11341, 11341, 11341, 11341, 11341, 11341, 11351, 11361, 11371},
+  {11387, 11387, 11394, 11403, 11387, 11387, 11410, 11420, 11427},
+  {11443, 11443, 11454, 11464, 11443, 11443, 11475, 11488, 11495},
+  {11511, 11511, 11521, 11532, 11511, 11511, 11541, 11554, 11564},
+  {11577, 11577, 11584, 11594, 11577, 11577, 11602, 11609, 11622},
+  {11638, 11638, 11638, 11646, 11638, 11638, 11654, 11664, 11674},
+  {11690, 11690, 11690, 11690, 11690, 11690, 11699, 11706, 11713},
+  {11723, 11723, 11723, 11723, 11723, 11723, 11732, 11742, 11755},
+  {11771, 11771, 11771, 11780, 11771, 11771, 11791, 11801, 11811},
+  {11827, 11827, 11834, 11842, 11827, 11827, 11850, 11863, 11870},
+  {11883, 11883, 11891, 11900, 11883, 11883, 11909, 11916, 11926},
+  {11939, 11939, 11949, 11958, 11939, 11939, 11968, 11984, 12000},
+  {12016, 12016, 12024, 12033, 12016, 12016, 12041, 12048, 12058},
+  {12071, 12071, 12071, 12071, 12071, 12071, 12081, 12091, 12101},
+  {12114, 12114, 12114, 12114, 12114, 12114, 12123, 12133, 12140},
+  {12153, 12153, 12160, 12168, 12153, 12153, 12179, 12189, 12202},
+  {12218, 12218, 12227, 12218, 12218, 12218, 12238, 12251, 12267},
+  {12283, 12283, 12290, 12300, 12283, 12283, 12308, 12318, 12328},
+  {12341, 12341, 12351, 12361, 12341, 12341, 12368, 12378, 12388},
+  {12401, 12401, 12409, 12417, 12401, 12401, 12426, 12439, 12449},
+  {12462, 12462, 12471, 12462, 12462, 12462, 12481, 12491, 12498},
+  {12514, 12514, 12514, 12514, 12514, 12514, 12524, 12534, 12547},
+  {12560, 12560, 12569, 12577, 12560, 12560, 12585, 12595, 12608},
+  {12624, 12624, 12632, 12641, 12624, 12624, 12648, 12661, 12671},
+  {12687, 12687, 12696, 12704, 12687, 12687, 12714, 12724, 12734},
+  {12750, 12750, 12759, 12767, 12750, 12750, 12777, 12787, 12794},
+  {12807, 12807, 12816, 12827, 12807, 12807, 12836, 12846, 12853},
+  {12866, 12866, 12874, 12882, 12866, 12866, 12893, 12903, 12913},
+  {12929, 12929, 12929, 12929, 12929, 12929, 12936, 12946, 12956},
+  {12969, 12969, 12969, 12969, 12969, 12969, 12977, 12984, 12994},
+  {13010, 13010, 13010, 13010, 13010, 13010, 13019, 13035, 13046},
+  {13062, 13062, 13071, 13082, 13062, 13062, 13093, 13103, 13113},
+  {13126, 13126, 13135, 13146, 13126, 13126, 13156, 13166, 13176},
+  {13189, 13189, 13197, 13206, 13189, 13189, 13213, 13226, 13236},
+  {13249, 13249, 13259, 13259, 13249, 13249, 13267, 13277, 13290},
+  {13306, 13306, 13315, 13324, 13306, 13306, 13333, 13343, 13353},
+  {13369, 13369, 13376, 13369, 13369, 13369, 13384, 13394, 13407},
+  {13423, 13423, 13423, 13423, 13423, 13423, 13429, 13442, 13452},
+  {13462, 13462, 13470, 13462, 13462, 13462, 13481, 13491, 13501},
+  {13517, 13517, 13525, 13535, 13517, 13517, 13544, 13554, 13567},
+  {13580, 13580, 13580, 13580, 13580, 13580, 13587, 13594, 13604},
+  {13617, 13617, 13617, 13617, 13617, 13617, 13623, 13630, 13640},
+  {13653, 13653, 13653, 13653, 13653, 13653, 13661, 13668, 13678},
+  {13691, 13691, 13700, 13691, 13691, 13691, 13709, 13722, 13735},
+  {13751, 13751, 13759, 13751, 13751, 13751, 13767, 13780, 13793},
+  {13809, 13809, 13819, 13829, 13809, 13809, 13838, 13851, 13864},
+  {13880, 13880, 13880, 13880, 13880, 13880, 13886, 13896, 13906},
+  {13916, 13916, 13916, 13916, 13916, 13916, 13922, 13929, 13939},
+  {13952, 13952, 13952, 13952, 13952, 13952, 13959, 13969, 13979},
+  {13992, 13992, 14000, 14006, 13992, 13992, 14016, 14026, 14039},
+  {14049, 14049, 14057, 14064, 14049, 14049, 14072, 14085, 14098},
+  {14114, 14114, 14123, 14130, 14114, 14114, 14139, 14149, 14159},
+  {14175, 14175, 14183, 14193, 14175, 14175, 14201, 14211, 14221},
+  {14234, 14234, 14244, 14252, 14234, 14234, 14261, 14271, 14281},
+  {14297, 14297, 14306, 14317, 14297, 14297, 14325, 14335, 14345},
+  {14361, 14361, 14368, 14374, 14361, 14361, 14382, 14392, 14402},
+  {14418, 14418, 14428, 14435, 14418, 14418, 14445, 14455, 14465},
+  {14481, 14481, 14490, 14498, 14481, 14481, 14505, 14515, 14525},
+  {14541, 14541, 14551, 14561, 14541, 14541, 14569, 14579, 14589},
+  {14602, 14602, 14612, 14622, 14602, 14602, 14631, 14641, 14654},
+  {14667, 14667, 14677, 14686, 14667, 14667, 14695, 14705, 14721},
+  {14737, 14737, 14745, 14753, 14737, 14737, 14762, 14772, 14782},
+  {14798, 14798, 14806, 14817, 14798, 14798, 14825, 14835, 14845},
+  {14858, 14858, 14866, 14874, 14858, 14858, 14883, 14893, 14900},
+  {14916, 14916, 14926, 14937, 14916, 14916, 14947, 14960, 14976},
+  {14992, 14992, 15000, 15010, 14992, 14992, 15018, 15028, 15038},
+  {15051, 15051, 15058, 15066, 15051, 15051, 15072, 15082, 15092},
+  {15108, 15108, 15114, 15124, 15108, 15108, 15133, 15146, 15156},
+  {15169, 15169, 15169, 15176, 15169, 15169, 15185, 15198, 15208},
+  {15224, 15224, 15224, 15233, 15224, 15224, 15244, 15257, 15267},
+  {15283, 15283, 15290, 15301, 15283, 15283, 15310, 15320, 15330},
+  {15343, 15343, 15351, 15359, 15343, 15343, 15366, 15376, 15386},
+  {15399, 15399, 15407, 15417, 15399, 15399, 15427, 15440, 15450},
+  {15466, 15466, 15474, 15485, 15466, 15466, 15496, 15506, 15516},
+  {15526, 15526, 15534, 15546, 15526, 15526, 15557, 15567, 15577},
+  {15593, 15593, 15601, 15593, 15593, 15593, 15610, 15620, 15630},
+  {15643, 15643, 15652, 15643, 15643, 15643, 15660, 15670, 15680},
+  {15696, 15696, 15702, 15709, 15696, 15696, 15716, 15729, 15739},
+  {15752, 15752, 15752, 15752, 15752, 15752, 15759, 15772, 15782},
+  {15795, 15795, 15795, 15805, 15795, 15795, 15816, 15826, 15836},
+  {15852, 15852, 15860, 15867, 15852, 15852, 15877, 15890, 15900},
+  {15913, 15913, 15924, 15933, 15913, 15913, 15944, 15954, 15964},
+  {15980, 15980, 15990, 15999, 15980, 15980, 16005, 16015, 16025},
+  {16038, 16038, 16046, 16056, 16038, 16038, 16063, 16073, 16083},
+  {16099, 16099, 16107, 16116, 16099, 16099, 16124, 16134, 16144},
+  {16157, 16157, 16157, 16166, 16157, 16157, 16174, 16184, 16194},
+  {16210, 16210, 16218, 16230, 16210, 16210, 16240, 16250, 16260},
+  {16276, 16276, 16284, 16276, 16276, 16276, 16292, 16305, 16315},
+  {16328, 16328, 16328, 16328, 16328, 16328, 16336, 16349, 16362},
+  {16378, 16378, 16387, 16393, 16378, 16378, 16402, 16415, 16425},
+  {16438, 16438, 16446, 16455, 16438, 16438, 16463, 16473, 16483},
+  {16499, 16499, 16507, 16515, 16499, 16499, 16524, 16534, 16544},
+  {16557, 16557, 16565, 16575, 16557, 16557, 16584, 16594, 16604},
+  {16620, 16620, 16620, 16620, 16620, 16620, 16629, 16642, 16652},
+  {16668, 16668, 16668, 16668, 16668, 16668, 16677, 16690, 16700},
+  {16716, 16716, 16716, 16716, 16716, 16716, 16724, 16734, 16744},
+  {16754, 16754, 16763, 16771, 16754, 16754, 16779, 16789, 16802},
+  {16815, 16815, 16815, 16822, 16815, 16815, 16828, 16838, 16848},
+  {16858, 16858, 16858, 16867, 16858, 16858, 16875, 16885, 16895},
+  {16911, 16911, 16919, 16929, 16911, 16911, 16937, 16947, 16957},
+  {16970, 16970, 16977, 16987, 16970, 16970, 16997, 17007, 17017},
+  {17030, 17030, 17035, 17043, 17030, 17030, 17054, 17067, 17077},
+  {17090, 17090, 17097, 17105, 17090, 17090, 17114, 17124, 17134},
+  {17144, 17144, 17151, 17160, 17144, 17144, 17169, 17185, 17198},
+  {17214, 17214, 17223, 17234, 17214, 17214, 17242, 17252, 17262},
+  {17275, 17275, 17284, 17293, 17275, 17275, 17303, 17313, 17323},
+  {17339, 17339, 17349, 17358, 17339, 17339, 17369, 17379, 17392},
+  {17405, 17405, 17415, 17427, 17405, 17405, 17436, 17446, 17459},
+  {17475, 17475, 17482, 17475, 17475, 17475, 17489, 17502, 17512},
+  {17525, 17525, 17531, 17525, 17525, 17525, 17539, 17552, 17562},
+  {17575, 17575, 17583, 17575, 17575, 17575, 17591, 17601, 17611},
+  {17627, 17627, 17636, 17627, 17627, 17627, 17645, 17655, 17668},
+  {17684, 17684, 17692, 17684, 17684, 17684, 17701, 17711, 17724},
+  {17737, 17737, 17744, 17752, 17737, 17737, 17763, 17773, 17783},
+  {17796, 17796, 17803, 17812, 17796, 17796, 17823, 17833, 17843},
+  {17859, 17859, 17859, 17868, 17859, 17859, 17878, 17888, 17901},
+  {17914, 17914, 17914, 17923, 17914, 17914, 17931, 17941, 17954},
+  {17970, 17970, 17970, 17970, 17970, 17970, 17978, 17988, 18001},
+  {18014, 18014, 18014, 18014, 18014, 18014, 18022, 18032, 18042},
+  {18058, 18058, 18064, 18074, 18058, 18058, 18081, 18091, 18098},
+  {18111, 18111, 18120, 18111, 18111, 18111, 18130, 18140, 18147},
+  {18160, 18160, 18168, 18176, 18160, 18160, 18183, 18193, 18203},
+  {18216, 18216, 18216, 18216, 18216, 18216, 18223, 18233, 18246},
+  {18259, 18259, 18267, 18274, 18259, 18259, 18281, 18291, 18301},
+  {18317, 18317, 18317, 18324, 18317, 18317, 18331, 18341, 18351},
+  {18367, 18367, 18376, 18385, 18367, 18367, 18395, 18405, 18412},
+  {18428, 18428, 18436, 18428, 18428, 18428, 18446, 18462, 18475},
+  {18491, 18491, 18498, 18507, 18491, 18491, 18517, 18530, 18543},
+  {18559, 18559, 18559, 18566, 18559, 18559, 18572, 18588, 18598},
+  {18611, 18611, 18611, 18620, 18611, 18611, 18629, 18645, 18655},
+  {18668, 18668, 18675, 18682, 18668, 18668, 18688, 18698, 18708},
+  {18721, 18721, 18721, 18721, 18721, 18721, 18729, 18742, 18755},
+  {18771, 18771, 18780, 18789, 18771, 18771, 18795, 18805, 18812},
+  {18828, 18828, 18836, 18845, 18828, 18828, 18853, 18863, 18873},
+  {18889, 18889, 18898, 18908, 18889, 18889, 18918, 18925, 18935},
+  {18951, 18951, 18959, 18967, 18951, 18951, 18975, 18985, 18992},
+  {19008, 19008, 19017, 19026, 19008, 19008, 19035, 19045, 19055},
+  {19071, 19071, 19080, 19089, 19071, 19071, 19096, 19106, 19113},
+  {19126, 19126, 19135, 19146, 19126, 19126, 19157, 19170, 19180},
+  {19193, 19193, 19203, 19213, 19193, 19193, 19223, 19236, 19249},
+  {19265, 19265, 19272, 19280, 19265, 19265, 19289, 19299, 19309},
+  {19322, 19322, 19330, 19338, 19322, 19322, 19349, 19362, 19375},
+  {19391, 19391, 19398, 19404, 19391, 19391, 19411, 19424, 19431},
+  {19444, 19444, 19452, 19460, 19444, 19444, 19467, 19480, 19490},
+  {19506, 19506, 19506, 19506, 19506, 19506, 19514, 19527, 19540},
+  {19553, 19553, 19553, 19553, 19553, 19553, 19561, 19574, 19584},
+  {19600, 19600, 19607, 19614, 19600, 19600, 19623, 19633, 19643},
+  {19656, 19656, 19664, 19656, 19656, 19656, 19675, 19685, 19695},
+  {19711, 19711, 19720, 19729, 19711, 19711, 19736, 19749, 19759},
+  {19772, 19772, 19772, 19772, 19772, 19772, 19780, 19790, 19800},
+  {19816, 19816, 19824, 19816, 19816, 19816, 19835, 19848, 19861},
+  {19877, 19877, 19885, 19877, 19877, 19877, 19894, 19907, 19917},
+  {19933, 19933, 19941, 19951, 19933, 19933, 19962, 19972, 19982},
+  {19995, 19995, 20004, 20015, 19995, 19995, 20025, 20038, 20048},
+  {20064, 20064, 20064, 20064, 20064, 20064, 20072, 20082, 20098},
+  {20114, 20114, 20123, 20129, 20114, 20114, 20140, 20150, 20157},
+  {20170, 20170, 20170, 20170, 20170, 20170, 20176, 20189, 20196},
+  {20209, 20209, 20216, 20225, 20209, 20209, 20230, 20240, 20247},
+  {20260, 20260, 20268, 20278, 20260, 20260, 20288, 20298, 20308},
+  {20324, 20324, 20331, 20340, 20324, 20324, 20350, 20360, 20373},
+  {20389, 20389, 20396, 20403, 20389, 20389, 20411, 20421, 20434},
+  {20450, 20450, 20457, 20466, 20450, 20450, 20474, 20484, 20494},
+  {20510, 20510, 20518, 20527, 20510, 20510, 20536, 20549, 20562},
+  {20578, 20578, 20587, 20597, 20578, 20578, 20603, 20613, 20623},
+  {20636, 20636, 20644, 20652, 20636, 20636, 20661, 20671, 20681},
+  {20697, 20697, 20706, 20715, 20697, 20697, 20726, 20736, 20749},
+  {20765, 20765, 20765, 20765, 20765, 20765, 20775, 20788, 20798},
+  {20814, 20814, 20822, 20830, 20814, 20814, 20840, 20850, 20863},
+  {20876, 20876, 20882, 20888, 20876, 20876, 20897, 20907, 20917},
+  {20930, 20930, 20938, 20948, 20930, 20930, 20957, 20967, 20974},
+  {20987, 20987, 20997, 21005, 20987, 20987, 21016, 21026, 21036},
+  {21052, 21052, 21059, 21066, 21052, 21052, 21073, 21083, 21090},
+  {21103, 21103, 21110, 21103, 21103, 21103, 21118, 21128, 21138},
+  {21151, 21151, 21161, 21151, 21151, 21151, 21172, 21182, 21198},
+  {21214, 21214, 21214, 21214, 21214, 21214, 21223, 21236, 21246},
+  {21262, 21262, 21262, 21262, 21262, 21262, 21269, 21282, 21298},
+  {21314, 21314, 21314, 21314, 21314, 21314, 21324, 21340, 21353},
+  {21369, 21369, 21369, 21369, 21369, 21369, 21376, 21389, 21402},
+  {21418, 21418, 21418, 21418, 21418, 21418, 21425, 21438, 21451},
+  {21467, 21467, 21467, 21467, 21467, 21467, 21474, 21484, 21497},
+  {21513, 21513, 21513, 21513, 21513, 21513, 21521, 21531, 21541},
+  {21557, 21557, 21557, 21557, 21557, 21557, 21566, 21576, 21586},
+  {21602, 21602, 21602, 21602, 21602, 21602, 21610, 21620, 21630},
+  {21643, 21643, 21643, 21643, 21643, 21643, 21650, 21666, 21679},
+  {21695, 21695, 21703, 21714, 21695, 21695, 21722, 21732, 21742},
+  {21755, 21755, 21762, 21770, 21755, 21755, 21781, 21791, 21804},
+  {21820, 21820, 21820, 21829, 21820, 21820, 21840, 21850, 21863},
+  {21879, 21879, 21888, 21899, 21879, 21879, 21907, 21920, 21933},
+  {21946, 21946, 21955, 21966, 21946, 21946, 21974, 21984, 21997},
+  {22013, 22013, 22023, 22033, 22013, 22013, 22042, 22052, 22062},
+  {22078, 22078, 22085, 22093, 22078, 22078, 22100, 22110, 22120},
+  {22136, 22136, 22145, 22155, 22136, 22136, 22163, 22173, 22183},
+  {22199, 22199, 22208, 22219, 22199, 22199, 22228, 22241, 22254},
+  {22270, 22270, 22277, 22286, 22270, 22270, 22296, 22306, 22316},
+  {22329, 22329, 22338, 22329, 22329, 22329, 22348, 22358, 22371},
+  {22387, 22387, 22397, 22387, 22387, 22387, 22409, 22419, 22432},
+  {22448, 22448, 22455, 22464, 22448, 22448, 22471, 22481, 22491},
+  {22501, 22501, 22509, 22518, 22501, 22501, 22526, 22536, 22546},
+  {22559, 22559, 22569, 22577, 22559, 22559, 22586, 22596, 22609},
+  {22625, 22625, 22636, 22646, 22625, 22625, 22655, 22665, 22678},
+  {22694, 22694, 22700, 22705, 22694, 22694, 22713, 22723, 22733},
+  {22746, 22746, 22746, 22746, 22746, 22746, 22752, 22762, 22772},
+  {22785, 22785, 22785, 22792, 22785, 22785, 22799, 22809, 22819},
+  {22835, 22835, 22841, 22851, 22835, 22835, 22858, 22868, 22878},
+  {22891, 22891, 22891, 22891, 22891, 22891, 22900, 22913, 22929},
+  {22945, 22945, 22954, 22963, 22945, 22945, 22972, 22982, 22995},
+  {23011, 23011, 23021, 23029, 23011, 23011, 23038, 23048, 23058},
+  {23074, 23074, 23083, 23093, 23074, 23074, 23104, 23114, 23127},
+  {23143, 23143, 23143, 23153, 23143, 23143, 23163, 23173, 23186},
+  {23202, 23202, 23208, 23202, 23202, 23202, 23216, 23226, 23239},
+  {23255, 23255, 23264, 23275, 23255, 23255, 23285, 23298, 23311},
+  {23327, 23327, 23334, 23343, 23327, 23327, 23352, 23362, 23372},
+  {23388, 23388, 23395, 23404, 23388, 23388, 23413, 23423, 23436},
+  {23452, 23452, 23462, 23471, 23452, 23452, 23481, 23491, 23498},
+  {23514, 23514, 23514, 23514, 23514, 23514, 23524, 23537, 23550},
+  {23563, 23563, 23570, 23583, 23563, 23563, 23591, 23601, 23611},
+  {23624, 23624, 23633, 23645, 23624, 23624, 23653, 23663, 23673},
+  {23689, 23689, 23697, 23705, 23689, 23689, 23712, 23722, 23732},
+  {23748, 23748, 23756, 23765, 23748, 23748, 23772, 23782, 23792},
+  {23805, 23805, 23813, 23821, 23805, 23805, 23832, 23845, 23855},
+  {23871, 23871, 23881, 23871, 23871, 23871, 23890, 23900, 23913},
+  {23929, 23929, 23937, 23948, 23929, 23929, 23959, 23972, 23985},
+  {24001, 24001, 24010, 24019, 24001, 24001, 24028, 24038, 24051},
+  {24064, 24064, 24073, 24082, 24064, 24064, 24093, 24103, 24119},
+  {24135, 24135, 24143, 24154, 24135, 24135, 24163, 24173, 24183},
+  {24196, 24196, 24204, 24212, 24196, 24196, 24221, 24231, 24241},
+  {24257, 24257, 24267, 24277, 24257, 24257, 24288, 24298, 24311},
+  {24327, 24327, 24337, 24345, 24327, 24327, 24354, 24367, 24380},
+  {24396, 24396, 24404, 24412, 24396, 24396, 24421, 24431, 24441},
+  {24457, 24457, 24465, 24475, 24457, 24457, 24486, 24496, 24506},
+  {24522, 24522, 24532, 24541, 24522, 24522, 24551, 24561, 24571},
+  {24587, 24587, 24594, 24605, 24587, 24587, 24615, 24625, 24635},
+  {24651, 24651, 24660, 24651, 24651, 24651, 24670, 24683, 24696},
+  {24712, 24712, 24720, 24732, 24712, 24712, 24740, 24750, 24760},
+  {24776, 24776, 24785, 24776, 24776, 24776, 24797, 24807, 24817},
+  {24833, 24833, 24840, 24848, 24833, 24833, 24854, 24864, 24874},
+  {24887, 24887, 24887, 24896, 24887, 24887, 24906, 24916, 24926},
+  {24936, 24936, 24944, 24952, 24936, 24936, 24961, 24971, 24978},
+  {24991, 24991, 24998, 25005, 24991, 24991, 25015, 25025, 25035},
+  {25048, 25048, 25048, 25058, 25048, 25048, 25066, 25076, 25086},
+  {25099, 25099, 25105, 25113, 25099, 25099, 25122, 25132, 25145},
+  {25158, 25158, 25165, 25174, 25158, 25158, 25183, 25196, 25209},
+  {25222, 25222, 25231, 25242, 25222, 25222, 25251, 25264, 25280},
+  {25296, 25296, 25305, 25314, 25296, 25296, 25323, 25336, 25346},
+  {25356, 25356, 25356, 25356, 25356, 25356, 25362, 25372, 25382},
+  {25392, 25392, 25392, 25392, 25392, 25392, 25400, 25413, 25426},
+  {25439, 25439, 25439, 25439, 25439, 25439, 25450, 25460, 25476},
+  {25492, 25492, 25502, 25513, 25492, 25492, 25524, 25534, 25544},
+  {25560, 25560, 25568, 25575, 25560, 25560, 25585, 25595, 25605},
+  {25618, 25618, 25626, 25635, 25618, 25618, 25645, 25655, 25668},
+  {25684, 25684, 25693, 25703, 25684, 25684, 25713, 25723, 25736},
+  {25752, 25752, 25762, 25769, 25752, 25752, 25778, 25788, 25798},
+  {25814, 25814, 25824, 25833, 25814, 25814, 25844, 25854, 25867},
+  {25883, 25883, 25891, 25883, 25883, 25883, 25899, 25909, 25919},
+  {25935, 25935, 25944, 25935, 25935, 25935, 25954, 25964, 25980},
+  {25996, 25996, 26004, 26014, 25996, 25996, 26023, 26036, 26046},
+  {26059, 26059, 26066, 26073, 26059, 26059, 26084, 26094, 26104},
+  {26120, 26120, 26130, 26140, 26120, 26120, 26150, 26160, 26170},
+  {26186, 26186, 26194, 26202, 26186, 26186, 26211, 26221, 26234},
+  {26250, 26250, 26260, 26250, 26250, 26250, 26271, 26284, 26297},
+  {26313, 26313, 26324, 26335, 26313, 26313, 26346, 26356, 26369},
+  {26385, 26385, 26395, 26405, 26385, 26385, 26415, 26428, 26444},
+  {26460, 26460, 26470, 26480, 26460, 26460, 26490, 26500, 26513},
+  {26529, 26529, 26540, 26550, 26529, 26529, 26560, 26573, 26586},
+  {26602, 26602, 26612, 26620, 26602, 26602, 26629, 26642, 26655},
+  {26671, 26671, 26671, 26671, 26671, 26671, 26680, 26693, 26706},
+  {26722, 26722, 26722, 26722, 26722, 26722, 26730, 26743, 26756},
+  {26772, 26772, 26780, 26789, 26772, 26772, 26799, 26809, 26819},
+  {26835, 26835, 26843, 26851, 26835, 26835, 26860, 26870, 26886},
+  {26902, 26902, 26910, 26918, 26902, 26902, 26926, 26936, 26949},
+  {26965, 26965, 26975, 26985, 26965, 26965, 26993, 27003, 27016},
+  {27029, 27029, 27029, 27029, 27029, 27029, 27039, 27055, 27066},
+  {27082, 27082, 27090, 27098, 27082, 27082, 27108, 27121, 27134},
+  {27150, 27150, 27160, 27170, 27150, 27150, 27180, 27193, 27206},
+  {27222, 27222, 27231, 27241, 27222, 27222, 27252, 27265, 27281},
+  {27297, 27297, 27306, 27315, 27297, 27297, 27325, 27335, 27345},
+  {27361, 27361, 27367, 27361, 27361, 27361, 27375, 27385, 27395},
+  {27405, 27405, 27410, 27419, 27405, 27405, 27425, 27435, 27445},
+  {27458, 27458, 27466, 27477, 27458, 27458, 27485, 27498, 27511},
+  {27527, 27527, 27533, 27543, 27527, 27527, 27550, 27563, 27573},
+  {27586, 27586, 27586, 27586, 27586, 27586, 27593, 27606, 27619},
+  {27635, 27635, 27635, 27635, 27635, 27635, 27642, 27655, 27665},
+  {27678, 27678, 27678, 27678, 27678, 27678, 27686, 27699, 27709},
+  {27725, 27725, 27725, 27725, 27725, 27725, 27735, 27751, 27767},
+  {27783, 27783, 27783, 27783, 27783, 27783, 27792, 27805, 27818},
+  {27834, 27834, 27834, 27834, 27834, 27834, 27844, 27860, 27876},
+  {27892, 27892, 27892, 27892, 27892, 27892, 27899, 27909, 27919},
+  {27932, 27932, 27932, 27932, 27932, 27932, 27940, 27950, 27960},
+  {27973, 27973, 27973, 27973, 27973, 27973, 27981, 27994, 28007},
+  {28023, 28023, 28023, 28023, 28023, 28023, 28031, 28038, 28048},
+  {28061, 28061, 28061, 28061, 28061, 28061, 28068, 28081, 28097},
+  {28113, 28113, 28113, 28113, 28113, 28113, 28121, 28134, 28147},
+  {28163, 28163, 28169, 28181, 28163, 28163, 28190, 28200, 28213},
+  {28229, 28229, 28237, 28245, 28229, 28229, 28253, 28263, 28270},
+  {28286, 28286, 28296, 28305, 28286, 28286, 28316, 28326, 28336},
+  {28352, 28352, 28358, 28366, 28352, 28352, 28373, 28383, 28393},
+  {28403, 28403, 28411, 28421, 28403, 28403, 28430, 28440, 28450},
+  {28466, 28466, 28473, 28483, 28466, 28466, 28493, 28503, 28513},
+  {28529, 28529, 28538, 28549, 28529, 28529, 28556, 28566, 28576},
+  {28592, 28592, 28599, 28610, 28592, 28592, 28621, 28631, 28644},
+  {28660, 28660, 28669, 28678, 28660, 28660, 28686, 28696, 28706},
+  {28722, 28722, 28729, 28738, 28722, 28722, 28747, 28757, 28767},
+  {28780, 28780, 28788, 28796, 28780, 28780, 28805, 28815, 28825},
+  {28841, 28841, 28850, 28859, 28841, 28841, 28868, 28878, 28888},
+  {28904, 28904, 28912, 28921, 28904, 28904, 28931, 28941, 28954},
+  {28970, 28970, 28980, 28990, 28970, 28970, 28999, 29009, 29019},
+  {29035, 29035, 29044, 29054, 29035, 29035, 29062, 29072, 29082},
+  {29098, 29098, 29106, 29117, 29098, 29098, 29127, 29134, 29150},
+  {29166, 29166, 29174, 29185, 29166, 29166, 29193, 29203, 29213},
+  {29226, 29226, 29235, 29246, 29226, 29226, 29256, 29266, 29276},
+  {29292, 29292, 29300, 29309, 29292, 29292, 29318, 29328, 29338},
+  {29351, 29351, 29360, 29370, 29351, 29351, 29381, 29391, 29401},
+  {29417, 29417, 29425, 29434, 29417, 29417, 29442, 29452, 29462},
+  {29475, 29475, 29484, 29494, 29475, 29475, 29504, 29514, 29524},
+  {29540, 29540, 29540, 29546, 29540, 29540, 29554, 29564, 29571},
+  {29581, 29581, 29590, 29598, 29581, 29581, 29608, 29618, 29628},
+  {29644, 29644, 29651, 29662, 29644, 29644, 29673, 29683, 29693},
+  {29706, 29706, 29716, 29726, 29706, 29706, 29735, 29745, 29755},
+  {29771, 29771, 29780, 29791, 29771, 29771, 29800, 29813, 29826},
+  {29842, 29842, 29850, 29860, 29842, 29842, 29868, 29878, 29888},
+  {29898, 29898, 29908, 29917, 29898, 29898, 29925, 29938, 29954},
+  {29970, 29970, 29981, 29991, 29970, 29970, 30000, 30010, 30017},
+  {30030, 30030, 30038, 30048, 30030, 30030, 30059, 30069, 30079},
+  {30092, 30092, 30101, 30111, 30092, 30092, 30122, 30132, 30148},
+  {30164, 30164, 30171, 30182, 30164, 30164, 30191, 30204, 30217},
+  {30230, 30230, 30238, 30248, 30230, 30230, 30257, 30267, 30277},
+  {30293, 30293, 30301, 30311, 30293, 30293, 30320, 30333, 30343},
+  {30359, 30359, 30369, 30379, 30359, 30359, 30388, 30401, 30411},
+  {30427, 30427, 30434, 30446, 30427, 30427, 30454, 30470, 30480},
+  {30493, 30493, 30501, 30511, 30493, 30493, 30522, 30535, 30545},
+  {30561, 30561, 30569, 30579, 30561, 30561, 30588, 30601, 30611},
+  {30627, 30627, 30638, 30648, 30627, 30627, 30659, 30672, 30682},
+  {30698, 30698, 30706, 30715, 30698, 30698, 30726, 30736, 30746},
+  {30759, 30759, 30769, 30779, 30759, 30759, 30787, 30797, 30807},
+  {30820, 30820, 30831, 30842, 30820, 30820, 30852, 30862, 30872},
+  {30888, 30888, 30894, 30903, 30888, 30888, 30912, 30922, 30932},
+  {30942, 30942, 30947, 30957, 30942, 30942, 30967, 30977, 30987},
+  {30997, 30997, 31006, 31017, 30997, 30997, 31027, 31037, 31047},
+  {31060, 31060, 31069, 31080, 31060, 31060, 31088, 31098, 31108},
+  {31121, 31121, 31130, 31140, 31121, 31121, 31149, 31159, 31169},
+  {31185, 31185, 31194, 31204, 31185, 31185, 31212, 31225, 31235},
+  {31245, 31245, 31256, 31266, 31245, 31245, 31273, 31283, 31290},
+  {31303, 31303, 31313, 31323, 31303, 31303, 31334, 31344, 31354},
+  {31370, 31370, 31379, 31389, 31370, 31370, 31398, 31408, 31418},
+  {31431, 31431, 31442, 31453, 31431, 31431, 31459, 31469, 31476},
+  {31492, 31492, 31500, 31511, 31492, 31492, 31520, 31536, 31546},
+  {31559, 31559, 31569, 31579, 31559, 31559, 31589, 31602, 31615},
+  {31631, 31631, 31640, 31650, 31631, 31631, 31660, 31673, 31686},
+  {31699, 31699, 31707, 31718, 31699, 31699, 31726, 31736, 31746},
+  {31759, 31759, 31768, 31776, 31759, 31759, 31786, 31796, 31806},
+  {31819, 31819, 31830, 31841, 31819, 31819, 31851, 31861, 31874},
+  {31890, 31890, 31899, 31910, 31890, 31890, 31919, 31935, 31945},
+  {31961, 31961, 31972, 31982, 31961, 31961, 31993, 32006, 32019},
+  {32035, 32035, 32044, 32054, 32035, 32035, 32064, 32080, 32093},
+  {32109, 32109, 32117, 32128, 32109, 32109, 32138, 32148, 32158},
+  {32174, 32174, 32182, 32193, 32174, 32174, 32204, 32217, 32230},
+  {32246, 32246, 32254, 32265, 32246, 32246, 32274, 32287, 32297},
+  {32310, 32310, 32318, 32327, 32310, 32310, 32334, 32347, 32360},
+  {32376, 32376, 32385, 32395, 32376, 32376, 32405, 32415, 32425},
+  {32441, 32441, 32448, 32456, 32441, 32441, 32465, 32478, 32491},
+  {32504, 32504, 32515, 32526, 32504, 32504, 32536, 32546, 32559},
+  {32575, 32575, 32584, 32594, 32575, 32575, 32605, 32618, 32631},
+  {32647, 32647, 32658, 32669, 32647, 32647, 32678, 32691, 32701},
+  {32717, 32717, 32724, 32734, 32717, 32717, 32744, 32757, 32764},
+  {32777, 32777, 32786, 32799, 32777, 32777, 32810, 32823, 32836},
+  {32852, 32852, 32861, 32871, 32852, 32852, 32882, 32892, 32902},
+  {32918, 32918, 32927, 32935, 32918, 32918, 32945, 32955, 32968},
+  {32984, 32984, 32984, 32984, 32984, 32984, 32990, 33000, 33010},
+  {33020, 33020, 33020, 33020, 33020, 33020, 33028, 33041, 33054},
+  {33070, 33070, 33079, 33090, 33070, 33070, 33101, 33114, 33124},
+  {33140, 33140, 33149, 33159, 33140, 33140, 33170, 33183, 33196},
+  {33212, 33212, 33220, 33230, 33212, 33212, 33241, 33254, 33264},
+  {33274, 33274, 33284, 33296, 33274, 33274, 33307, 33320, 33333},
+  {33346, 33346, 33357, 33368, 33346, 33346, 33379, 33392, 33408},
+  {33424, 33424, 33432, 33441, 33424, 33424, 33450, 33466, 33476},
+  {33489, 33489, 33497, 33504, 33489, 33489, 33512, 33528, 33535},
+  {33548, 33548, 33558, 33566, 33548, 33548, 33575, 33591, 33604},
+  {33620, 33620, 33629, 33639, 33620, 33620, 33650, 33660, 33673},
+  {33689, 33689, 33696, 33708, 33689, 33689, 33718, 33728, 33738},
+  {33751, 33751, 33761, 33771, 33751, 33751, 33780, 33790, 33803},
+  {33819, 33819, 33829, 33837, 33819, 33819, 33848, 33858, 33871},
+  {33887, 33887, 33897, 33908, 33887, 33887, 33918, 33934, 33947},
+  {33963, 33963, 33972, 33982, 33963, 33963, 33991, 34001, 34011},
+  {34024, 34024, 34033, 34041, 34024, 34024, 34052, 34062, 34075},
+  {34091, 34091, 34091, 34091, 34091, 34091, 34098, 34108, 34118},
+  {34131, 34131, 34142, 34151, 34131, 34131, 34159, 34169, 34179},
+  {34192, 34192, 34203, 34214, 34192, 34192, 34225, 34238, 34251},
+  {34267, 34267, 34275, 34286, 34267, 34267, 34297, 34310, 34323},
+  {34339, 34339, 34349, 34356, 34339, 34339, 34365, 34378, 34388},
+  {34404, 34404, 34413, 34421, 34404, 34404, 34429, 34439, 34449},
+  {34462, 34462, 34472, 34479, 34462, 34462, 34490, 34500, 34510},
+  {34526, 34526, 34536, 34544, 34526, 34526, 34553, 34566, 34576},
+  {34592, 34592, 34599, 34608, 34592, 34592, 34617, 34627, 34637},
+  {34650, 34650, 34661, 34670, 34650, 34650, 34678, 34688, 34698},
+  {34714, 34714, 34724, 34732, 34714, 34714, 34741, 34754, 34764},
+  {34780, 34780, 34791, 34799, 34780, 34780, 34809, 34822, 34832},
+  {34848, 34848, 34854, 34858, 34848, 34848, 34864, 34874, 34884},
+  {34894, 34894, 34900, 34905, 34894, 34894, 34913, 34923, 34936},
+  {34949, 34949, 34959, 34969, 34949, 34949, 34980, 34990, 35006},
+  {35022, 35022, 35029, 35038, 35022, 35022, 35049, 35062, 35072},
+  {35088, 35088, 35098, 35109, 35088, 35088, 35119, 35129, 35139},
+  {35155, 35155, 35166, 35177, 35155, 35155, 35188, 35204, 35217},
+  {35233, 35233, 35240, 35247, 35233, 35233, 35257, 35267, 35277},
+  {35290, 35290, 35299, 35307, 35290, 35290, 35315, 35325, 35332},
+  {35345, 35345, 35353, 35363, 35345, 35345, 35371, 35381, 35391},
+  {35404, 35404, 35412, 35424, 35404, 35404, 35435, 35448, 35458},
+  {35474, 35474, 35485, 35495, 35474, 35474, 35504, 35520, 35530},
+  {35546, 35546, 35551, 35562, 35546, 35546, 35568, 35575, 35585},
+  {35595, 35595, 35603, 35613, 35595, 35595, 35621, 35631, 35641},
+  {35654, 35654, 35662, 35673, 35654, 35654, 35679, 35692, 35708},
+  {35724, 35724, 35732, 35742, 35724, 35724, 35751, 35761, 35771},
+  {35787, 35787, 35795, 35806, 35787, 35787, 35814, 35824, 35834},
+  {35850, 35850, 35860, 35868, 35850, 35850, 35879, 35892, 35905},
+  {35921, 35921, 35929, 35940, 35921, 35921, 35951, 35961, 35971},
+  {35987, 35987, 35996, 36006, 35987, 35987, 36015, 36025, 36038},
+  {36054, 36054, 36063, 36071, 36054, 36054, 36082, 36092, 36099},
+  {36112, 36112, 36120, 36131, 36112, 36112, 36138, 36148, 36158},
+  {36174, 36174, 36183, 36194, 36174, 36174, 36202, 36212, 36222},
+  {36238, 36238, 36248, 36259, 36238, 36238, 36269, 36279, 36289},
+  {36305, 36305, 36312, 36322, 36305, 36305, 36329, 36342, 36352},
+  {36365, 36365, 36372, 36383, 36365, 36365, 36393, 36406, 36416},
+  {36429, 36429, 36438, 36447, 36429, 36429, 36458, 36471, 36481},
+  {36494, 36494, 36502, 36512, 36494, 36494, 36521, 36534, 36544},
+  {36560, 36560, 36571, 36578, 36560, 36560, 36587, 36603, 36613},
+  {36629, 36629, 36637, 36647, 36629, 36629, 36658, 36671, 36684},
+  {36697, 36697, 36706, 36717, 36697, 36697, 36727, 36740, 36747},
+  {36763, 36763, 36771, 36781, 36763, 36763, 36789, 36802, 36812},
+  {36828, 36828, 36838, 36849, 36828, 36828, 36860, 36870, 36883},
+  {36899, 36899, 36907, 36918, 36899, 36899, 36929, 36939, 36949},
+  {36965, 36965, 36972, 36980, 36965, 36965, 36990, 36997, 37010},
+  {37026, 37026, 37032, 37040, 37026, 37026, 37047, 37057, 37067},
+  {37077, 37077, 37086, 37093, 37077, 37077, 37101, 37114, 37124},
+  {37137, 37137, 37147, 37158, 37137, 37137, 37169, 37182, 37195},
+  {37211, 37211, 37220, 37230, 37211, 37211, 37238, 37248, 37261},
+  {37274, 37274, 37284, 37290, 37274, 37274, 37297, 37307, 37320},
+  {37336, 37336, 37345, 37355, 37336, 37336, 37364, 37377, 37390},
+  {37406, 37406, 37416, 37416, 37406, 37406, 37426, 37439, 37452},
+  {37468, 37468, 37477, 37477, 37468, 37468, 37486, 37499, 37512},
+  {37528, 37528, 37537, 37545, 37528, 37528, 37552, 37562, 37575},
+  {37591, 37591, 37601, 37610, 37591, 37591, 37619, 37629, 37642},
+  {37658, 37658, 37658, 37658, 37658, 37658, 37667, 37680, 37693},
+  {37706, 37706, 37706, 37706, 37706, 37706, 37713, 37726, 37739},
+  {37752, 37752, 37761, 37774, 37752, 37752, 37784, 37794, 37807},
+  {37823, 37823, 37823, 37823, 37823, 37823, 37830, 37840, 37850},
+  {37863, 37863, 37863, 37863, 37863, 37863, 37870, 37883, 37896},
+  {37912, 37912, 37912, 37912, 37912, 37912, 37921, 37934, 37947},
+  {37963, 37963, 37963, 37963, 37963, 37963, 37972, 37988, 38004},
+  {38020, 38020, 38028, 38037, 38020, 38020, 38045, 38055, 38068},
+  {38084, 38084, 38094, 38106, 38084, 38084, 38118, 38131, 38144},
+  {38160, 38160, 38171, 38184, 38160, 38160, 38193, 38206, 38219},
+  {38235, 38235, 38244, 38252, 38235, 38235, 38257, 38267, 38277},
+  {38290, 38290, 38298, 38306, 38290, 38290, 38313, 38326, 38336},
+  {38352, 38352, 38360, 38369, 38352, 38352, 38378, 38391, 38401},
+  {38420, 38420, 38428, 38438, 38420, 38420, 38444, 38457, 38470},
+  {38483, 38483, 38493, 38504, 38483, 38483, 38513, 38523, 38536},
+  {38552, 38552, 38561, 38571, 38552, 38552, 38580, 38593, 38606},
+  {38622, 38622, 38631, 38640, 38622, 38622, 38648, 38658, 38668},
+  {38681, 38681, 38691, 38703, 38681, 38681, 38711, 38721, 38731},
+  {38744, 38744, 38755, 38766, 38744, 38744, 38774, 38784, 38797},
+  {38810, 38810, 38822, 38833, 38810, 38810, 38843, 38853, 38866},
+  {38882, 38882, 38893, 38904, 38882, 38882, 38910, 38920, 38933},
+  {38952, 38952, 38963, 38976, 38952, 38952, 38983, 38993, 39006},
+  {39022, 39022, 39029, 39041, 39022, 39022, 39050, 39060, 39073},
+  {39089, 39089, 39098, 39089, 39089, 39089, 39109, 39119, 39129},
+  {39142, 39142, 39149, 39161, 39142, 39142, 39168, 39178, 39188},
+  {39198, 39198, 39205, 39216, 39198, 39198, 39224, 39234, 39247},
+  {39263, 39263, 39263, 39263, 39263, 39263, 39273, 39283, 39296},
+  {39309, 39309, 39309, 39309, 39309, 39309, 39317, 39327, 39340},
+  {39356, 39356, 39356, 39356, 39356, 39356, 39364, 39377, 39390},
+  {39409, 39409, 39416, 39428, 39409, 39409, 39437, 39450, 39460},
+  {39476, 39476, 39483, 39492, 39476, 39476, 39501, 39514, 39524},
+  {39540, 39540, 39548, 39562, 39540, 39540, 39570, 39583, 39590},
+  {39606, 39606, 39614, 39625, 39606, 39606, 39634, 39647, 39657},
+  {39670, 39670, 39678, 39688, 39670, 39670, 39698, 39711, 39724},
+  {39740, 39740, 39747, 39757, 39740, 39740, 39763, 39770, 39780},
+  {39796, 39796, 39805, 39815, 39796, 39796, 39824, 39837, 39850},
+  {39869, 39869, 39877, 39887, 39869, 39869, 39897, 39907, 39917},
+  {39930, 39930, 39939, 39949, 39930, 39930, 39957, 39967, 39977},
+  {39993, 39993, 40003, 40011, 39993, 39993, 40021, 40034, 40047},
+  {40063, 40063, 40072, 40081, 40063, 40063, 40087, 40097, 40104},
+  {40120, 40120, 40131, 40140, 40120, 40120, 40151, 40161, 40177},
+  {40193, 40193, 40201, 40211, 40193, 40193, 40223, 40236, 40249},
+  {40265, 40265, 40274, 40286, 40265, 40265, 40296, 40306, 40316},
+  {40332, 40332, 40338, 40347, 40332, 40332, 40355, 40365, 40378},
+  {40394, 40394, 40402, 40413, 40394, 40394, 40424, 40434, 40450},
+  {40466, 40466, 40474, 40483, 40466, 40466, 40491, 40501, 40514},
+  {40527, 40527, 40538, 40549, 40527, 40527, 40560, 40573, 40589},
+  {40605, 40605, 40612, 40621, 40605, 40605, 40628, 40638, 40648},
+  {40661, 40661, 40670, 40680, 40661, 40661, 40688, 40698, 40708},
+  {40724, 40724, 40734, 40745, 40724, 40724, 40755, 40768, 40778},
+  {40794, 40794, 40804, 40813, 40794, 40794, 40820, 40833, 40846},
+  {40862, 40862, 40873, 40882, 40862, 40862, 40889, 40899, 40915},
+  {40931, 40931, 40941, 40949, 40931, 40931, 40957, 40970, 40989},
+  {41005, 41005, 41012, 41023, 41005, 41005, 41032, 41045, 41058},
+  {41071, 41071, 41081, 41091, 41071, 41071, 41102, 41112, 41125},
+  {41141, 41141, 41148, 41156, 41141, 41141, 41164, 41174, 41187},
+  {41200, 41200, 41208, 41217, 41200, 41200, 41226, 41239, 41255},
+  {41271, 41271, 41279, 41288, 41271, 41271, 41298, 41311, 41321},
+  {41337, 41337, 41346, 41358, 41337, 41337, 41368, 41381, 41391},
+  {41407, 41407, 41407, 41407, 41407, 41407, 41415, 41425, 41435},
+  {41448, 41448, 41456, 41465, 41448, 41448, 41472, 41482, 41492},
+  {41505, 41505, 41511, 41521, 41505, 41505, 41529, 41539, 41552},
+  {41562, 41562, 41570, 41580, 41562, 41562, 41590, 41600, 41613},
+  {41626, 41626, 41633, 41644, 41626, 41626, 41653, 41663, 41676},
+  {41692, 41692, 41699, 41710, 41692, 41692, 41718, 41728, 41738},
+  {41754, 41754, 41763, 41775, 41754, 41754, 41784, 41794, 41804},
+  {41817, 41817, 41827, 41840, 41817, 41817, 41849, 41859, 41869},
+  {41885, 41885, 41895, 41906, 41885, 41885, 41913, 41923, 41933},
+  {41949, 41949, 41959, 41972, 41949, 41949, 41982, 41995, 42005},
+  {42021, 42021, 42030, 42040, 42021, 42021, 42047, 42054, 42064},
+  {42080, 42080, 42088, 42099, 42080, 42080, 42108, 42118, 42134},
+  {42150, 42150, 42157, 42169, 42150, 42150, 42175, 42182, 42189},
+  {42205, 42205, 42213, 42223, 42205, 42205, 42231, 42241, 42248},
+  {42264, 42264, 42264, 42264, 42264, 42264, 42272, 42288, 42304},
+  {42320, 42320, 42320, 42320, 42320, 42320, 42328, 42344, 42357},
+  {42373, 42373, 42373, 42373, 42373, 42373, 42381, 42394, 42407},
+  {42420, 42420, 42420, 42420, 42420, 42420, 42428, 42438, 42448},
+  {42467, 42467, 42467, 42467, 42467, 42467, 42473, 42480, 42487},
+  {42497, 42497, 42497, 42497, 42497, 42497, 42507, 42523, 42536},
+  {42555, 42555, 42562, 42572, 42555, 42555, 42577, 42587, 42600},
+  {42613, 42613, 42621, 42631, 42613, 42613, 42642, 42652, 42668},
+  {42684, 42684, 42694, 42704, 42684, 42684, 42713, 42726, 42742},
+  {42761, 42761, 42768, 42777, 42761, 42761, 42785, 42795, 42805},
+  {42818, 42818, 42827, 42836, 42818, 42818, 42846, 42856, 42869},
+  {42885, 42885, 42896, 42908, 42885, 42885, 42915, 42931, 42941},
+  {42957, 42957, 42965, 42973, 42957, 42957, 42981, 42994, 43004},
+  {43017, 43017, 43025, 43035, 43017, 43017, 43044, 43057, 43067},
+  {43083, 43083, 43093, 43102, 43083, 43083, 43112, 43125, 43138},
+  {43154, 43154, 43162, 43172, 43154, 43154, 43180, 43190, 43203},
+  {43216, 43216, 43225, 43235, 43216, 43216, 43244, 43257, 43267},
+  {43283, 43283, 43293, 43302, 43283, 43283, 43310, 43323, 43336},
+  {43352, 43352, 43360, 43371, 43352, 43352, 43381, 43391, 43401},
+  {43417, 43417, 43426, 43435, 43417, 43417, 43448, 43461, 43474},
+  {43490, 43490, 43498, 43508, 43490, 43490, 43515, 43531, 43544},
+  {43560, 43560, 43570, 43581, 43560, 43560, 43587, 43597, 43610},
+  {43626, 43626, 43635, 43643, 43626, 43626, 43652, 43665, 43678},
+  {43694, 43694, 43705, 43716, 43694, 43694, 43724, 43734, 43747},
+  {43763, 43763, 43763, 43776, 43763, 43763, 43784, 43797, 43810},
+  {43826, 43826, 43835, 43845, 43826, 43826, 43855, 43865, 43875},
+  {43891, 43891, 43900, 43909, 43891, 43891, 43916, 43923, 43933},
+  {43946, 43946, 43955, 43966, 43946, 43946, 43975, 43988, 43998},
+  {44014, 44014, 44023, 44031, 44014, 44014, 44039, 44049, 44059},
+  {44072, 44072, 44081, 44090, 44072, 44072, 44100, 44113, 44126},
+  {44142, 44142, 44153, 44166, 44142, 44142, 44175, 44185, 44195},
+  {44205, 44205, 44214, 44226, 44205, 44205, 44236, 44246, 44259},
+  {44272, 44272, 44280, 44294, 44272, 44272, 44306, 44316, 44332},
+  {44348, 44348, 44356, 44365, 44348, 44348, 44373, 44383, 44396},
+  {44412, 44412, 44421, 44431, 44412, 44412, 44440, 44453, 44463},
+  {44479, 44479, 44488, 44488, 44479, 44479, 44495, 44502, 44512},
+  {44525, 44525, 44535, 44546, 44525, 44525, 44556, 44566, 44582},
+  {44601, 44601, 44610, 44619, 44601, 44601, 44627, 44637, 44647},
+  {44660, 44660, 44669, 44681, 44660, 44660, 44690, 44700, 44713},
+  {44729, 44729, 44738, 44746, 44729, 44729, 44755, 44765, 44775},
+  {44788, 44788, 44798, 44808, 44788, 44788, 44817, 44830, 44843},
+  {44859, 44859, 44868, 44875, 44859, 44859, 44882, 44895, 44905},
+  {44921, 44921, 44930, 44941, 44921, 44921, 44948, 44958, 44968},
+  {44987, 44987, 44995, 45006, 44987, 44987, 45014, 45024, 45034},
+  {45050, 45050, 45057, 45066, 45050, 45050, 45075, 45085, 45095},
+  {45111, 45111, 45121, 45130, 45111, 45111, 45139, 45149, 45159},
+  {45172, 45172, 45180, 45188, 45172, 45172, 45197, 45207, 45220},
+  {45236, 45236, 45245, 45254, 45236, 45236, 45261, 45274, 45284},
+  {45300, 45300, 45307, 45319, 45300, 45300, 45327, 45340, 45350},
+  {45366, 45366, 45375, 45385, 45366, 45366, 45397, 45407, 45420},
+  {45439, 45439, 45449, 45460, 45439, 45439, 45471, 45481, 45494},
+  {45513, 45513, 45520, 45529, 45513, 45513, 45539, 45549, 45559},
+  {45575, 45575, 45585, 45595, 45575, 45575, 45603, 45616, 45629},
+  {45648, 45648, 45658, 45667, 45648, 45648, 45676, 45686, 45696},
+  {45709, 45709, 45719, 45732, 45709, 45709, 45742, 45755, 45771},
+  {45787, 45787, 45797, 45809, 45787, 45787, 45814, 45824, 45834},
+  {45850, 45863, 45874, 45881, 45890, 45863, 45900, 45913, 45924},
+  {45943, 45943, 45952, 45963, 45943, 45943, 45972, 45985, 45995},
+  {46014, 46014, 46021, 46030, 46014, 46014, 46037, 46047, 46057},
+  {46067, 46067, 46074, 46082, 46067, 46067, 46090, 46103, 46113},
+  {46129, 46129, 46140, 46148, 46129, 46129, 46159, 46172, 46185},
+  {46201, 46201, 46201, 46201, 46201, 46201, 46212, 46228, 46244},
+  {46260, 46260, 46268, 46276, 46260, 46260, 46284, 46294, 46304},
+  {46320, 46320, 46328, 46340, 46320, 46320, 46349, 46365, 46375},
+  {46391, 46391, 46398, 46407, 46391, 46391, 46416, 46426, 46436},
+  {46452, 46452, 46461, 46472, 46452, 46452, 46479, 46492, 46502},
+  {46515, 46515, 46524, 46537, 46515, 46515, 46545, 46555, 46565},
+  {46578, 46578, 46587, 46595, 46578, 46578, 46603, 46613, 46626},
+  {46642, 46642, 46650, 46660, 46642, 46642, 46670, 46686, 46702},
+  {46721, 46721, 46731, 46740, 46721, 46721, 46750, 46766, 46782},
+  {46801, 46801, 46811, 46821, 46801, 46801, 46831, 46847, 46863},
+  {46882, 46882, 46892, 46901, 46882, 46882, 46911, 46927, 46943},
+  {46962, 46962, 46972, 46982, 46962, 46962, 46992, 47008, 47024},
+  {47043, 47043, 47043, 47043, 47043, 47043, 47050, 47063, 47076},
+  {47092, 47092, 47100, 47100, 47092, 47092, 47109, 47122, 47135},
+  {47151, 47151, 47151, 47151, 47151, 47151, 47160, 47176, 47189},
+  {47205, 47205, 47205, 47205, 47205, 47205, 47212, 47225, 47238},
+  {47254, 47254, 47263, 47272, 47254, 47254, 47278, 47291, 47301},
+  {47317, 47317, 47326, 47335, 47317, 47317, 47344, 47354, 47364},
+  {47383, 47383, 47393, 47404, 47383, 47383, 47414, 47427, 47440},
+  {47459, 47459, 47469, 47481, 47459, 47459, 47491, 47501, 47511},
+  {47530, 47530, 47541, 47553, 47530, 47530, 47561, 47574, 47587},
+  {47603, 47603, 47611, 47611, 47603, 47603, 47620, 47630, 47643},
+  {47659, 47659, 47668, 47680, 47659, 47659, 47692, 47705, 47715},
+  {47734, 47734, 47734, 47734, 47734, 47734, 47743, 47759, 47775},
+  {47791, 47791, 47791, 47791, 47791, 47791, 47800, 47813, 47826},
+  {47839, 47839, 47839, 47839, 47839, 47839, 47849, 47859, 47869},
+  {47888, 47888, 47896, 47904, 47888, 47888, 47912, 47922, 47932},
+  {47945, 47945, 47955, 47966, 47945, 47945, 47973, 47986, 47996},
+  {48012, 48012, 48022, 48030, 48012, 48012, 48039, 48049, 48062},
+  {48081, 48081, 48093, 48106, 48081, 48081, 48116, 48129, 48139},
+  {48155, 48155, 48155, 48155, 48155, 48155, 48163, 48176, 48189},
+  {48202, 48202, 48202, 48202, 48202, 48202, 48209, 48219, 48226},
+  {48239, 48239, 48239, 48239, 48239, 48239, 48248, 48261, 48271},
+  {48287, 48287, 48295, 48305, 48287, 48287, 48313, 48323, 48333},
+  {48346, 48346, 48355, 48365, 48346, 48346, 48374, 48384, 48394},
+  {48410, 48410, 48420, 48430, 48410, 48410, 48438, 48454, 48464},
+  {48483, 48483, 48493, 48502, 48483, 48483, 48509, 48519, 48529},
+  {48542, 48542, 48549, 48556, 48542, 48542, 48565, 48578, 48588},
+  {48604, 48604, 48614, 48622, 48604, 48604, 48630, 48643, 48656},
+  {48675, 48675, 48682, 48694, 48675, 48675, 48702, 48712, 48722},
+  {48735, 48735, 48744, 48753, 48735, 48735, 48763, 48773, 48786},
+  {48802, 48802, 48811, 48821, 48802, 48802, 48831, 48844, 48860},
+  {48879, 48879, 48887, 48899, 48879, 48879, 48906, 48919, 48929},
+  {48945, 48945, 48954, 48964, 48945, 48945, 48976, 48989, 49002},
+  {49018, 49018, 49027, 49037, 49018, 49018, 49044, 49054, 49064},
+  {49077, 49077, 49089, 49100, 49077, 49077, 49109, 49116, 49129},
+  {49145, 49145, 49157, 49168, 49145, 49145, 49176, 49186, 49199},
+  {49218, 49218, 49226, 49235, 49218, 49218, 49243, 49253, 49269},
+  {49285, 49285, 49293, 49305, 49285, 49285, 49313, 49323, 49336},
+  {49352, 49352, 49361, 49372, 49352, 49352, 49383, 49396, 49406},
+  {49419, 49419, 49426, 49435, 49419, 49419, 49445, 49455, 49465},
+  {49475, 49475, 49483, 49494, 49475, 49475, 49501, 49511, 49524},
+  {49543, 49543, 49554, 49566, 49543, 49543, 49574, 49584, 49594},
+  {49607, 49607, 49616, 49626, 49607, 49607, 49634, 49644, 49657},
+  {49673, 49673, 49680, 49690, 49673, 49673, 49696, 49706, 49713},
+  {49726, 49726, 49734, 49745, 49726, 49726, 49754, 49767, 49777},
+  {49796, 49796, 49804, 49815, 49796, 49796, 49824, 49834, 49847},
+  {49860, 49860, 49868, 49878, 49860, 49860, 49885, 49895, 49908},
+  {49924, 49924, 49931, 49941, 49924, 49924, 49947, 49957, 49967},
+  {49980, 49980, 49988, 49997, 49980, 49980, 50007, 50017, 50027},
+  {50043, 50043, 50052, 50059, 50043, 50043, 50068, 50078, 50085},
+  {50098, 50098, 50105, 50114, 50098, 50098, 50121, 50131, 50141},
+  {50157, 50157, 50167, 50179, 50157, 50157, 50190, 50200, 50210},
+  {50229, 50229, 50236, 50243, 50229, 50229, 50251, 50261, 50277},
+  {50293, 50293, 50301, 50310, 50293, 50293, 50318, 50328, 50338},
+  {50357, 50357, 50366, 50375, 50357, 50357, 50385, 50395, 50408},
+  {50424, 50424, 50434, 50441, 50424, 50424, 50449, 50459, 50469},
+  {50482, 50482, 50493, 50503, 50482, 50482, 50513, 50523, 50536},
+  {50552, 50552, 50562, 50571, 50552, 50552, 50576, 50586, 50596},
+  {50606, 50606, 50615, 50625, 50606, 50606, 50632, 50642, 50655},
+  {50671, 50671, 50683, 50693, 50671, 50671, 50704, 50717, 50727},
+  {50746, 50746, 50752, 50746, 50746, 50746, 50760, 50770, 50780},
+  {50793, 50793, 50804, 50813, 50793, 50793, 50820, 50833, 50846},
+  {50865, 50865, 50876, 50889, 50865, 50865, 50899, 50909, 50922},
+  {50932, 50932, 50944, 50956, 50932, 50932, 50967, 50977, 50993},
+  {51009, 51009, 51019, 51027, 51009, 51009, 51038, 51048, 51061},
+  {51074, 51074, 51084, 51091, 51074, 51074, 51098, 51111, 51124},
+  {51140, 51140, 51149, 51159, 51140, 51140, 51169, 51179, 51189},
+  {51202, 51202, 51214, 51227, 51202, 51202, 51236, 51246, 51259},
+  {51275, 51275, 51283, 51292, 51275, 51275, 51300, 51313, 51326},
+  {51339, 51339, 51347, 51356, 51339, 51339, 51364, 51377, 51390},
+  {51403, 51403, 51413, 51424, 51403, 51403, 51434, 51447, 51460},
+  {51476, 51476, 51485, 51494, 51476, 51476, 51502, 51515, 51525},
+  {51538, 51538, 51546, 51556, 51538, 51538, 51565, 51575, 51585},
+  {51595, 51595, 51606, 51616, 51595, 51595, 51625, 51638, 51648},
+  {51664, 51664, 51674, 51679, 51664, 51664, 51690, 51700, 51716},
+  {51735, 51735, 51746, 51757, 51735, 51735, 51767, 51777, 51787},
+  {51806, 51806, 51814, 51824, 51806, 51806, 51834, 51847, 51860},
+  {51876, 51876, 51889, 51900, 51876, 51876, 51911, 51921, 51937},
+  {51956, 51956, 51965, 51978, 51956, 51956, 51989, 52002, 52015},
+  {52031, 52031, 52041, 52053, 52031, 52031, 52063, 52073, 52083},
+  {52099, 52099, 52107, 52114, 52099, 52099, 52122, 52132, 52142},
+  {52155, 52155, 52164, 52174, 52155, 52155, 52182, 52192, 52202},
+  {52218, 52218, 52226, 52235, 52218, 52218, 52242, 52252, 52262},
+  {52278, 52278, 52289, 52298, 52278, 52278, 52308, 52321, 52334},
+  {52350, 52350, 52355, 52367, 52350, 52350, 52375, 52385, 52398},
+  {52411, 52411, 52420, 52431, 52411, 52411, 52441, 52451, 52464},
+  {52477, 52477, 52489, 52496, 52477, 52477, 52507, 52517, 52527},
+  {52546, 52546, 52553, 52565, 52546, 52546, 52572, 52582, 52592},
+  {52608, 52608, 52617, 52626, 52608, 52608, 52633, 52643, 52653},
+  {52669, 52669, 52669, 52669, 52669, 52669, 52677, 52690, 52703},
+  {52716, 52716, 52723, 52733, 52716, 52716, 52742, 52749, 52759},
+  {52772, 52772, 52783, 52795, 52772, 52772, 52806, 52819, 52835},
+  {52854, 52854, 52864, 52873, 52854, 52854, 52883, 52893, 52906},
+  {52925, 52925, 52935, 52944, 52925, 52925, 52954, 52967, 52980},
+  {52999, 52999, 53009, 53018, 52999, 52999, 53028, 53038, 53048},
+  {53067, 53067, 53077, 53086, 53067, 53067, 53097, 53110, 53123},
+  {53142, 53142, 53152, 53142, 53142, 53142, 53162, 53172, 53185},
+  {53204, 53204, 53211, 53219, 53204, 53204, 53228, 53244, 53254},
+  {53270, 53270, 53279, 53291, 53270, 53270, 53299, 53309, 53322},
+  {53335, 53335, 53345, 53356, 53335, 53335, 53367, 53383, 53396},
+  {53412, 53412, 53412, 53412, 53412, 53412, 53419, 53426, 53436},
+  {53449, 53449, 53449, 53449, 53449, 53449, 53459, 53472, 53485},
+  {53501, 53501, 53511, 53523, 53501, 53501, 53533, 53546, 53562},
+  {53581, 53581, 53587, 53596, 53581, 53581, 53603, 53613, 53623},
+  {53633, 53633, 53641, 53650, 53633, 53633, 53658, 53671, 53684},
+  {53700, 53700, 53700, 53700, 53700, 53700, 53707, 53717, 53727},
+  {53740, 53740, 53740, 53740, 53740, 53740, 53750, 53766, 53782},
+  {53798, 53798, 53798, 53798, 53798, 53798, 53808, 53824, 53840},
+  {53856, 53856, 53866, 53876, 53856, 53856, 53885, 53895, 53911},
+  {53927, 53927, 53937, 53948, 53927, 53927, 53959, 53969, 53985},
+  {54001, 54001, 54009, 54018, 54001, 54001, 54028, 54038, 54051},
+  {54070, 54070, 54078, 54088, 54070, 54070, 54097, 54107, 54117},
+  {54130, 54130, 54138, 54151, 54130, 54130, 54159, 54172, 54185},
+  {54198, 54198, 54207, 54198, 54198, 54198, 54216, 54226, 54236},
+  {54249, 54249, 54261, 54271, 54249, 54249, 54281, 54294, 54307},
+  {54323, 54323, 54332, 54341, 54323, 54323, 54350, 54360, 54373},
+  {54392, 54392, 54401, 54409, 54392, 54392, 54418, 54428, 54441},
+  {54457, 54457, 54466, 54476, 54457, 54457, 54484, 54494, 54507},
+  {54523, 54523, 54534, 54544, 54523, 54523, 54551, 54561, 54571},
+  {54584, 54584, 54594, 54605, 54584, 54584, 54614, 54624, 54634},
+  {54650, 54650, 54662, 54673, 54650, 54650, 54683, 54699, 54712},
+  {54731, 54731, 54739, 54750, 54731, 54731, 54757, 54767, 54777},
+  {54790, 54790, 54799, 54809, 54790, 54790, 54817, 54827, 54837},
+  {54853, 54853, 54864, 54876, 54853, 54853, 54886, 54902, 54915},
+  {54934, 54934, 54941, 54951, 54934, 54934, 54957, 54967, 54977},
+  {54990, 54990, 54999, 55010, 54990, 54990, 55020, 55030, 55040},
+  {55056, 55056, 55066, 55075, 55056, 55056, 55084, 55100, 55113},
+  {55132, 55132, 55140, 55150, 55132, 55132, 55158, 55168, 55178},
+  {55191, 55191, 55202, 55211, 55191, 55191, 55220, 55230, 55240},
+  {55259, 55259, 55270, 55282, 55259, 55259, 55291, 55301, 55314},
+  {55333, 55333, 55341, 55353, 55333, 55333, 55364, 55374, 55387},
+  {55403, 55403, 55410, 55423, 55403, 55403, 55431, 55441, 55454},
+  {55470, 55470, 55476, 55483, 55470, 55470, 55492, 55502, 55515},
+  {55534, 55534, 55540, 55545, 55534, 55534, 55550, 55557, 55564},
+  {55571, 55571, 55577, 55586, 55571, 55571, 55593, 55603, 55613},
+  {55626, 55626, 55633, 55645, 55626, 55626, 55654, 55667, 55680},
+  {55696, 55696, 55706, 55716, 55696, 55696, 55723, 55733, 55743},
+  {55762, 55762, 55771, 55780, 55762, 55762, 55788, 55798, 55811},
+  {55830, 55830, 55838, 55849, 55830, 55830, 55855, 55865, 55875},
+  {55891, 55891, 55900, 55910, 55891, 55891, 55917, 55927, 55937},
+  {55956, 55956, 55963, 55971, 55956, 55956, 55977, 55987, 55997},
+  {56010, 56010, 56017, 56025, 56010, 56010, 56034, 56044, 56054},
+  {56070, 56070, 56070, 56079, 56070, 56070, 56088, 56098, 56111},
+  {56127, 56127, 56140, 56150, 56127, 56127, 56161, 56171, 56181},
+  {56197, 56197, 56203, 56211, 56197, 56197, 56219, 56229, 56242},
+  {56252, 56252, 56262, 56270, 56252, 56252, 56278, 56288, 56301},
+  {56314, 56314, 56324, 56333, 56314, 56314, 56343, 56356, 56369},
+  {56388, 56388, 56398, 56409, 56388, 56388, 56417, 56427, 56437},
+  {56450, 56450, 56460, 56470, 56450, 56450, 56479, 56492, 56508},
+  {56527, 56527, 56537, 56547, 56527, 56527, 56557, 56570, 56589},
+  {56608, 56608, 56616, 56628, 56608, 56608, 56634, 56644, 56654},
+  {56664, 56664, 56674, 56684, 56664, 56664, 56692, 56702, 56715},
+  {56731, 56731, 56739, 56749, 56731, 56731, 56757, 56767, 56777},
+  {56790, 56790, 56802, 56813, 56790, 56790, 56822, 56835, 56848},
+  {56867, 56867, 56876, 56886, 56867, 56867, 56894, 56904, 56917},
+  {56930, 56930, 56941, 56949, 56930, 56930, 56960, 56970, 56983},
+  {57002, 57002, 57011, 57024, 57002, 57002, 57031, 57041, 57051},
+  {57070, 57070, 57079, 57087, 57070, 57070, 57094, 57104, 57117},
+  {57133, 57133, 57142, 57151, 57133, 57133, 57159, 57169, 57179},
+  {57192, 57192, 57205, 57217, 57192, 57192, 57226, 57239, 57249},
+  {57268, 57268, 57278, 57288, 57268, 57268, 57297, 57310, 57320},
+  {57336, 57336, 57347, 57358, 57336, 57336, 57367, 57380, 57390},
+  {57406, 57406, 57412, 57421, 57406, 57406, 57428, 57438, 57448},
+  {57461, 57461, 57470, 57477, 57461, 57461, 57487, 57497, 57507},
+  {57523, 57523, 57534, 57544, 57523, 57523, 57554, 57564, 57577},
+  {57596, 57596, 57603, 57616, 57596, 57596, 57623, 57633, 57643},
+  {57656, 57656, 57663, 57672, 57656, 57656, 57682, 57692, 57705},
+  {57718, 57718, 57726, 57736, 57718, 57718, 57745, 57755, 57768},
+  {57781, 57781, 57790, 57802, 57781, 57781, 57812, 57825, 57844},
+  {57863, 57863, 57873, 57884, 57863, 57863, 57892, 57902, 57912},
+  {57928, 57928, 57938, 57947, 57928, 57928, 57958, 57968, 57978},
+  {57997, 57997, 58006, 58016, 57997, 57997, 58028, 58038, 58051},
+  {58070, 58070, 58078, 58088, 58070, 58070, 58097, 58107, 58120},
+  {58139, 58139, 58147, 58158, 58139, 58139, 58168, 58181, 58197},
+  {58213, 58213, 58224, 58236, 58213, 58213, 58243, 58253, 58263},
+  {58279, 58279, 58287, 58293, 58279, 58279, 58302, 58315, 58325},
+  {58341, 58341, 58349, 58360, 58341, 58341, 58371, 58381, 58391},
+  {58407, 58407, 58414, 58421, 58407, 58407, 58429, 58439, 58449},
+  {58462, 58462, 58472, 58482, 58462, 58462, 58492, 58505, 58518},
+  {58537, 58537, 58546, 58557, 58537, 58537, 58563, 58573, 58583},
+  {58599, 58599, 58608, 58617, 58599, 58599, 58625, 58635, 58645},
+  {58658, 58658, 58666, 58677, 58658, 58658, 58688, 58698, 58708},
+  {58721, 58721, 58730, 58741, 58721, 58721, 58751, 58761, 58777},
+  {58793, 58793, 58802, 58811, 58793, 58793, 58817, 58827, 58837},
+  {58844, 58844, 58855, 58864, 58844, 58844, 58874, 58884, 58894},
+  {58910, 58910, 58918, 58930, 58910, 58910, 58940, 58950, 58963},
+  {58979, 58979, 58988, 58998, 58979, 58979, 59007, 59014, 59027},
+  {59043, 59043, 59051, 59062, 59043, 59043, 59070, 59080, 59093},
+  {59109, 59109, 59116, 59126, 59109, 59109, 59134, 59144, 59157},
+  {59173, 59173, 59181, 59189, 59173, 59173, 59199, 59209, 59222},
+  {59241, 59241, 59251, 59261, 59241, 59241, 59270, 59280, 59290},
+  {59306, 59306, 59317, 59330, 59306, 59306, 59338, 59348, 59361},
+  {59377, 59377, 59386, 59396, 59377, 59377, 59404, 59411, 59418},
+  {59428, 59428, 59428, 59428, 59428, 59428, 59438, 59448, 59458},
+  {59474, 59474, 59486, 59498, 59474, 59474, 59509, 59522, 59535},
+  {59551, 59551, 59561, 59572, 59551, 59551, 59584, 59597, 59610},
+  {59626, 59637, 59648, 59660, 59671, 59637, 59683, 59693, 59709},
+  {59728, 59738, 59750, 59762, 59776, 59738, 59788, 59798, 59814},
+  {59833, 59843, 59856, 59869, 59877, 59843, 59890, 59900, 59916},
+  {59935, 59947, 59960, 59974, 59986, 59947, 59997, 60007, 60026},
+  {60045, 60055, 60068, 60080, 60094, 60055, 60105, 60115, 60134},
+  {60153, 60162, 60175, 60189, 60198, 60162, 60210, 60220, 60236},
+  {60255, 60265, 60277, 60289, 60298, 60265, 60310, 60320, 60333},
+  {60352, 60362, 60374, 60387, 60400, 60362, 60412, 60422, 60438},
+  {60457, 60469, 60480, 60493, 60503, 60469, 60514, 60524, 60534},
+  {60553, 60565, 60578, 60592, 60602, 60565, 60614, 60624, 60637},
+  {60656, 60669, 60679, 60691, 60703, 60669, 60716, 60726, 60742},
+  {60761, 60772, 60784, 60798, 60808, 60772, 60820, 60830, 60843},
+  {60862, 60862, 60871, 60879, 60862, 60862, 60888, 60898, 60908},
+  {60918, 60918, 60927, 60934, 60918, 60918, 60944, 60954, 60964},
+  {60977, 60977, 60988, 60997, 60977, 60977, 61007, 61017, 61033},
+  {61049, 61049, 61060, 61069, 61049, 61049, 61080, 61090, 61100},
+  {61116, 61116, 61126, 61134, 61116, 61116, 61143, 61153, 61166},
+  {61182, 61182, 61191, 61191, 61182, 61182, 61201, 61211, 61221},
+  {61240, 61240, 61250, 61250, 61240, 61240, 61258, 61268, 61278},
+  {61294, 61294, 61302, 61302, 61294, 61294, 61309, 61319, 61326},
+  {61342, 61342, 61349, 61349, 61342, 61342, 61354, 61364, 61374},
+  {61387, 61397, 61410, 61421, 61434, 61397, 61447, 61457, 61473},
+  {61492, 61506, 61519, 61532, 61545, 61506, 61556, 61566, 61579},
+  {61598, 61598, 61598, 61598, 61598, 61598, 61607, 61617, 61630},
+  {61646, 61646, 61646, 61646, 61646, 61646, 61655, 61665, 61678},
+  {61694, 61704, 61717, 61730, 61740, 61704, 61752, 61762, 61781},
+  {61800, 61812, 61824, 61836, 61847, 61812, 61860, 61870, 61883},
+  {61902, 61902, 61910, 61921, 61902, 61902, 61930, 61940, 61950},
+  {61966, 61966, 61966, 61979, 61966, 61966, 61987, 61997, 62007},
+  {62020, 62020, 62030, 62044, 62020, 62020, 62055, 62068, 62081},
+  {62097, 62097, 62105, 62116, 62097, 62097, 62123, 62133, 62143},
+  {62159, 62159, 62169, 62180, 62159, 62159, 62189, 62199, 62209},
+  {62225, 62225, 62237, 62246, 62225, 62225, 62254, 62264, 62274},
+  {62290, 62290, 62290, 62290, 62290, 62290, 62298, 62308, 62318},
+  {62334, 62334, 62345, 62357, 62334, 62334, 62368, 62381, 62397},
+  {62416, 62416, 62426, 62437, 62416, 62416, 62447, 62460, 62473},
+  {62492, 62503, 62516, 62529, 62540, 62503, 62552, 62562, 62578},
+  {62597, 62610, 62622, 62633, 62645, 62610, 62658, 62668, 62684},
+  {62703, 62713, 62726, 62737, 62747, 62713, 62759, 62769, 62782},
+  {62801, 62812, 62823, 62835, 62846, 62812, 62857, 62867, 62880},
+  {62899, 62899, 62899, 62899, 62899, 62899, 62909, 62925, 62941},
+  {62957, 62957, 62967, 62979, 62957, 62957, 62988, 62998, 63011},
 };

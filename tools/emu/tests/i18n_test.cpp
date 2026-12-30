@@ -27,7 +27,7 @@ void sfxPlay(uint8_t) {}
 #include <string>
 
 // STRINGS is file-static, so go through the same accessor the firmware uses.
-static const char *LANG[] = { "ES", "EN", "FR", "DE", "IT", "PT", "ZH", "KO" };
+static const char *LANG[] = { "ES", "EN", "FR", "DE", "IT", "PT", "ZH", "KO", "JA" };
 
 int main() {
   int bad = 0;
@@ -46,14 +46,15 @@ int main() {
       }
     }
   // The guide keeps going past Alola where the playable selector offers "All".
-  const char *unova[] = {"Teselia", "Unova", "Unys", "Einall", "Unima", "Unova", "合众地区", "하나지방"};
-  const char *all[] = {"Todas", "All", "Toutes", "Alle", "Tutte", "Todas", "全部", "전체"};
+  const char *unova[] = {"Teselia", "Unova", "Unys", "Einall", "Unima", "Unova", "合众地区", "하나지방", "イッシュ地方"};
+  const char *all[] = {"Todas", "All", "Toutes", "Alle", "Tutte", "Todas", "全部", "전체", "すべて"};
   const char *korean[] = {"관동지방", "성도지방", "호연지방", "신오지방", "하나지방",
                           "칼로스지방", "알로라지방", "가라르지방", "팔데아지방"};
   constexpr int regions = sizeof(korean) / sizeof(korean[0]);
+  static_assert(regions == 9 && sizeof(unova)/sizeof(*unova) == LANG_COUNT);
   for (int l = 0; l < LANG_COUNT; ++l) {
     setLang((Lang)l);
-    for (int r : {7, 8}) {
+    for (int r = l == LANG_JA ? 0 : 7; r < regions; ++r) {
       for (int i = 0; i < TRAINER_COUNT; ++i) {
         for (bool place : {false, true}) {
           const char *value = gymLabel(r, i, place);
@@ -65,6 +66,7 @@ int main() {
         }
       }
     }
+    if (l == LANG_JA && (strcmp(gymLabel(0, 0), "タケシ") || strcmp(gymLabel(8, 7), "グルーシャ"))) ++bad;
     if (l == LANG_KO && (strcmp(gymLabel(7, 5), "마쿠와") || strcmp(gymLabel(8, 7), "그루샤"))) ++bad;
     if (strcmp(playableRegionName(REGION_ALL), all[l]) ||
         strcmp(guideRegionName(4), unova[l]) ||
@@ -89,8 +91,8 @@ int main() {
   }
   printf("%d localized region labels checked\n", LANG_COUNT * (regions + 1));
   const char *bolt[] = {"Rayo", "Thunderbolt", "Tonnerre", "Donnerblitz",
-                        "Fulmine", "Relâmpago", "十万伏特", "10만볼트"};
-  const char *fire[] = {"Fuego", "Fire", "Feu", "Feuer", "Fuoco", "Fogo", "火", "불꽃"};
+                        "Fulmine", "Relâmpago", "十万伏特", "10만볼트", "１０まんボルト"};
+  const char *fire[] = {"Fuego", "Fire", "Feu", "Feuer", "Fuoco", "Fogo", "火", "불꽃", "ほのお"};
   for (int l = 0; l < LANG_COUNT; ++l) {
     setLang((Lang)l);
     if (strcmp(moveName(MV_THUNDERBOLT), bolt[l]) || strcmp(typeName(T_FIRE), fire[l]) ||
@@ -115,9 +117,9 @@ int main() {
   printf("%d move names and %d type names checked\n", LANG_COUNT * (MOVE_COUNT - 1), LANG_COUNT * TYPE_COUNT);
   // Species names also require accents, punctuation and gender signs outside ZH/KO.
   const char *first[] = {"Bulbasaur", "Bulbasaur", "Bulbizarre", "Bisasam",
-                         "Bulbasaur", "Bulbasaur", "妙蛙种子", "이상해씨"};
+                         "Bulbasaur", "Bulbasaur", "妙蛙种子", "이상해씨", "フシギダネ"};
   const char *paradox[] = {"Colmilargo", "Great Tusk", "Fort-Ivoire", "Riesenzahn",
-                           "Grandizanne", "Great Tusk", "雄伟牙", "위대한엄니"};
+                           "Grandizanne", "Great Tusk", "雄伟牙", "위대한엄니", "イダイナキバ"};
   for (int l = 0; l < LANG_COUNT; l++) {
     setLang((Lang)l);
     for (const auto &item : EVO_ITEMS) {

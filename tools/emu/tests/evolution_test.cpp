@@ -68,7 +68,7 @@ int main() {
       paths++;
     }
   }
-  ck(paths==485 && !bad,"all 1025 species and all 485 routes, including branches and eight guide languages");
+  ck(paths==485 && !bad,"all 1025 species and all 485 routes, including branches and all guide languages");
   Pet p;
   auto start = [&](int d) {
     p.dbgHatchAs(d,false);

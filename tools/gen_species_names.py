@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv"
 COUNT = 1025
 # Firmware enum order. Portuguese uses the international English names.
-LANGS = {"ES": 7, "EN": 9, "FR": 5, "DE": 6, "IT": 8, "PT": 9, "ZH": 12, "KO": 3}
+LANGS = {"ES": 7, "EN": 9, "FR": 5, "DE": 6, "IT": 8, "PT": 9, "ZH": 12, "KO": 3, "JA": 1}
 
 
 def generate(path):

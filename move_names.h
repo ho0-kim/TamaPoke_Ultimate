@@ -3,7 +3,7 @@
 #include "i18n.h"
 #include "moves.h"
 
-static_assert(LANG_COUNT == 8, "Check supported languages");
+static_assert(LANG_COUNT == 9, "Check supported languages");
 static_assert(LANG_ES == 0, "Check language order");
 static_assert(LANG_EN == 1, "Check language order");
 static_assert(LANG_FR == 2, "Check language order");
@@ -12,6 +12,7 @@ static_assert(LANG_IT == 4, "Check language order");
 static_assert(LANG_PT == 5, "Check language order");
 static_assert(LANG_ZH == 6, "Check language order");
 static_assert(LANG_KO == 7, "Check language order");
+static_assert(LANG_JA == 8, "Check language order");
 static_assert(MOVE_COUNT == 102, "Regenerate moveNames");
 static_assert(MV_NONE == 0, "Check moveNames order");
 static_assert(MV_TACKLE == 1, "Check moveNames order");
@@ -116,108 +117,108 @@ static_assert(MV_TWIN_BEAM == 99, "Check moveNames order");
 static_assert(MV_RAGE_FIST == 100, "Check moveNames order");
 static_assert(MV_DRAGON_CHEER == 101, "Check moveNames order");
 static const char *const moveNames[][LANG_COUNT] = {
-  {"-", "-", "-", "-", "-", "-", "-", "-"},  // MV_NONE
-  {"Placaje", "Tackle", "Charge", "Tackle", "Azione", "Investida", "撞击", "몸통박치기"},  // MV_TACKLE
-  {"Arañazo", "Scratch", "Griffe", "Kratzer", "Graffio", "Arranhão", "抓", "할퀴기"},  // MV_SCRATCH
-  {"Destructor", "Pound", "Écras’Face", "Klaps", "Botta", "Pancada", "拍击", "막치기"},  // MV_POUND
-  {"Ataque Furia", "Fury Attack", "Furie", "Furienschlag", "Furia", "Ataque de Fúria", "乱击", "마구찌르기"},  // MV_FURY_ATTACK
-  {"Ataque Rápido", "Quick Attack", "Vive-Attaque", "Ruckzuckhieb", "Attacco Rapido", "Ataque Rápido", "电光一闪", "전광석화"},  // MV_QUICK_ATTACK
-  {"Meteoros", "Swift", "Météores", "Sternschauer", "Comete", "Ataque Veloz", "高速星星", "스피드스타"},  // MV_SWIFT
-  {"Golpe Cuerpo", "Body Slam", "Plaquage", "Bodyslam", "Corposcontro", "Pancada Corporal", "泰山压顶", "누르기"},  // MV_BODY_SLAM
-  {"Doble Filo", "Double-Edge", "Damoclès", "Risikotackle", "Sdoppiatore", "Faca de Dois Gumes", "舍身冲撞", "이판사판태클"},  // MV_DOUBLE_EDGE
-  {"Hiperrayo", "Hyper Beam", "Ultralaser", "Hyperstrahl", "Iper Raggio", "Hiper-raio", "破坏光线", "파괴광선"},  // MV_HYPER_BEAM
-  {"Picotazo", "Peck", "Picpic", "Pikser", "Beccata", "Bicada", "啄", "쪼기"},  // MV_PECK
-  {"Ascuas", "Ember", "Flammèche", "Glut", "Braciere", "Brasa", "火花", "불꽃세례"},  // MV_EMBER
-  {"Puño Fuego", "Fire Punch", "Poing Feu", "Feuerschlag", "Fuocopugno", "Soco de Fogo", "火焰拳", "불꽃펀치"},  // MV_FIRE_PUNCH
-  {"Lanzallamas", "Flamethrower", "Lance-Flammes", "Flammenwurf", "Lanciafiamme", "Lança-chamas", "喷射火焰", "화염방사"},  // MV_FLAMETHROWER
-  {"Llamarada", "Fire Blast", "Déflagration", "Feuersturm", "Fuocobomba", "Rajada de Fogo", "大字爆炎", "불대문자"},  // MV_FIRE_BLAST
-  {"Burbuja", "Bubble", "Écume", "Blubber", "Bolla", "Bolha", "泡沫", "거품"},  // MV_BUBBLE
-  {"Pistola Agua", "Water Gun", "Pistolet à O", "Aquaknarre", "Pistolacqua", "Revólver d'Água", "水枪", "물대포"},  // MV_WATER_GUN
-  {"Cascada", "Waterfall", "Cascade", "Kaskade", "Cascata", "Cachoeira", "攀瀑", "폭포오르기"},  // MV_WATERFALL
-  {"Surf", "Surf", "Surf", "Surfer", "Surf", "Surfar", "冲浪", "파도타기"},  // MV_SURF
-  {"Hidrobomba", "Hydro Pump", "Hydrocanon", "Hydropumpe", "Idropompa", "Jato d'Água", "水炮", "하이드로펌프"},  // MV_HYDRO_PUMP
-  {"Chispa", "Spark", "Étincelle", "Funkensprung", "Scintilla", "Faísca", "电光", "스파크"},  // MV_SPARK
-  {"Impactrueno", "Thunder Shock", "Éclair", "Donnerschock", "Tuonoshock", "Trovoada de Choques", "电击", "전기쇼크"},  // MV_THUNDERSHOCK
-  {"Puño Trueno", "Thunder Punch", "Poing Éclair", "Donnerschlag", "Tuonopugno", "Soco Trovoada", "雷电拳", "번개펀치"},  // MV_THUNDERPUNCH
-  {"Rayo", "Thunderbolt", "Tonnerre", "Donnerblitz", "Fulmine", "Relâmpago", "十万伏特", "10만볼트"},  // MV_THUNDERBOLT
-  {"Trueno", "Thunder", "Fatal-Foudre", "Donner", "Tuono", "Trovão", "打雷", "번개"},  // MV_THUNDER
-  {"Absorber", "Absorb", "Vole-Vie", "Absorber", "Assorbimento", "Absorção", "吸取", "흡수"},  // MV_ABSORB
-  {"Látigo Cepa", "Vine Whip", "Fouet Lianes", "Rankenhieb", "Frustata", "Chicote de Vinha", "藤鞭", "덩굴채찍"},  // MV_VINE_WHIP
-  {"Hoja Afilada", "Razor Leaf", "Tranch’Herbe", "Rasierblatt", "Foglielama", "Folha Navalha", "飞叶快刀", "잎날가르기"},  // MV_RAZOR_LEAF
-  {"Megaagotar", "Mega Drain", "Méga-Sangsue", "Megasauger", "Megassorbimento", "Megadreno", "超级吸取", "메가드레인"},  // MV_MEGA_DRAIN
-  {"Rayo Solar", "Solar Beam", "Lance-Soleil", "Solarstrahl", "Solarraggio", "Raio Solar", "日光束", "솔라빔"},  // MV_SOLAR_BEAM
-  {"Rayo Aurora", "Aurora Beam", "Onde Boréale", "Aurorastrahl", "Raggiaurora", "Raio Aurora", "极光束", "오로라빔"},  // MV_AURORA_BEAM
-  {"Puño Hielo", "Ice Punch", "Poing Glace", "Eishieb", "Gelopugno", "Soco de Gelo", "冰冻拳", "냉동펀치"},  // MV_ICE_PUNCH
-  {"Rayo Hielo", "Ice Beam", "Laser Glace", "Eisstrahl", "Geloraggio", "Raio Congelante", "冰冻光束", "냉동빔"},  // MV_ICE_BEAM
-  {"Ventisca", "Blizzard", "Blizzard", "Blizzard", "Bora", "Nevasca", "暴风雪", "눈보라"},  // MV_BLIZZARD
-  {"Golpe Kárate", "Karate Chop", "Poing Karaté", "Karateschlag", "Colpokarate", "Golpe de Caratê", "空手劈", "태권당수"},  // MV_KARATE_CHOP
-  {"Sísmico", "Seismic Toss", "Frappe Atlas", "Geowurf", "Movim. Sismico", "Arremesso Sísmico", "地球上投", "지구던지기"},  // MV_SEISMIC_TOSS
-  {"Sumisión", "Submission", "Sacrifice", "Überroller", "Sottomissione", "Submissão", "深渊翻滚", "지옥의바퀴"},  // MV_SUBMISSION
-  {"Patada Salto Alta", "High Jump Kick", "Pied Voltige", "Turmkick", "Calcinvolo", "Chute de Pulo Alto", "飞膝踢", "무릎차기"},  // MV_HI_JUMP_KICK
-  {"Picotazo Veneno", "Poison Sting", "Dard-Venin", "Giftstachel", "Velenospina", "Ferrão Venenoso", "毒针", "독침"},  // MV_POISON_STING
-  {"Ácido", "Acid", "Acide", "Säure", "Acido", "Ácido", "溶解液", "용해액"},  // MV_ACID
-  {"Residuos", "Sludge", "Détritus", "Schlammbad", "Fango", "Ataque de Lama", "污泥攻击", "오물공격"},  // MV_SLUDGE
-  {"Bomba Lodo", "Sludge Bomb", "Bombe Beurk", "Matschbombe", "Fangobomba", "Bomba de Lodo", "污泥炸弹", "오물폭탄"},  // MV_SLUDGE_BOMB
-  {"Hueso Palo", "Bone Club", "Massd’Os", "Knochenkeule", "Ossoclava", "Bastão de Osso", "骨棒", "뼈다귀치기"},  // MV_BONE_CLUB
-  {"Excavar", "Dig", "Tunnel", "Schaufler", "Fossa", "Cavar", "挖洞", "구멍파기"},  // MV_DIG
-  {"Terremoto", "Earthquake", "Séisme", "Erdbeben", "Terremoto", "Terremoto", "地震", "지진"},  // MV_EARTHQUAKE
-  {"Ataque Ala", "Wing Attack", "Cru-Ailes", "Flügelschlag", "Attacco d’Ala", "Ataque de Asa", "翅膀攻击", "날개치기"},  // MV_WING_ATTACK
-  {"Pico Taladro", "Drill Peck", "Bec Vrille", "Bohrschnabel", "Perforbecco", "Bico Broca", "啄钻", "회전부리"},  // MV_DRILL_PECK
-  {"Vuelo", "Fly", "Vol", "Fliegen", "Volo", "Voar", "飞翔", "공중날기"},  // MV_FLY
-  {"Psicoonda", "Psywave", "Vague Psy", "Psywelle", "Psiconda", "Onda Psíquica", "精神波", "사이코웨이브"},  // MV_PSYWAVE
-  {"Confusión", "Confusion", "Choc Mental", "Konfusion", "Confusione", "Confusão", "念力", "염동력"},  // MV_CONFUSION
-  {"Psicorrayo", "Psybeam", "Rafale Psy", "Psystrahl", "Psicoraggio", "Feixe Psíquico", "幻象光线", "환상빔"},  // MV_PSYBEAM
-  {"Psíquico", "Psychic", "Psyko", "Psychokinese", "Psichico", "Psíquico", "精神强念", "사이코키네시스"},  // MV_PSYCHIC
-  {"Picadura", "Bug Bite", "Piqûre", "Käferbiss", "Coleomorso", "Picada", "虫咬", "벌레먹기"},  // MV_BUG_BITE
-  {"Pin Misil", "Pin Missile", "Dard-Nuée", "Nadelrakete", "Missilspillo", "Míssil de Espinhos", "飞弹针", "바늘미사일"},  // MV_PIN_MISSILE
-  {"Chupavidas", "Leech Life", "Vampirisme", "Blutsauger", "Sanguisuga", "Suga-vidas", "汲取", "흡혈"},  // MV_LEECH_LIFE
-  {"Megacuerno", "Megahorn", "Mégacorne", "Vielender", "Megacorno", "Megachifre", "超级角击", "메가혼"},  // MV_MEGAHORN
-  {"Zumbido", "Bug Buzz", "Bourdon", "Käfergebrumm", "Ronzio", "Zumbido de Inseto", "虫鸣", "벌레의야단법석"},  // MV_BUG_BUZZ
-  {"Tijera X", "X-Scissor", "Plaie Croix", "Kreuzschere", "Forbice X", "Tesoura X", "十字剪", "시저크로스"},  // MV_X_SCISSOR
-  {"Golpe Roca", "Rock Smash", "Éclate-Roc", "Zertrümmerer", "Spaccaroccia", "Esmagamento de Pedras", "碎岩", "바위깨기"},  // MV_ROCK_SMASH
-  {"Lanzarrocas", "Rock Throw", "Jet-Pierres", "Steinwurf", "Sassata", "Lançamento de Rocha", "落石", "돌떨구기"},  // MV_ROCK_THROW
-  {"Avalancha", "Rock Slide", "Éboulement", "Steinhagel", "Frana", "Deslize de Pedras", "岩崩", "스톤샤워"},  // MV_ROCK_SLIDE
-  {"Poder Pasado", "Ancient Power", "Pouvoir Antique", "Antik-Kraft", "Forzantica", "Poder Ancestral", "原始之力", "원시의힘"},  // MV_ANCIENTPOWER
-  {"Lengüetazo", "Lick", "Léchouille", "Schlecker", "Leccata", "Lambida", "舌舔", "핥기"},  // MV_LICK
-  {"Tinieblas", "Night Shade", "Ombre Nocturne", "Nachtnebel", "Ombra Notturna", "Sombra Noturna", "黑夜魔影", "나이트헤드"},  // MV_NIGHT_SHADE
-  {"Bola Sombra", "Shadow Ball", "Ball’Ombre", "Spukball", "Palla Ombra", "Bola Sombria", "暗影球", "섀도볼"},  // MV_SHADOW_BALL
-  {"Furia Dragón", "Dragon Rage", "Draco-Rage", "Drachenwut", "Ira di Drago", "Ira do Dragão", "龙之怒", "용의분노"},  // MV_DRAGON_RAGE
-  {"Garra Dragón", "Dragon Claw", "Draco-Griffe", "Drachenklaue", "Dragartigli", "Garra de Dragão", "龙爪", "드래곤클로"},  // MV_DRAGON_CLAW
-  {"Enfado", "Outrage", "Colère", "Wutanfall", "Oltraggio", "Ultraje", "逆鳞", "역린"},  // MV_OUTRAGE
-  {"Mordisco", "Bite", "Morsure", "Biss", "Morso", "Mordida", "咬住", "물기"},  // MV_BITE
-  {"Triturar", "Crunch", "Mâchouille", "Knirscher", "Sgranocchio", "Mastigada", "咬碎", "깨물어부수기"},  // MV_CRUNCH
-  {"Cabeza de Hierro", "Iron Head", "Tête de Fer", "Eisenschädel", "Metaltestata", "Cabeça de Ferro", "铁头", "아이언헤드"},  // MV_IRON_HEAD
-  {"Cañón Resplandor", "Flash Cannon", "Luminocanon", "Lichtkanone", "Cannonflash", "Canhão de Flash", "加农光炮", "러스터캐논"},  // MV_FLASH_CANNON
-  {"Brillo Mágico", "Dazzling Gleam", "Éclat Magique", "Zauberschein", "Magibrillio", "Clarão Deslumbrante", "魔法闪耀", "매지컬샤인"},  // MV_DAZZLE_GLEAM
-  {"Carantoña", "Play Rough", "Câlinerie", "Knuddler", "Carineria", "Jogo Duro", "嬉闹", "치근거리기"},  // MV_PLAY_ROUGH
-  {"Fuerza Lunar", "Moonblast", "Pouvoir Lunaire", "Mondgewalt", "Forza Lunare", "Explosão Lunar", "月亮之力", "문포스"},  // MV_MOONBLAST
-  {"Danza Espada", "Swords Dance", "Danse Lames", "Schwerttanz", "Danzaspada", "Dança das Espadas", "剑舞", "칼춤"},  // MV_SWORDS_DANCE
-  {"Agilidad", "Agility", "Hâte", "Agilität", "Agilità", "Agilidade", "高速移动", "고속이동"},  // MV_AGILITY
-  {"Barrera", "Barrier", "Bouclier", "Barriere", "Barriera", "Barreira", "屏障", "배리어"},  // MV_BARRIER
-  {"Amnesia", "Amnesia", "Amnésie", "Amnesie", "Amnesia", "Amnésia", "瞬间失忆", "망각술"},  // MV_AMNESIA
-  {"Maquinación", "Nasty Plot", "Machination", "Ränkeschmied", "Congiura", "Trama Maldosa", "诡计", "나쁜음모"},  // MV_NASTY_PLOT
-  {"Danza Dragón", "Dragon Dance", "Danse Draco", "Drachentanz", "Dragodanza", "Dança do Dragão", "龙之舞", "용의춤"},  // MV_DRAGON_DANCE
-  {"Corpulencia", "Bulk Up", "Gonflette", "Protzer", "Granfisico", "Força Bruta", "健美", "벌크업"},  // MV_BULK_UP
-  {"Gruñido", "Growl", "Rugissement", "Heuler", "Ruggito", "Rosnadura", "叫声", "울음소리"},  // MV_GROWL
-  {"Malicioso", "Leer", "Groz’Yeux", "Silberblick", "Fulmisguardo", "Encarar", "瞪眼", "째려보기"},  // MV_LEER
-  {"Chirrido", "Screech", "Grincement", "Kreideschrei", "Stridio", "Agudo", "刺耳声", "싫은소리"},  // MV_SCREECH
-  {"Disparo Demora", "String Shot", "Sécrétion", "Fadenschuss", "Millebave", "Estilingada", "吐丝", "실뿜기"},  // MV_STRING_SHOT
-  {"Recuperación", "Recover", "Soin", "Genesung", "Ripresa", "Recuperação", "自我再生", "HP회복"},  // MV_RECOVER
-  {"Ovocuración", "Soft-Boiled", "E-Coque", "Weichei", "Covauova", "Cozidos", "生蛋", "알낳기"},  // MV_SOFT_BOILED
-  {"Forcejeo", "Struggle", "Lutte", "Verzweifler", "Scontro", "Insistência", "挣扎", "발버둥"},  // MV_STRUGGLE
-  {"Pulso Umbrío", "Dark Pulse", "Vibrobscur", "Finsteraura", "Neropulsar", "Pulso Sombrio", "恶之波动", "악의파동"},  // MV_DARK_PULSE
-  {"Pisotón", "Stomp", "Écrasement", "Stampfer", "Pestone", "Pisão", "踩踏", "짓밟기"},  // MV_STOMP
-  {"Mimético", "Mimic", "Copie", "Mimikry", "Mimica", "Mímica", "模仿", "흉내내기"},  // MV_MIMIC
-  {"Rodar", "Rollout", "Roulade", "Walzer", "Rotolamento", "Rolagem", "滚动", "구르기"},  // MV_ROLLOUT
-  {"Mofa", "Taunt", "Provoc", "Verhöhner", "Provocazione", "Provocação", "挑衅", "도발"},  // MV_TAUNT
-  {"Pulso Dragón", "Dragon Pulse", "Draco-Choc", "Drachenpuls", "Dragopulsar", "Pulso do Dragão", "龙之波动", "용의파동"},  // MV_DRAGON_PULSE
-  {"Doble Golpe", "Double Hit", "Coup Double", "Doppelschlag", "Doppiosmash", "Golpe Duplo", "二连击", "더블어택"},  // MV_DOUBLE_HIT
-  {"Asalto Barrera", "Psyshield Bash", "Sprint Bouclier", "Barrierenstoß", "Barrierassalto", "Escudo Psíquico", "屏障猛攻", "배리어러시"},  // MV_PSYSHLD_BASH
-  {"Mil Púas Tóxicas", "Barb Barrage", "Multitoxik", "Giftstachelregen", "Mille Fielespine", "Chuva de Espinhos", "毒千针", "독침천발"},  // MV_BARB_BARRAGE
-  {"Hipertaladro", "Hyper Drill", "Hyperceuse", "Hyperbohrer", "Ipertrapano", "Hiperbroca", "强力钻", "하이퍼드릴"},  // MV_HYPER_DRILL
-  {"Láser Doble", "Twin Beam", "Double Laser", "Doppelstrahl", "Doppioraggio", "Raio Duplo", "双光束", "트윈빔"},  // MV_TWIN_BEAM
-  {"Puño Furia", "Rage Fist", "Poing de Colère", "Zornesfaust", "Pugno Furibondo", "Punho Furioso", "愤怒之拳", "분노의주먹"},  // MV_RAGE_FIST
-  {"Bramido Dragón", "Dragon Cheer", "Cri Draconique", "Drachenschrei", "Grido del Drago", "Ânimo do Dragão", "龙声鼓舞", "드래곤옐"},  // MV_DRAGON_CHEER
+  {"-", "-", "-", "-", "-", "-", "-", "-", "-"},  // MV_NONE
+  {"Placaje", "Tackle", "Charge", "Tackle", "Azione", "Investida", "撞击", "몸통박치기", "たいあたり"},  // MV_TACKLE
+  {"Arañazo", "Scratch", "Griffe", "Kratzer", "Graffio", "Arranhão", "抓", "할퀴기", "ひっかく"},  // MV_SCRATCH
+  {"Destructor", "Pound", "Écras’Face", "Klaps", "Botta", "Pancada", "拍击", "막치기", "はたく"},  // MV_POUND
+  {"Ataque Furia", "Fury Attack", "Furie", "Furienschlag", "Furia", "Ataque de Fúria", "乱击", "마구찌르기", "みだれづき"},  // MV_FURY_ATTACK
+  {"Ataque Rápido", "Quick Attack", "Vive-Attaque", "Ruckzuckhieb", "Attacco Rapido", "Ataque Rápido", "电光一闪", "전광석화", "でんこうせっか"},  // MV_QUICK_ATTACK
+  {"Meteoros", "Swift", "Météores", "Sternschauer", "Comete", "Ataque Veloz", "高速星星", "스피드스타", "スピードスター"},  // MV_SWIFT
+  {"Golpe Cuerpo", "Body Slam", "Plaquage", "Bodyslam", "Corposcontro", "Pancada Corporal", "泰山压顶", "누르기", "のしかかり"},  // MV_BODY_SLAM
+  {"Doble Filo", "Double-Edge", "Damoclès", "Risikotackle", "Sdoppiatore", "Faca de Dois Gumes", "舍身冲撞", "이판사판태클", "すてみタックル"},  // MV_DOUBLE_EDGE
+  {"Hiperrayo", "Hyper Beam", "Ultralaser", "Hyperstrahl", "Iper Raggio", "Hiper-raio", "破坏光线", "파괴광선", "はかいこうせん"},  // MV_HYPER_BEAM
+  {"Picotazo", "Peck", "Picpic", "Pikser", "Beccata", "Bicada", "啄", "쪼기", "つつく"},  // MV_PECK
+  {"Ascuas", "Ember", "Flammèche", "Glut", "Braciere", "Brasa", "火花", "불꽃세례", "ひのこ"},  // MV_EMBER
+  {"Puño Fuego", "Fire Punch", "Poing Feu", "Feuerschlag", "Fuocopugno", "Soco de Fogo", "火焰拳", "불꽃펀치", "ほのおのパンチ"},  // MV_FIRE_PUNCH
+  {"Lanzallamas", "Flamethrower", "Lance-Flammes", "Flammenwurf", "Lanciafiamme", "Lança-chamas", "喷射火焰", "화염방사", "かえんほうしゃ"},  // MV_FLAMETHROWER
+  {"Llamarada", "Fire Blast", "Déflagration", "Feuersturm", "Fuocobomba", "Rajada de Fogo", "大字爆炎", "불대문자", "だいもんじ"},  // MV_FIRE_BLAST
+  {"Burbuja", "Bubble", "Écume", "Blubber", "Bolla", "Bolha", "泡沫", "거품", "あわ"},  // MV_BUBBLE
+  {"Pistola Agua", "Water Gun", "Pistolet à O", "Aquaknarre", "Pistolacqua", "Revólver d'Água", "水枪", "물대포", "みずでっぽう"},  // MV_WATER_GUN
+  {"Cascada", "Waterfall", "Cascade", "Kaskade", "Cascata", "Cachoeira", "攀瀑", "폭포오르기", "たきのぼり"},  // MV_WATERFALL
+  {"Surf", "Surf", "Surf", "Surfer", "Surf", "Surfar", "冲浪", "파도타기", "なみのり"},  // MV_SURF
+  {"Hidrobomba", "Hydro Pump", "Hydrocanon", "Hydropumpe", "Idropompa", "Jato d'Água", "水炮", "하이드로펌프", "ハイドロポンプ"},  // MV_HYDRO_PUMP
+  {"Chispa", "Spark", "Étincelle", "Funkensprung", "Scintilla", "Faísca", "电光", "스파크", "スパーク"},  // MV_SPARK
+  {"Impactrueno", "Thunder Shock", "Éclair", "Donnerschock", "Tuonoshock", "Trovoada de Choques", "电击", "전기쇼크", "でんきショック"},  // MV_THUNDERSHOCK
+  {"Puño Trueno", "Thunder Punch", "Poing Éclair", "Donnerschlag", "Tuonopugno", "Soco Trovoada", "雷电拳", "번개펀치", "かみなりパンチ"},  // MV_THUNDERPUNCH
+  {"Rayo", "Thunderbolt", "Tonnerre", "Donnerblitz", "Fulmine", "Relâmpago", "十万伏特", "10만볼트", "１０まんボルト"},  // MV_THUNDERBOLT
+  {"Trueno", "Thunder", "Fatal-Foudre", "Donner", "Tuono", "Trovão", "打雷", "번개", "かみなり"},  // MV_THUNDER
+  {"Absorber", "Absorb", "Vole-Vie", "Absorber", "Assorbimento", "Absorção", "吸取", "흡수", "すいとる"},  // MV_ABSORB
+  {"Látigo Cepa", "Vine Whip", "Fouet Lianes", "Rankenhieb", "Frustata", "Chicote de Vinha", "藤鞭", "덩굴채찍", "つるのムチ"},  // MV_VINE_WHIP
+  {"Hoja Afilada", "Razor Leaf", "Tranch’Herbe", "Rasierblatt", "Foglielama", "Folha Navalha", "飞叶快刀", "잎날가르기", "はっぱカッター"},  // MV_RAZOR_LEAF
+  {"Megaagotar", "Mega Drain", "Méga-Sangsue", "Megasauger", "Megassorbimento", "Megadreno", "超级吸取", "메가드레인", "メガドレイン"},  // MV_MEGA_DRAIN
+  {"Rayo Solar", "Solar Beam", "Lance-Soleil", "Solarstrahl", "Solarraggio", "Raio Solar", "日光束", "솔라빔", "ソーラービーム"},  // MV_SOLAR_BEAM
+  {"Rayo Aurora", "Aurora Beam", "Onde Boréale", "Aurorastrahl", "Raggiaurora", "Raio Aurora", "极光束", "오로라빔", "オーロラビーム"},  // MV_AURORA_BEAM
+  {"Puño Hielo", "Ice Punch", "Poing Glace", "Eishieb", "Gelopugno", "Soco de Gelo", "冰冻拳", "냉동펀치", "れいとうパンチ"},  // MV_ICE_PUNCH
+  {"Rayo Hielo", "Ice Beam", "Laser Glace", "Eisstrahl", "Geloraggio", "Raio Congelante", "冰冻光束", "냉동빔", "れいとうビーム"},  // MV_ICE_BEAM
+  {"Ventisca", "Blizzard", "Blizzard", "Blizzard", "Bora", "Nevasca", "暴风雪", "눈보라", "ふぶき"},  // MV_BLIZZARD
+  {"Golpe Kárate", "Karate Chop", "Poing Karaté", "Karateschlag", "Colpokarate", "Golpe de Caratê", "空手劈", "태권당수", "からてチョップ"},  // MV_KARATE_CHOP
+  {"Sísmico", "Seismic Toss", "Frappe Atlas", "Geowurf", "Movim. Sismico", "Arremesso Sísmico", "地球上投", "지구던지기", "ちきゅうなげ"},  // MV_SEISMIC_TOSS
+  {"Sumisión", "Submission", "Sacrifice", "Überroller", "Sottomissione", "Submissão", "深渊翻滚", "지옥의바퀴", "じごくぐるま"},  // MV_SUBMISSION
+  {"Patada Salto Alta", "High Jump Kick", "Pied Voltige", "Turmkick", "Calcinvolo", "Chute de Pulo Alto", "飞膝踢", "무릎차기", "とびひざげり"},  // MV_HI_JUMP_KICK
+  {"Picotazo Veneno", "Poison Sting", "Dard-Venin", "Giftstachel", "Velenospina", "Ferrão Venenoso", "毒针", "독침", "どくばり"},  // MV_POISON_STING
+  {"Ácido", "Acid", "Acide", "Säure", "Acido", "Ácido", "溶解液", "용해액", "ようかいえき"},  // MV_ACID
+  {"Residuos", "Sludge", "Détritus", "Schlammbad", "Fango", "Ataque de Lama", "污泥攻击", "오물공격", "ヘドロこうげき"},  // MV_SLUDGE
+  {"Bomba Lodo", "Sludge Bomb", "Bombe Beurk", "Matschbombe", "Fangobomba", "Bomba de Lodo", "污泥炸弹", "오물폭탄", "ヘドロばくだん"},  // MV_SLUDGE_BOMB
+  {"Hueso Palo", "Bone Club", "Massd’Os", "Knochenkeule", "Ossoclava", "Bastão de Osso", "骨棒", "뼈다귀치기", "ホネこんぼう"},  // MV_BONE_CLUB
+  {"Excavar", "Dig", "Tunnel", "Schaufler", "Fossa", "Cavar", "挖洞", "구멍파기", "あなをほる"},  // MV_DIG
+  {"Terremoto", "Earthquake", "Séisme", "Erdbeben", "Terremoto", "Terremoto", "地震", "지진", "じしん"},  // MV_EARTHQUAKE
+  {"Ataque Ala", "Wing Attack", "Cru-Ailes", "Flügelschlag", "Attacco d’Ala", "Ataque de Asa", "翅膀攻击", "날개치기", "つばさでうつ"},  // MV_WING_ATTACK
+  {"Pico Taladro", "Drill Peck", "Bec Vrille", "Bohrschnabel", "Perforbecco", "Bico Broca", "啄钻", "회전부리", "ドリルくちばし"},  // MV_DRILL_PECK
+  {"Vuelo", "Fly", "Vol", "Fliegen", "Volo", "Voar", "飞翔", "공중날기", "そらをとぶ"},  // MV_FLY
+  {"Psicoonda", "Psywave", "Vague Psy", "Psywelle", "Psiconda", "Onda Psíquica", "精神波", "사이코웨이브", "サイコウェーブ"},  // MV_PSYWAVE
+  {"Confusión", "Confusion", "Choc Mental", "Konfusion", "Confusione", "Confusão", "念力", "염동력", "ねんりき"},  // MV_CONFUSION
+  {"Psicorrayo", "Psybeam", "Rafale Psy", "Psystrahl", "Psicoraggio", "Feixe Psíquico", "幻象光线", "환상빔", "サイケこうせん"},  // MV_PSYBEAM
+  {"Psíquico", "Psychic", "Psyko", "Psychokinese", "Psichico", "Psíquico", "精神强念", "사이코키네시스", "サイコキネシス"},  // MV_PSYCHIC
+  {"Picadura", "Bug Bite", "Piqûre", "Käferbiss", "Coleomorso", "Picada", "虫咬", "벌레먹기", "むしくい"},  // MV_BUG_BITE
+  {"Pin Misil", "Pin Missile", "Dard-Nuée", "Nadelrakete", "Missilspillo", "Míssil de Espinhos", "飞弹针", "바늘미사일", "ミサイルばり"},  // MV_PIN_MISSILE
+  {"Chupavidas", "Leech Life", "Vampirisme", "Blutsauger", "Sanguisuga", "Suga-vidas", "汲取", "흡혈", "きゅうけつ"},  // MV_LEECH_LIFE
+  {"Megacuerno", "Megahorn", "Mégacorne", "Vielender", "Megacorno", "Megachifre", "超级角击", "메가혼", "メガホーン"},  // MV_MEGAHORN
+  {"Zumbido", "Bug Buzz", "Bourdon", "Käfergebrumm", "Ronzio", "Zumbido de Inseto", "虫鸣", "벌레의야단법석", "むしのさざめき"},  // MV_BUG_BUZZ
+  {"Tijera X", "X-Scissor", "Plaie Croix", "Kreuzschere", "Forbice X", "Tesoura X", "十字剪", "시저크로스", "シザークロス"},  // MV_X_SCISSOR
+  {"Golpe Roca", "Rock Smash", "Éclate-Roc", "Zertrümmerer", "Spaccaroccia", "Esmagamento de Pedras", "碎岩", "바위깨기", "いわくだき"},  // MV_ROCK_SMASH
+  {"Lanzarrocas", "Rock Throw", "Jet-Pierres", "Steinwurf", "Sassata", "Lançamento de Rocha", "落石", "돌떨구기", "いわおとし"},  // MV_ROCK_THROW
+  {"Avalancha", "Rock Slide", "Éboulement", "Steinhagel", "Frana", "Deslize de Pedras", "岩崩", "스톤샤워", "いわなだれ"},  // MV_ROCK_SLIDE
+  {"Poder Pasado", "Ancient Power", "Pouvoir Antique", "Antik-Kraft", "Forzantica", "Poder Ancestral", "原始之力", "원시의힘", "げんしのちから"},  // MV_ANCIENTPOWER
+  {"Lengüetazo", "Lick", "Léchouille", "Schlecker", "Leccata", "Lambida", "舌舔", "핥기", "したでなめる"},  // MV_LICK
+  {"Tinieblas", "Night Shade", "Ombre Nocturne", "Nachtnebel", "Ombra Notturna", "Sombra Noturna", "黑夜魔影", "나이트헤드", "ナイトヘッド"},  // MV_NIGHT_SHADE
+  {"Bola Sombra", "Shadow Ball", "Ball’Ombre", "Spukball", "Palla Ombra", "Bola Sombria", "暗影球", "섀도볼", "シャドーボール"},  // MV_SHADOW_BALL
+  {"Furia Dragón", "Dragon Rage", "Draco-Rage", "Drachenwut", "Ira di Drago", "Ira do Dragão", "龙之怒", "용의분노", "りゅうのいかり"},  // MV_DRAGON_RAGE
+  {"Garra Dragón", "Dragon Claw", "Draco-Griffe", "Drachenklaue", "Dragartigli", "Garra de Dragão", "龙爪", "드래곤클로", "ドラゴンクロー"},  // MV_DRAGON_CLAW
+  {"Enfado", "Outrage", "Colère", "Wutanfall", "Oltraggio", "Ultraje", "逆鳞", "역린", "げきりん"},  // MV_OUTRAGE
+  {"Mordisco", "Bite", "Morsure", "Biss", "Morso", "Mordida", "咬住", "물기", "かみつく"},  // MV_BITE
+  {"Triturar", "Crunch", "Mâchouille", "Knirscher", "Sgranocchio", "Mastigada", "咬碎", "깨물어부수기", "かみくだく"},  // MV_CRUNCH
+  {"Cabeza de Hierro", "Iron Head", "Tête de Fer", "Eisenschädel", "Metaltestata", "Cabeça de Ferro", "铁头", "아이언헤드", "アイアンヘッド"},  // MV_IRON_HEAD
+  {"Cañón Resplandor", "Flash Cannon", "Luminocanon", "Lichtkanone", "Cannonflash", "Canhão de Flash", "加农光炮", "러스터캐논", "ラスターカノン"},  // MV_FLASH_CANNON
+  {"Brillo Mágico", "Dazzling Gleam", "Éclat Magique", "Zauberschein", "Magibrillio", "Clarão Deslumbrante", "魔法闪耀", "매지컬샤인", "マジカルシャイン"},  // MV_DAZZLE_GLEAM
+  {"Carantoña", "Play Rough", "Câlinerie", "Knuddler", "Carineria", "Jogo Duro", "嬉闹", "치근거리기", "じゃれつく"},  // MV_PLAY_ROUGH
+  {"Fuerza Lunar", "Moonblast", "Pouvoir Lunaire", "Mondgewalt", "Forza Lunare", "Explosão Lunar", "月亮之力", "문포스", "ムーンフォース"},  // MV_MOONBLAST
+  {"Danza Espada", "Swords Dance", "Danse Lames", "Schwerttanz", "Danzaspada", "Dança das Espadas", "剑舞", "칼춤", "つるぎのまい"},  // MV_SWORDS_DANCE
+  {"Agilidad", "Agility", "Hâte", "Agilität", "Agilità", "Agilidade", "高速移动", "고속이동", "こうそくいどう"},  // MV_AGILITY
+  {"Barrera", "Barrier", "Bouclier", "Barriere", "Barriera", "Barreira", "屏障", "배리어", "バリアー"},  // MV_BARRIER
+  {"Amnesia", "Amnesia", "Amnésie", "Amnesie", "Amnesia", "Amnésia", "瞬间失忆", "망각술", "ドわすれ"},  // MV_AMNESIA
+  {"Maquinación", "Nasty Plot", "Machination", "Ränkeschmied", "Congiura", "Trama Maldosa", "诡计", "나쁜음모", "わるだくみ"},  // MV_NASTY_PLOT
+  {"Danza Dragón", "Dragon Dance", "Danse Draco", "Drachentanz", "Dragodanza", "Dança do Dragão", "龙之舞", "용의춤", "りゅうのまい"},  // MV_DRAGON_DANCE
+  {"Corpulencia", "Bulk Up", "Gonflette", "Protzer", "Granfisico", "Força Bruta", "健美", "벌크업", "ビルドアップ"},  // MV_BULK_UP
+  {"Gruñido", "Growl", "Rugissement", "Heuler", "Ruggito", "Rosnadura", "叫声", "울음소리", "なきごえ"},  // MV_GROWL
+  {"Malicioso", "Leer", "Groz’Yeux", "Silberblick", "Fulmisguardo", "Encarar", "瞪眼", "째려보기", "にらみつける"},  // MV_LEER
+  {"Chirrido", "Screech", "Grincement", "Kreideschrei", "Stridio", "Agudo", "刺耳声", "싫은소리", "いやなおと"},  // MV_SCREECH
+  {"Disparo Demora", "String Shot", "Sécrétion", "Fadenschuss", "Millebave", "Estilingada", "吐丝", "실뿜기", "いとをはく"},  // MV_STRING_SHOT
+  {"Recuperación", "Recover", "Soin", "Genesung", "Ripresa", "Recuperação", "自我再生", "HP회복", "じこさいせい"},  // MV_RECOVER
+  {"Ovocuración", "Soft-Boiled", "E-Coque", "Weichei", "Covauova", "Cozidos", "生蛋", "알낳기", "タマゴうみ"},  // MV_SOFT_BOILED
+  {"Forcejeo", "Struggle", "Lutte", "Verzweifler", "Scontro", "Insistência", "挣扎", "발버둥", "わるあがき"},  // MV_STRUGGLE
+  {"Pulso Umbrío", "Dark Pulse", "Vibrobscur", "Finsteraura", "Neropulsar", "Pulso Sombrio", "恶之波动", "악의파동", "あくのはどう"},  // MV_DARK_PULSE
+  {"Pisotón", "Stomp", "Écrasement", "Stampfer", "Pestone", "Pisão", "踩踏", "짓밟기", "ふみつけ"},  // MV_STOMP
+  {"Mimético", "Mimic", "Copie", "Mimikry", "Mimica", "Mímica", "模仿", "흉내내기", "ものまね"},  // MV_MIMIC
+  {"Rodar", "Rollout", "Roulade", "Walzer", "Rotolamento", "Rolagem", "滚动", "구르기", "ころがる"},  // MV_ROLLOUT
+  {"Mofa", "Taunt", "Provoc", "Verhöhner", "Provocazione", "Provocação", "挑衅", "도발", "ちょうはつ"},  // MV_TAUNT
+  {"Pulso Dragón", "Dragon Pulse", "Draco-Choc", "Drachenpuls", "Dragopulsar", "Pulso do Dragão", "龙之波动", "용의파동", "りゅうのはどう"},  // MV_DRAGON_PULSE
+  {"Doble Golpe", "Double Hit", "Coup Double", "Doppelschlag", "Doppiosmash", "Golpe Duplo", "二连击", "더블어택", "ダブルアタック"},  // MV_DOUBLE_HIT
+  {"Asalto Barrera", "Psyshield Bash", "Sprint Bouclier", "Barrierenstoß", "Barrierassalto", "Escudo Psíquico", "屏障猛攻", "배리어러시", "バリアーラッシュ"},  // MV_PSYSHLD_BASH
+  {"Mil Púas Tóxicas", "Barb Barrage", "Multitoxik", "Giftstachelregen", "Mille Fielespine", "Chuva de Espinhos", "毒千针", "독침천발", "どくばりセンボン"},  // MV_BARB_BARRAGE
+  {"Hipertaladro", "Hyper Drill", "Hyperceuse", "Hyperbohrer", "Ipertrapano", "Hiperbroca", "强力钻", "하이퍼드릴", "ハイパードリル"},  // MV_HYPER_DRILL
+  {"Láser Doble", "Twin Beam", "Double Laser", "Doppelstrahl", "Doppioraggio", "Raio Duplo", "双光束", "트윈빔", "ツインビーム"},  // MV_TWIN_BEAM
+  {"Puño Furia", "Rage Fist", "Poing de Colère", "Zornesfaust", "Pugno Furibondo", "Punho Furioso", "愤怒之拳", "분노의주먹", "ふんどのこぶし"},  // MV_RAGE_FIST
+  {"Bramido Dragón", "Dragon Cheer", "Cri Draconique", "Drachenschrei", "Grido del Drago", "Ânimo do Dragão", "龙声鼓舞", "드래곤옐", "ドラゴンエール"},  // MV_DRAGON_CHEER
 };
 static_assert(TYPE_COUNT == 18, "Regenerate typeNames");
 static_assert(T_NORMAL == 0, "Check typeNames order");
@@ -239,22 +240,22 @@ static_assert(T_DARK == 15, "Check typeNames order");
 static_assert(T_STEEL == 16, "Check typeNames order");
 static_assert(T_FAIRY == 17, "Check typeNames order");
 static const char *const typeNames[][LANG_COUNT] = {
-  {"Normal", "Normal", "Normal", "Normal", "Normale", "Normal", "一般", "노말"},  // T_NORMAL
-  {"Fuego", "Fire", "Feu", "Feuer", "Fuoco", "Fogo", "火", "불꽃"},  // T_FIRE
-  {"Agua", "Water", "Eau", "Wasser", "Acqua", "Água", "水", "물"},  // T_WATER
-  {"Eléctrico", "Electric", "Électrik", "Elektro", "Elettro", "Elétrico", "电", "전기"},  // T_ELECTRIC
-  {"Planta", "Grass", "Plante", "Pflanze", "Erba", "Planta", "草", "풀"},  // T_GRASS
-  {"Hielo", "Ice", "Glace", "Eis", "Ghiaccio", "Gelo", "冰", "얼음"},  // T_ICE
-  {"Lucha", "Fighting", "Combat", "Kampf", "Lotta", "Lutador", "格斗", "격투"},  // T_FIGHTING
-  {"Veneno", "Poison", "Poison", "Gift", "Veleno", "Venenoso", "毒", "독"},  // T_POISON
-  {"Tierra", "Ground", "Sol", "Boden", "Terra", "Terrestre", "地面", "땅"},  // T_GROUND
-  {"Volador", "Flying", "Vol", "Flug", "Volante", "Voador", "飞行", "비행"},  // T_FLYING
-  {"Psíquico", "Psychic", "Psy", "Psycho", "Psico", "Psíquico", "超能力", "에스퍼"},  // T_PSYCHIC
-  {"Bicho", "Bug", "Insecte", "Käfer", "Coleottero", "Inseto", "虫", "벌레"},  // T_BUG
-  {"Roca", "Rock", "Roche", "Gestein", "Roccia", "Pedra", "岩石", "바위"},  // T_ROCK
-  {"Fantasma", "Ghost", "Spectre", "Geist", "Spettro", "Fantasma", "幽灵", "고스트"},  // T_GHOST
-  {"Dragón", "Dragon", "Dragon", "Drache", "Drago", "Dragão", "龙", "드래곤"},  // T_DRAGON
-  {"Siniestro", "Dark", "Ténèbres", "Unlicht", "Buio", "Sombrio", "恶", "악"},  // T_DARK
-  {"Acero", "Steel", "Acier", "Stahl", "Acciaio", "Aço", "钢", "강철"},  // T_STEEL
-  {"Hada", "Fairy", "Fée", "Fee", "Folletto", "Fada", "妖精", "페어리"},  // T_FAIRY
+  {"Normal", "Normal", "Normal", "Normal", "Normale", "Normal", "一般", "노말", "ノーマル"},  // T_NORMAL
+  {"Fuego", "Fire", "Feu", "Feuer", "Fuoco", "Fogo", "火", "불꽃", "ほのお"},  // T_FIRE
+  {"Agua", "Water", "Eau", "Wasser", "Acqua", "Água", "水", "물", "みず"},  // T_WATER
+  {"Eléctrico", "Electric", "Électrik", "Elektro", "Elettro", "Elétrico", "电", "전기", "でんき"},  // T_ELECTRIC
+  {"Planta", "Grass", "Plante", "Pflanze", "Erba", "Planta", "草", "풀", "くさ"},  // T_GRASS
+  {"Hielo", "Ice", "Glace", "Eis", "Ghiaccio", "Gelo", "冰", "얼음", "こおり"},  // T_ICE
+  {"Lucha", "Fighting", "Combat", "Kampf", "Lotta", "Lutador", "格斗", "격투", "かくとう"},  // T_FIGHTING
+  {"Veneno", "Poison", "Poison", "Gift", "Veleno", "Venenoso", "毒", "독", "どく"},  // T_POISON
+  {"Tierra", "Ground", "Sol", "Boden", "Terra", "Terrestre", "地面", "땅", "じめん"},  // T_GROUND
+  {"Volador", "Flying", "Vol", "Flug", "Volante", "Voador", "飞行", "비행", "ひこう"},  // T_FLYING
+  {"Psíquico", "Psychic", "Psy", "Psycho", "Psico", "Psíquico", "超能力", "에스퍼", "エスパー"},  // T_PSYCHIC
+  {"Bicho", "Bug", "Insecte", "Käfer", "Coleottero", "Inseto", "虫", "벌레", "むし"},  // T_BUG
+  {"Roca", "Rock", "Roche", "Gestein", "Roccia", "Pedra", "岩石", "바위", "いわ"},  // T_ROCK
+  {"Fantasma", "Ghost", "Spectre", "Geist", "Spettro", "Fantasma", "幽灵", "고스트", "ゴースト"},  // T_GHOST
+  {"Dragón", "Dragon", "Dragon", "Drache", "Drago", "Dragão", "龙", "드래곤", "ドラゴン"},  // T_DRAGON
+  {"Siniestro", "Dark", "Ténèbres", "Unlicht", "Buio", "Sombrio", "恶", "악", "あく"},  // T_DARK
+  {"Acero", "Steel", "Acier", "Stahl", "Acciaio", "Aço", "钢", "강철", "はがね"},  // T_STEEL
+  {"Hada", "Fairy", "Fée", "Fee", "Folletto", "Fada", "妖精", "페어리", "フェアリー"},  // T_FAIRY
 };

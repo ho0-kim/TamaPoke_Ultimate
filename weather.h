@@ -21,7 +21,8 @@ struct WxPlace {
 WxPlace wxPlace(double lat, double lon, WxSource source);
 WxPlace wxChoose(WxPlace gps, uint32_t fixedUtc, uint32_t nowUtc, WxPlace ip, WxPlace browser);
 bool parseIpPlace(const char *body, WxPlace &out);
-const char *weatherCity(WxPlace place, bool korean);
+enum class CityLanguage : uint8_t { Latin, Korean, Japanese };
+const char *weatherCity(WxPlace place, CityLanguage language = CityLanguage::Latin);
 constexpr uint8_t WX_HOURS = 12, WX_DAYS = 7;
 constexpr int8_t WX_UNKNOWN = -127;
 struct WxPeriod {

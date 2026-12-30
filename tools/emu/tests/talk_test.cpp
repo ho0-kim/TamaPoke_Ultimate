@@ -19,7 +19,7 @@ static void ck(bool ok,const char*w){printf("%s  %s\n",ok?"PASS":"FAIL",w); if(!
 static uint32_t rnd(uint32_t n){ return n ? (uint32_t)random(n) : 0; }
 
 int main(){
-  // every group has lines, and every line is written in all eight languages
+  // every group has lines, and every line is written in all supported languages
   {
     int total = 0, empty = 0, groups = 0;
     for (uint8_t g = 0; g < TG_COUNT; g++) {

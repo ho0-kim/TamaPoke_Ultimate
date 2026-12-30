@@ -73,9 +73,12 @@ int main(){
   ck(!parseOpenMeteo("[{\"current\":{\"temperature_2m\":5}},{\"current\":{\"weather_code\":0}}]",w),
      "no borrowing fields from the second city");
   ck(!parseOpenMeteo("{\"current\":{\"temperature_2m\":5,\"weather_code\":0}",w), "reject truncated forecast");
+  WxPlace tokyo = wxPlace(35.69,139.69,WX_GPS);
+  ck(!strcmp(weatherCity(tokyo,CityLanguage::Japanese),"東京") &&
+     !strcmp(weatherCity(tokyo),"Tokyo"), "Japanese city names leave the Latin label intact");
   WxPlace gps = wxPlace(37.5665,126.978,WX_GPS), web = wxPlace(35.18,129.08,WX_BROWSER), ip;
-  ck(gps.lat==3757 && gps.lon==12698 && !strcmp(weatherCity(gps,true),"서울") &&
-     !strcmp(weatherCity(web,true),"부산"), "rounded coordinates and offline city names");
+  ck(gps.lat==3757 && gps.lon==12698 && !strcmp(weatherCity(gps,CityLanguage::Korean),"서울") &&
+     !strcmp(weatherCity(web,CityLanguage::Korean),"부산"), "rounded coordinates and offline city names");
   ck(!parseIpPlace(R"({"success":false,"latitude":1,"longitude":2})",ip) &&
      !parseIpPlace(R"({"success":true,"latitude":91,"longitude":2})",ip), "IP failures cannot set a location");
   ck(parseIpPlace(R"({"success":true,"latitude":40.71,"longitude":-74.01})",ip)
