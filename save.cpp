@@ -11,7 +11,7 @@ static_assert(BOX_BLOB_MAX + 8192 <= SAVE_MAX_BYTES && BOX_BLOB_MAX < 65536, "a 
 static bool isBoxKey(const char *k) { return !strcmp(k, BOX_KEY); }
 
 const SaveField SAVE_FIELDS[] = {
-  { "passport", SK_BYTES },
+  { "passport", SK_BYTES }, { "circuit", SK_BYTES },
   // the creature
   { "init", SK_BOOL },  { "full", SK_U8 },    { "joy", SK_U8 },
   { "ene", SK_U8 },     { "hyg", SK_U8 },     { "poop", SK_U8 },

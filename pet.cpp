@@ -1008,8 +1008,7 @@ void Pet::addSteps(uint32_t n) {
   stepHist[0] = stepCount > 0xFFFF ? 0xFFFF : (uint16_t)stepCount;
   if (advSteps < 60000) advSteps += n;          // the adventure route moves too
   {                                             // and the road to the gym, which stops at its leader
-    int8_t gi = gymChallengeIdx();
-    uint32_t cap = gi >= 0 ? gymStepsNeed((uint8_t)gi) : 0;
+    const uint32_t cap = gymWalkTarget();
     uint32_t g = (uint32_t)gymSteps + n;
     gymSteps = (uint16_t)(g > cap ? (gymSteps > cap ? gymSteps : cap) : g);
   }
@@ -2945,13 +2944,10 @@ bool Pet::claimStamp() {
     passport.stops = Passport::legCount + ((uint32_t)passport.stops + 1) % Passport::legCount;
   else
     passport.stops++;
-  const int8_t leader = gymChallengeIdx();
-  if (leader >= 0) {
-    const uint16_t goal = gymStepsNeed(leader);
-    if (gymSteps < goal) {
-      const uint32_t credit = gymSteps + goal / 4;
-      gymSteps = credit < goal ? credit : goal;
-    }
+  const uint16_t goal = gymWalkTarget();
+  if (gymSteps < goal) {
+    const uint32_t credit = gymSteps + goal / 4;
+    gymSteps = credit < goal ? credit : goal;
   }
   save();
   return true;
@@ -4113,7 +4109,7 @@ void Pet::save() {
   prefs.putUInt("advS", advSteps);
   prefs.putUShort("gymS", gymSteps);
   prefs.putUChar("gymV", 2);
-  prefs.putUInt("gymW", gymLastWinDay);
+  prefs.putBytes("circuit", &circuit, sizeof(circuit));
   prefs.putUInt("fshd", fishDay);
   prefs.putUChar("fshn", fishToday);
   prefs.putUInt("mnd", mineDay);
@@ -4460,7 +4456,13 @@ void Pet::load() {
   advSteps = prefs.getUInt("advS", 0);
   gymSteps = prefs.getUShort("gymS", 0);
   if (!prefs.isKey("gymV")) gymSteps = 0;        // phase 35: the free first challenge of phase 34 is taken back
-  gymLastWinDay = prefs.getUInt("gymW", 0);      // phase 36: none in an older save, so no week to wait
+  circuit = {};
+  if (prefs.getBytesLength("circuit") == sizeof(circuit)) {
+    prefs.getBytes("circuit", &circuit, sizeof(circuit));
+    if (circuit.round >= BattleProgress::target) circuit.round = 0;
+    if (circuit.wins > BattleProgress::target) circuit.wins = BattleProgress::target;
+    for (auto &n : circuit.trainers) if (n > BattleProgress::target) n = BattleProgress::target;
+  }
   fishDay = prefs.getUInt("fshd", 0);
   fishToday = prefs.getUChar("fshn", 0);
   mineDay = prefs.getUInt("mnd", 0);

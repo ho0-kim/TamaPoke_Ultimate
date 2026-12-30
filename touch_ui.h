@@ -385,6 +385,7 @@ static uint32_t buttonView() {
   auto page = [view](uint8_t group, uint8_t a = 0, uint8_t b = 0) {
     return view | (uint32_t(group) << 16) | (uint32_t(a) << 8) | b;
   };
+  if (hall::page) return page(28,hall::page,hall::region);
   if (cardOpen) return page(27,cardPage);
   if (weatherPage) return page(1,weatherPage);
   if (partyOpen) return page(2,releaseConfirm,boxOpen ? boxDetail : partyDetail);

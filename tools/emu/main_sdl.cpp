@@ -9,6 +9,8 @@
 #include "party.h"
 #include "battle.h"
 #include "i18n.h"
+#include "battle_hall.h"
+#include "i18n.h"
 #include <chrono>
 #include <string>
 #include <deque>
@@ -310,6 +312,12 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
     startBath();
     bathUntil = millis() + (screen[4] ? 400 : 1700);   // mid-foam, or mid-pop
   }
+  else if (!strcmp(screen, "battles")) hall::enter(hall::Menu);
+  else if (!strcmp(screen, "trainers")) { pet.badges = 1; hall::enter(hall::Trainers); }
+  else if (!strcmp(screen, "tower")) hall::enter(hall::Tower);
+  else if (!strcmp(screen, "cup")) hall::enter(hall::Cup);
+  else if (!strcmp(screen, "practice")) hall::enter(hall::Practice);
+  else if (!strcmp(screen, "encounter")) hall::enter(hall::Encounter);
   else if (!strcmp(screen, "gyms")) { gymOpen = true; }
   else if (!strcmp(screen, "gympick")) { gymOpen = true; gymPick = true; }
   else if (!strcmp(screen, "dexpick")) {

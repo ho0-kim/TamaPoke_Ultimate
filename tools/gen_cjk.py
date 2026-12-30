@@ -20,7 +20,7 @@ import io, os, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BDF = os.path.join(ROOT, "third_party", "fusion-pixel", "bdf-12px-2026.09.25.zip")
-SOURCES = ["net_text.h", "evolution.h", "evolution_ui.h", "i18n.cpp", "TamaPoke.ino", "passport_ui.h", "species_names.h", "move_names.h", "touch_ui.h", "weather_ui.h", "weather_places.h"]
+SOURCES = ["battle_hall.h", "net_text.h", "evolution.h", "evolution_ui.h", "i18n.cpp", "TamaPoke.ino", "passport_ui.h", "species_names.h", "move_names.h", "touch_ui.h", "weather_ui.h", "weather_places.h"]
 CELL = 12
 
 

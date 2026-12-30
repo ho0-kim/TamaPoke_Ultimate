@@ -1,5 +1,6 @@
 #pragma once
 #include "daily.h"
+#include "battle_progress.h"
 #include <stdint.h>
 
 // Timers hold a millis() deadline, with 0 meaning "off". millis() wraps after 49.7
@@ -353,9 +354,8 @@ enum QuestKind : uint8_t { QK_PARK = 0, QK_BEACH, QK_READ, QK_FISH, QK_COOK, QK_
 #define TRIP_MAX_SECS 3600UL
 enum TripTale : uint8_t { TALE_NONE = 0, TALE_COINS, TALE_BALL, TALE_FRIEND, TALE_COOKIE, TALE_SEED, TALE_SOAP, TALE_GRASS, TALE_GREAT, TALE_TRADE, TALE_KINDS };
 #define QUEST_WALK_STEPS 3000    // the "long walk" step
-#define GYM_STEPS_BASE 10000     // phase 36: steps to the first leader ...
+#define GYM_STEPS_BASE 10000
 #define GYM_STEPS_PER 2000       // ... and this much more for each one after
-#define GYM_WEEK_DAYS 7          // at most one new badge a week
 #define QUEST_COINS 30
 #define EASTER_EGGS_PER_DAY 5
 // Trophies: lifetime goals, each pays TROPHY_COINS once. Append at the END:
@@ -1084,27 +1084,32 @@ public:
   bool hasBadge(uint8_t rg, uint8_t i, bool hard) const {
     return (badgeMask(rg, hard) >> i) & 1;
   }
-  // Phase 34: the road to the gym. Walking fills gymSteps; the next leader not
-  // yet beaten on an easy ladder needs gymStepsNeed(its place) of them, and the
-  // first win spends them (the rest carries on). Rematches and hard are free.
-  // Phase 36: about a gym a week. More steps, a week between new badges, and the
-  // road stops filling at the leader it leads to -- nothing piles up for the next.
+  uint32_t battleDay() const { return today(); }
+  BattleProgress circuit;
   uint16_t gymSteps = 0;
-  uint32_t gymLastWinDay = 0;                    // the day of the last NEW easy badge
-  static uint16_t gymStepsNeed(uint8_t i) { return (uint16_t)(GYM_STEPS_BASE + GYM_STEPS_PER * i); }
-  uint8_t gymWaitDays() const {                  // days until the week since the last new badge is up
-    if (!gymLastWinDay) return 0;
-    uint32_t d = today(), open = gymLastWinDay + GYM_WEEK_DAYS;
-    if (d >= open) return 0;
-    uint32_t wait = open - d;                 // a date before the last win: still only a week
-    return wait > GYM_WEEK_DAYS ? GYM_WEEK_DAYS : (uint8_t)wait;
+  static uint16_t gymStepsNeed(uint8_t i) { return GYM_STEPS_BASE + GYM_STEPS_PER * i; }
+  uint16_t gymRemaining(uint8_t rg, uint8_t i) const {
+    if (rg >= GYM_REGIONS || i >= TRAINER_COUNT) return UINT16_MAX;
+    if (i == 0 || hasBadge(rg, i, false)) return 0;
+    const uint8_t wins = circuit.trainers[rg];
+    if (wins >= BattleProgress::target) return 0;
+    uint16_t goal = ((uint32_t)gymStepsNeed(i) * (BattleProgress::target - wins) + 2) / BattleProgress::target;
+    return gymSteps < goal ? goal - gymSteps : 0;
   }
   bool gymStepsOk(uint8_t rg, uint8_t i, bool hard) const {
-    return hard || hasBadge(rg, i, false) || (gymSteps >= gymStepsNeed(i) && !gymWaitDays());
+    return hard || !gymRemaining(rg, i);
   }
   int8_t gymNextIn(uint8_t rg) const {           // the first leader not beaten on easy, or -1
-    for (uint8_t i = 0; i < 13; i++) if (!hasBadge(rg, i, false)) return (int8_t)i;
+    for (uint8_t i = 0; i < TRAINER_COUNT; i++) if (!hasBadge(rg, i, false)) return (int8_t)i;
     return -1;
+  }
+  uint16_t gymWalkTarget() const {
+    int8_t furthest = -1;
+    for (uint8_t r = 0; r < GYM_REGIONS; r++) {
+      const int8_t next = gymNextIn(r);
+      if (next > furthest) furthest = next;
+    }
+    return furthest < 0 ? 0 : gymStepsNeed(furthest);
   }
   uint8_t gymChallengeRegion() const {           // its own region first, else the first unfinished; 0xFF all done
     if (region < GYM_REGIONS && gymNextIn(region) >= 0) return region;
@@ -1112,18 +1117,17 @@ public:
     return 0xFF;
   }
   int8_t gymChallengeIdx() const { uint8_t r = gymChallengeRegion(); return r < GYM_REGIONS ? gymNextIn(r) : -1; }
-  bool gymWalked() const {                       // the steps are done (the week may still be running)
-    int8_t i = gymChallengeIdx();
-    return i >= 0 && gymSteps >= gymStepsNeed((uint8_t)i);
+  bool gymChallengeReady() const {
+    const uint8_t rg = gymChallengeRegion();
+    return rg < GYM_REGIONS && !isEgg() && gymStepsOk(rg, gymNextIn(rg), false);
   }
-  bool gymChallengeReady() const { return gymWalked() && !isEgg() && !gymWaitDays(); }
   void winBadge(uint8_t rg, uint8_t i, bool hard) {
-    if (rg >= GYM_REGIONS) return;
+    if (rg >= GYM_REGIONS || i >= TRAINER_COUNT) return;
     uint16_t bit = (uint16_t)1 << i;
     bool isNew = !hasBadge(rg, i, hard);
-    if (isNew && !hard) {                          // a first easy win spends the walk, and starts the week
+    if (isNew && !hard) {
       gymSteps = 0;
-      gymLastWinDay = today();
+      circuit.trainers[rg] = 0;
     }
     if (rg == 0) { if (hard) badgesHard |= bit; else badges |= bit; }
     else if (hard) badgesHardX[rg - 1] |= bit;

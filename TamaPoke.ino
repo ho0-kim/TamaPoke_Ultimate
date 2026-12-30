@@ -62,6 +62,7 @@
 #include "imu.h"
 #include "steps.h"
 #include "i18n.h"
+#include "battle_hall.h"
 #include "logo.h"
 #include "uifont.h"
 #include "audio.h"
@@ -71,7 +72,7 @@
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
 extern PaintedScene gPainted;   // the painted picture on screen (drawPainted)
 
-#define FW_VERSION "1.17.0-ultimate"
+#define FW_VERSION "1.18.0-ultimate"
 #include "mina.h"
 #include "mina_tiles.h"
 #define PET_CRY_GAP_MS 6000  // minimum time between cries from petting
@@ -570,7 +571,7 @@ bool gymOpen = false;
 bool gymCardOpen = false;   // phase 34: the next leader's challenge card
 bool parentBlocksPlay();
 bool stepsOpen = false;     // phase 35: the steps panel
-int8_t gymToastFor = -1;    // the challenge already announced this boot (region * 16 + leader)
+int8_t gymToastFor = -1;    // the challenge already announced this boot (region and opponent)
 bool gymHard = false;   // which ladder the list is showing
 
 // LAN battle. `lanOpen` is the pairing screen; once both squads are known the
@@ -1507,6 +1508,7 @@ void loop() {
     checkTrophyToast();
     gymReadyToast();
   }
+  hall::check(now);
   studyTick();
   alarmTick();
   placeMusicTick();
@@ -1938,6 +1940,12 @@ void handleSerial() {
                     pet.shiny ? " *SHINY*" : "", pet.ivAtk, pet.ivDef,
                     pet.ivSpe, pet.ivHp);
     }
+    Serial.println("DONE");
+  } else if (line == "HALLCHECK") {
+    BattleProgress test;
+    for (int i = 0; i < 3; ++i) test.finish(Match::Trainer, true, 1, 0);
+    Serial.printf("hallcheck page=%u mode=%u first=%d trainers=%u daily=%u gyms=%u languages=%u\n",
+                  hall::page, (unsigned)hall::mode, pet.gymStepsOk(0,0,false), test.trainers[0], test.daily(1), GYM_REGIONS, LANG_COUNT);
     Serial.println("DONE");
   } else if (line == "BATTLECHECK") {
     Combatant sample, target;
@@ -2554,6 +2562,7 @@ void handleTouch() {
 void openClock();  // prototype
 
 void onSwipeV(int dir) {
+  if (hall::page) { hall::page = hall::Closed; return; }
   if (choiceKind) { closeChoice(); return; }
   if (weatherPage) { weatherPage = 0; return; }
   if (stepsOpen) return;
@@ -2939,6 +2948,7 @@ void onSwipe(int dir) {
   if (choiceKind == CH_BRANCH && !timeUp(millis(), choiceUntil) && moveGuidePage(-dir)) return;
   if (choiceKind) { closeChoice(); return; }
   if (weatherPage) { weatherMove(dir); return; }
+  if (hall::page) { hall::swipe(dir); return; }
   if (stepsOpen) return;
   // The region chooser pages, and it is checked before everything else because
   // it sits on TOP of the starter/gallery/gym screens -- each of which has its
@@ -3021,11 +3031,9 @@ void onSwipe(int dir) {
     return;
   }
   if (!galleryOpen) {
-    // Swipe LEFT is the gym ladder, RIGHT is the party. The Pokedex lost this
-    // gesture: it has a menu row, and gestures are worth more spent on screens
-    // without one.
+    // Home: swipe left for battles, right for the party.
     if (!pet.ceremony && !confirmUntil) {
-      if (dir < 0) { gymOpen = true; gymPick = true; gymPage = 0; rpickPage = 0; }
+      if (dir < 0) hall::enter(hall::Menu);
       else partyOpen = true;
     }
     return;
@@ -3099,6 +3107,8 @@ void onTap(int16_t x, int16_t y) {
   if (alarmRinging) { alarmRinging = false; audioMusic(MUS_NONE); sfxPlay(SFX_TAP); return; }
   if (choiceKind) { choiceTap(x,y); return; }
   if (weatherPage) { weatherTap(x,y); return; }
+  if (hall::page) { hall::tap(x, y); return; }
+  if (hall::intercept(x, y)) return;
   // mid-shower, a finger pops the bubbles
   if (bathUntil && !pet.awaitingStarter() && uiCurrentScreen() == SCR_MAIN && bathTap(x, y)) return;
   if (sweepUntil && uiCurrentScreen() == SCR_MAIN) return;   // the broom is busy
@@ -3198,18 +3208,15 @@ void onTap(int16_t x, int16_t y) {
       int ry = GYM_ROW_Y(i);
       if (x < 70 || x > 396 || y < ry || y > ry + 44) continue;
       if (!gymUnlocked(idx, gymHard)) { sfxPlay(SFX_DENY); return; }
-      if (!pet.gymStepsOk(gymRegion, idx, gymHard)) {        // phase 34: walk there first
-        sfxPlay(SFX_DENY);
-        if (pet.gymSteps >= Pet::gymStepsNeed(idx)) {       // phase 36: walked, the week is not up
-          fpShowToast(S_GYM_WAIT_1, UI_BAR_WARN);
-          gymWaitText(fpToastText, sizeof(fpToastText));
-        } else {
-          fpShowToast(S_STEPS_TO_FMT, UI_BAR_WARN);
-          fpToastNum = Pet::gymStepsNeed(idx) - pet.gymSteps;
-        }
+      if (!pet.gymStepsOk(gymRegion, idx, gymHard)) {
+        sfxPlay(SFX_TAP);
+        gymOpen = false;
+        hall::region = gymRegion;
+        hall::enter(hall::Trainers);
         return;
       }
       sfxPlay(SFX_TAP);
+      if (fpBlockedBySick()) return;
       if (!fitToFight()) { sfxPlay(SFX_DENY); fpShowToast(S_NEEDS_CENTER, UI_BAR_WARN); return; }
       gymOpen = false;
       pickTrainer = idx;
@@ -5386,7 +5393,7 @@ RTC_NOINIT_ATTR uint32_t gCrumbHeap;
 
 // Which screen is on the panel RIGHT NOW, in the same order render() tests.
 uint8_t uiCurrentScreen() {
-  if (weatherPage) return SCR_MENU;
+  if (weatherPage || hall::page) return SCR_MENU;
   if (pet.awaitingStarter()) return starterRegionDone ? SCR_STARTER : SCR_REGION;
   if (galleryOpen) return galleryPick ? SCR_DEXPICK : SCR_GALLERY;
   if (movePickOpen) return SCR_MOVEPICK;
@@ -5516,6 +5523,8 @@ void render() {
   if (gStandbyOn) { renderStandby(); return; }
   if (weatherPage && (pet.awaitingStarter() || pet.ceremony || pet.hasLearnOffer() || pet.isEgg())) weatherPage = 0;
   if (weatherPage) { renderWeather(); return; }
+  if (hall::page && (pet.awaitingStarter() || pet.ceremony || pet.hasLearnOffer())) hall::page = hall::Closed;
+  if (hall::page) { hall::render(); return; }
   if (pet.awaitingStarter()) {  // first game: region, then starter
     if (!starterRegionDone) renderRegionPick(RPICK_FOR_START);
     else renderStarterSelect();
@@ -5612,6 +5621,7 @@ void render() {
   }
   if (placeScene) {
     renderPlace();
+    hall::banner();
     return;
   }
   if (arcadeView) {
@@ -5857,6 +5867,7 @@ void render() {
     if (albumSave(gfx->getFramebuffer())) { sfxPlay(SFX_TAP); fpShowToast(S_PHOTO_SAVED, UI_BAR_OK); }
   }
   drawFpToast();
+  hall::banner();
   drawHatPad();
   if (menuOpen) drawMenu();
   if (choiceKind) drawChoiceDialog();
@@ -7569,7 +7580,8 @@ bool fitToFight() {
 // Called the moment a fight ends, whichever way, so an unplug cannot undo it.
 // Friendly fights over the radio never change anyone's health.
 static void btlCommitResult(bool won) {
-  if (btlLink || !btlSquadN) return;
+  if (btlLink || !btlSquadN || hall::mode == Match::Practice) return;
+  hall::finish(won);
   if (btlSquadAt < btlSquadN) btlSquad[btlSquadAt] = btlYou;
   bool petChanged = false, partyChanged = false;
   for (uint8_t i = 0; i < btlSquadN; i++) {
@@ -7585,7 +7597,7 @@ static void btlCommitResult(bool won) {
     pet.gainExperience(btlTrainer < 0 ? ExpRules::battle : btlHard ? ExpRules::hardGym : ExpRules::gym);
     petChanged = true;
   }
-  if (petChanged) pet.saveNow();
+  if (petChanged || won || hall::mode != Match::Normal) pet.saveNow();
   if (partyChanged) party.save();
 }
 
@@ -7627,6 +7639,8 @@ uint8_t squadCap(uint8_t idx, bool hard) {
 // A fight against another device. The squads are already exchanged; the host
 // owns resolution and the guest renders what it is sent.
 void startLinkBattle() {
+  hall::mode = Match::Normal;
+  hall::prize = 0;
   if (!lan.mineN || !lan.theirsN) return;
   // Rebuilt from lan.mine, NOT from squadMask. What we fight with has to be
   // exactly what the peer was told we have -- rebuilding from the party would
@@ -7665,6 +7679,8 @@ void startLinkBattle() {
 }
 
 void startTrainerBattle(uint8_t idx, bool hard) {
+  hall::mode = Match::Normal;
+  hall::prize = 0;
   if (idx >= TRAINER_COUNT || pet.isEgg() || pet.ceremony != CER_NONE) return;
   if (fpBlockedBySick()) return;
   btlRegion = gymRegion;   // latch the ladder: the fight, badge and next foe must all read this one
@@ -7706,10 +7722,13 @@ void startTrainerBattle(uint8_t idx, bool hard) {
 
 // ivs: the foe's, all four. shiny and ivs come from a wild roll; a plain fight uses 20.
 static bool startBattleAs(int16_t dex, uint8_t lvl, bool shiny, const uint8_t *ivs) {
+  hall::mode = Match::Normal;
+  hall::prize = 0;
   if (pet.isEgg() || pet.ceremony != CER_NONE) return false;
   if (dex < 1 || dex > DEX_COUNT) return false;
   buildSquad(0, TRAINER_TEAM_MAX, 0xFFFF);
   if (!btlSquadN) return false;
+  btlHard = false;
   btlTrainer = -1;    // not a gym fight, even straight after one
   btlWild = false;
   // The opponent is built through Pet so it gets the same stat formula and the
@@ -7782,7 +7801,7 @@ bool startWildBattle() {
   }
   uint16_t lo = 1, hi = DEX_COUNT;   // every region with its sprite pack on the card (wildSpeciesOk filters)
   uint8_t tier = wildTierForRoll((uint8_t)random(100));
-  int16_t dex = wildPickSpecies(lo, hi, tier, (uint32_t)random(100000), wildSpeciesOk);
+  int16_t dex = hall::pick(tier);
   if (!dex) dex = wildPickSpecies(lo, hi, R_COMUN, (uint32_t)random(100000), wildSpeciesOk);
   if (!dex) dex = wildPickSpecies(lo, hi, R_EVO, (uint32_t)random(100000), wildSpeciesOk);
   if (!dex) { sfxPlay(SFX_DENY); fpShowToast(S_WILD_NONE, UI_BAR_WARN); return false; }
@@ -7901,6 +7920,7 @@ void btlThrowWith(uint8_t kind, uint8_t roll) {
   sfxPlay(SFX_MEDAL);
   btlSay(T(S_WILD_CAUGHT), battleName(btlFoe));
   if (!toTeam) btlSay("%s", T(S_WILD_TO_BOX));
+  if (hall::prize) btlSay("+%u %s", hall::prize, T(S_COINS));
 }
 
 // The guest's whole turn: copy in what the host resolved and play the same
@@ -8056,7 +8076,7 @@ static void btlResolve(uint8_t yourMove) {
       if (&actor == &btlYou) yourMove = 0;
       else foeMove = 0;
     }
-    if (btlLink || btlSquadAt >= btlSquadN || btlSquadSrc[btlSquadAt] || lg.skipped || lg.hurtSelf || lg.charged) return;
+    if (btlLink || hall::mode == Match::Practice || btlSquadAt >= btlSquadN || btlSquadSrc[btlSquadAt] || lg.skipped || lg.hurtSelf || lg.charged) return;
     if (&actor == &btlYou) {
       pet.recordEvolution(EvoTask::Uses, 1, lg.move);
       if (lg.crit && lg.damage) pet.recordEvolution(EvoTask::Critical);
@@ -8093,7 +8113,8 @@ static void btlResolve(uint8_t yourMove) {
     btlSwapWho = 1;
     return;
   }
-  if (btlFoe.fainted() && btlTrainer >= 0 && btlFoeAt + 1 < BTL_TRAINERS[btlTrainer].count) {
+  if (btlFoe.fainted() && ((btlTrainer >= 0 && btlFoeAt + 1 < BTL_TRAINERS[btlTrainer].count) ||
+      (hall::mode != Match::Normal && btlFoeAt + 1 < hall::count))) {
     btlFaintUntil[1] = millis() + BTL_FAINT_MS;
     btlSwapWho = 1;
     return;
@@ -8132,6 +8153,7 @@ static void btlResolve(uint8_t yourMove) {
     if (btlLink) { btlSay("%s", btlWon ? T(S_BTL_WIN) : T(S_BTL_LOSE)); return; }
     if (btlWon && btlTrainer >= 0) { btlWinUntil = millis() + 60000; return; }
     btlSay("%s", btlWon ? T(S_BTL_WIN) : T(S_BTL_LOSE));
+    if (hall::prize) btlSay("+%u %s", hall::prize, T(S_COINS));
     if (btlWon && btlWild && random(100) < WILD_DROP_PCT) {
       pet.addBall(0);
       btlSay("%s", T(S_WILD_DROP));
@@ -8319,6 +8341,10 @@ void renderWin() {
     }
   }
   snprintf(l, sizeof(l), T(S_BADGES_FMT), pet.badgeCountIn(btlRegion, btlHard));
+  if (hall::prize) {
+    const size_t used = strlen(l);
+    snprintf(l + used, sizeof(l) - used, "  +%u %s", hall::prize, T(S_COINS));
+  }
   uiTextFit(UIF_SMALL, CX, 330, l, UI_INK, 1, 300);
 
   // what the win was worth beyond the badge
@@ -8503,7 +8529,7 @@ void renderBattle() {
       gfx->drawRoundRect(x, y, BTL_CELL_W, BTL_CELL_H, 10, UI_INK);
       uiTextFit(UIF_SMALL, x + BTL_CELL_W / 2, y + 28, low[i], UI_INK, 1, BTL_CELL_W - 12);
     }
-    if (!btlLink) {
+    if (!btlLink && hall::mode != Match::Practice) {
       pressPaint.rect(BTL_BACK_X, BTL_BACK_Y, BTL_BACK_W, BTL_BACK_H, 11, UI_BAR_OK);
       gfx->drawRoundRect(BTL_BACK_X, BTL_BACK_Y, BTL_BACK_W, BTL_BACK_H, 11, UI_INK);
       uiTextFit(UIF_SMALL, CX, BTL_BACK_Y + 28, T(S_BAG), UI_INK, 1, BTL_BACK_W-12);
@@ -8591,15 +8617,16 @@ static void btlDoSwap() {
     btlEnterUntil[1] = now + BTL_ENTER_MS;
     btlSay(T(S_BTL_SENDS), lan.peerName, battleName(btlFoe));
   } else if (btlSwapWho == 1) {
-    const Trainer &t = BTL_TRAINERS[btlTrainer];
     btlFoeAt++;
-    foeFromSpecies(btlFoe, t.team[btlFoeAt].dex, t.team[btlFoeAt].level,
+    const TrainerMon mon = btlTrainer >= 0 ? BTL_TRAINERS[btlTrainer].team[btlFoeAt] :
+      TrainerMon{hall::foes[btlFoeAt], hall::level};
+    foeFromSpecies(btlFoe, mon.dex, mon.level,
                    btlHard ? HARD_IV : EASY_IV);
     btlHpShown[1] = btlFoe.maxHp;
     btlSyncSprite(1, btlFoe);
     btlLungeUntil[1] = btlHitUntil[1] = btlFaintUntil[1] = 0;
     btlEnterUntil[1] = now + BTL_ENTER_MS;
-    btlSay(T(S_BTL_SENDS), gymLabel(btlRegion, btlTrainer), battleName(btlFoe));
+    btlSay(T(S_BTL_SENDS), btlTrainer >= 0 ? gymLabel(btlRegion, btlTrainer) : hall::text(hall::Challenge), battleName(btlFoe));
   } else if (btlSwapWho == 0) {
     btlSquad[btlSquadAt] = btlYou;     // remember how battered it was
     btlSquadAt++;
@@ -8662,6 +8689,7 @@ static void btlRun() {
   audioMusic(MUS_NONE);
   if (btlLink) { lanLeave(); btlLink = false; lanOpen = true; }
   battleOpen = false;
+  hall::returnAfterMatch();
   btlMenu = 0;
 }
 
@@ -8682,6 +8710,7 @@ void battleTap(int16_t x, int16_t y) {
       btlFreeSprites();
       audioMusic(MUS_NONE);   // the win tune used to play on over the main screen, with no way to stop it
       battleOpen = false;
+      hall::returnAfterMatch();
       // Back to the LAN screen rather than all the way out: that is where a
       // rematch is offered, and re-pairing for every fight would be tedious.
       if (btlLink) { btlLink = false; lanOpen = true; }
@@ -8717,7 +8746,7 @@ void battleTap(int16_t x, int16_t y) {
       sfxPlay(SFX_TAP);
       return;
     }
-    if (!btlLink && x >= BTL_BACK_X && x <= BTL_BACK_X + BTL_BACK_W &&
+    if (!btlLink && hall::mode != Match::Practice && x >= BTL_BACK_X && x <= BTL_BACK_X + BTL_BACK_W &&
         y >= BTL_BACK_Y && y <= BTL_BACK_Y + BTL_BACK_H) {
       sfxPlay(SFX_TAP);
       btlMenu = BTL_BAG;
@@ -9424,16 +9453,11 @@ void renderGyms() {
     gfx->drawRoundRect(70, y, 326, 44, 10, open_ ? UI_INK : UI_TRACK_TEXT);
     const int labelX = drawGymPortrait(gymRegion, idx, 77, y + 2, 1) ? 124 : 84;
     uiTextFit(UIF_TINY, labelX, y + 19, gymLabel(gymRegion, idx), open_ ? UI_INK : UI_TRACK_TEXT, 0, 354 - labelX);
-    if (open_ && !pet.gymStepsOk(gymRegion, idx, gymHard)) {   // phase 34: the steps still to walk
+    if (open_ && !pet.gymStepsOk(gymRegion, idx, gymHard)) {
       char st[48];
-      if (pet.gymSteps >= Pet::gymStepsNeed(idx)) {          // phase 36: walked, waiting (the short form fits the row)
-        uint8_t wd = pet.gymWaitDays();
-        if (wd <= 1) snprintf(st, sizeof(st), "%s", T(S_GYM_WAIT_SHORT_1));
-        else snprintf(st, sizeof(st), T(S_GYM_WAIT_SHORT_FMT), (unsigned)wd);
-      }
-      else snprintf(st, sizeof(st), T(S_STEPS_TO_FMT), (unsigned)(Pet::gymStepsNeed(idx) - pet.gymSteps));
+      snprintf(st, sizeof(st), T(S_STEPS_TO_FMT), (unsigned)pet.gymRemaining(gymRegion, idx));
       uiTextFit(UIF_TINY, labelX, y + 38, st, UI_BAR_WARN, 0, 304 - labelX);
-      gfx->fillRect(306, y + 24, 86, 18, UI_BG_DAY);         // the level stays readable beside a long wait text
+      gfx->fillRect(306, y + 24, 86, 18, UI_BG_DAY);
     } else uiTextFit(UIF_TINY, labelX, y + 38, open_ ? gymLabel(gymRegion, idx, true) : T(S_LOCKED), UI_TRACK_TEXT, 0, 264 - labelX);
     // the level of the strongest creature: the honest measure of the wall
     uint8_t top = 0;
@@ -10448,7 +10472,7 @@ static uint16_t gymWalkPermille() {
   int8_t i = pet.gymChallengeIdx();
   if (i < 0) return 0;
   uint32_t need = Pet::gymStepsNeed((uint8_t)i);
-  return (uint16_t)(pet.gymSteps >= need ? 1000 : (uint32_t)pet.gymSteps * 1000 / need);
+  return (need - pet.gymRemaining(pet.gymChallengeRegion(), i)) * 1000 / need;
 }
 
 // the way to the next leader: a dial at the right edge whose gold arc fills as
@@ -10472,21 +10496,7 @@ bool drawGymDial(uint16_t ink) {
   gfx->fillTriangle(bx, by + 9, bx - 8, by, bx + 8, by, UI_BAR_WARN);
   gfx->drawLine(bx, by - 9, bx + 8, by, ink); gfx->drawLine(bx + 8, by, bx, by + 9, ink);
   gfx->drawLine(bx, by + 9, bx - 8, by, ink); gfx->drawLine(bx - 8, by, bx, by - 9, ink);
-  if (pet.gymWalked() && pet.gymWaitDays()) {          // phase 36: walked, the week still running
-    int cx = GYMBTN_X + 16, cy = GYMBTN_Y - 16;
-    gfx->fillCircle(cx, cy, 9, UI_WHITE);
-    gfx->drawCircle(cx, cy, 9, ink);
-    gfx->drawLine(cx, cy, cx, cy - 6, ink);
-    gfx->drawLine(cx, cy, cx + 4, cy + 2, ink);
-  }
   return true;
-}
-
-// "Steps done! The challenge comes in N days" -- or tomorrow
-void gymWaitText(char *b, size_t n) {
-  uint8_t d = pet.gymWaitDays();
-  if (d <= 1) snprintf(b, n, "%s", T(S_GYM_WAIT_1));
-  else snprintf(b, n, T(S_GYM_WAIT_FMT), (unsigned)d);
 }
 
 bool gymDialHit(int16_t x, int16_t y) {
@@ -10534,10 +10544,11 @@ bool gymButtonHit(int16_t x, int16_t y) {
 
 // announced once a boot, when the challenge is ready and the main screen is up
 void gymReadyToast() {
-  if (!pet.gymChallengeReady() || uiCurrentScreen() != SCR_MAIN || fpToastUntil) return;
+  if (pet.atWork() || pet.sleeping || pet.tripTale || !pet.gymChallengeReady() || uiCurrentScreen() != SCR_MAIN || fpToastUntil) return;
   uint8_t rg = pet.gymChallengeRegion();
   int8_t i = pet.gymChallengeIdx();
-  int8_t key = (int8_t)(rg * 16 + i);
+  if (!i) return;  // The first leader is always available.
+  int8_t key = (int8_t)(rg * TRAINER_COUNT + i);
   if (gymToastFor == key) return;
   gymToastFor = key;
   fpShowToast(S_GYM_CHALLENGE_FMT, UI_BAR_OK);
@@ -12782,18 +12793,15 @@ void renderSteps() {
     snprintf(b, sizeof(b), "%s - %s", gymLabel(rg, gi), st);
     uiTextFit(UIF_TINY, L, PANEL_Y + 199, b, UI_TRACK_TEXT, 0, W);
     uint16_t need = Pet::gymStepsNeed((uint8_t)gi);
-    drawPmBar(L, PANEL_Y + 204, W - 118, 10, pet.gymSteps, need, C565(0xff, 0xcb, 0x05));
-    snprintf(b, sizeof(b), "%u/%u", (unsigned)(pet.gymSteps < need ? pet.gymSteps : need), (unsigned)need);
+    drawPmBar(L, PANEL_Y + 204, W - 118, 10, need - pet.gymRemaining(rg, gi), need, C565(0xff, 0xcb, 0x05));
+    snprintf(b, sizeof(b), "%u/%u", (unsigned)(need - pet.gymRemaining(rg, gi)), (unsigned)need);
     uiText(UIF_TINY, L + W, PANEL_Y + 214, b, UI_INK, 2);
     if (pet.gymChallengeReady()) {
       pressPaint.rect(L, STP_FIGHT_Y, W, STP_FIGHT_H, 12, UI_BAR_BAD);
       gfx->drawRoundRect(L, STP_FIGHT_Y, W, STP_FIGHT_H, 12, UI_INK);
       uiTextFit(UIF_SMALL, CX, uiMidY(UIF_SMALL, STP_FIGHT_Y, STP_FIGHT_H), T(S_READY_FIGHT), UI_WHITE, 1, W - 20);
-    } else if (pet.gymWalked()) {                          // phase 36: the week is still running
-      gymWaitText(b, sizeof(b));
-      uiTextFit(UIF_TINY, CX, PANEL_Y + 238, b, UI_BAR_OK, 1, W);
     } else {
-      snprintf(b, sizeof(b), T(S_STEPS_TO_FMT), (unsigned)(need - pet.gymSteps));
+      snprintf(b, sizeof(b), T(S_STEPS_TO_FMT), (unsigned)pet.gymRemaining(rg, gi));
       uiTextFit(UIF_TINY, CX, PANEL_Y + 238, b, UI_BAR_WARN, 1, W);
     }
   } else {
@@ -14513,7 +14521,7 @@ void drawBathDuck() {
 #define DEX_CHANSEY 113           // the nurse
 enum : uint8_t { PLACE_NONE = 0, PLACE_PARK, PLACE_STORE, PLACE_CENTER, PLACE_GARDEN, PLACE_SCHOOL, PLACE_TEETH,
                  PLACE_LAKE, PLACE_ADVENTURE, PLACE_KITCHEN,
-                 PLACE_BEACH, PLACE_LIBRARY, PLACE_MUSIC, PLACE_CONTEST, PLACE_ARCADE, PLACE_JOBS, PLACE_NURSERY, PLACE_GRASS, PLACE_TRIP, PLACE_STADIUM, PLACE_MINE };
+                 PLACE_BEACH, PLACE_LIBRARY, PLACE_MUSIC, PLACE_CONTEST, PLACE_ARCADE, PLACE_JOBS, PLACE_NURSERY, PLACE_GRASS, PLACE_TRIP, PLACE_STADIUM, PLACE_MINE, PLACE_HALL };
 
 uint32_t placeAnimUntil = 0;      // the park walk animation
 // An action's animation (phase 28): what is playing, when it began, where, and in
@@ -14553,7 +14561,8 @@ void mapMenuTap(int16_t x, int16_t y) {
   if (pl < 0) return;
   sfxPlay(SFX_TAP);
   mapOpen = false;
-  if (pl == PLACE_GRASS) { startWildBattle(); return; }
+  if (pl == PLACE_HALL) { hall::enter(hall::Menu); return; }
+  if (pl == PLACE_GRASS) { hall::terrain = T_NONE; startWildBattle(); return; }
   if (pl == PLACE_TRIP) { startTripFromMap(); return; }
   if (pl == PLACE_STADIUM) { openStadium(); return; }
   if (pl == PLACE_ARCADE) { if (!fpBlockedBySick()) trainOpen = true; return; }   // the arcade is the games menu
@@ -15836,7 +15845,7 @@ static const char *const SPR_PLACE_MINE[16] = {
 static const uint8_t MAP_PLACE[MAP_PAGES][MAP_TILES] = {
   { PLACE_PARK, PLACE_STORE, PLACE_CENTER, PLACE_GARDEN, PLACE_SCHOOL, PLACE_LAKE, PLACE_ADVENTURE, PLACE_KITCHEN },
   { PLACE_BEACH, PLACE_LIBRARY, PLACE_MUSIC, PLACE_CONTEST, PLACE_ARCADE, PLACE_JOBS, PLACE_NURSERY, PLACE_GRASS },
-  { PLACE_TRIP, PLACE_STADIUM, PLACE_MINE, PLACE_NONE, PLACE_NONE, PLACE_NONE, PLACE_NONE, PLACE_NONE },
+  { PLACE_TRIP, PLACE_STADIUM, PLACE_MINE, PLACE_HALL, PLACE_NONE, PLACE_NONE, PLACE_NONE, PLACE_NONE },
 };
 
 void renderMapGrid() {
@@ -15844,12 +15853,12 @@ void renderMapGrid() {
   static const char *const *const ICON[MAP_PAGES][MAP_TILES] = {
     { SPR_PLACE_TREE, SPR_ICON_COIN, SPR_PLACE_CROSS, SPR_PLACE_SPROUT, SPR_ICON_MISSION, SPR_PLACE_FISH, SPR_PLACE_FLAG, SPR_PLACE_POT },
     { SPR_DEC_DUCK, SPR_ICON_DIARY, SPR_CARE_NOTE, SPR_ACC_MEDAL, SPR_CAT_ARCADE, SPR_FURN_CLOCK, SPR_PLACE_NURSERY, SPR_PLACE_GRASS },
-    { SPR_PLACE_TRIP, SPR_PLACE_STADIUM, SPR_PLACE_MINE },
+    { SPR_PLACE_TRIP, SPR_PLACE_STADIUM, SPR_PLACE_MINE, SPR_ACC_MEDAL },
   };
   static const StrId NAME[MAP_PAGES][MAP_TILES] = {
     { S_PLACE_PARK, S_SHOP, S_CENTER_SHORT, S_PLACE_GARDEN, S_PLACE_SCHOOL, S_PLACE_LAKE, S_PLACE_ADVENTURE, S_PLACE_KITCHEN },
     { S_PLACE_BEACH, S_PLACE_LIBRARY, S_PLACE_MUSIC, S_PLACE_CONTEST, S_PLACE_ARCADE, S_PLACE_JOBS, S_PLACE_NURSERY, S_PLACE_GRASS },
-    { S_PLACE_TRIP, S_PLACE_STADIUM, S_PLACE_MINE },
+    { S_PLACE_TRIP, S_PLACE_STADIUM, S_PLACE_MINE, S_BATTLE },
   };
   uint16_t lit = lerp565(UI_BAR_OK, UI_WHITE, 4, 8);
   uint8_t pg = mapPage % MAP_PAGES;
@@ -19772,3 +19781,5 @@ void sweepOldTimers(uint32_t now) {
 }
 
 #include "touch_ui.h"
+
+#include "battle_hall_ui.h"
