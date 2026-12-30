@@ -26,6 +26,7 @@
 #include "types.h"
 #include "moves.h"
 #include "battle.h"
+#include "battle_team.h"
 #include "trainers.h"
 #include "gym_portraits.h"
 #include "restored_ids.h"
@@ -731,18 +732,20 @@ bool pickHard = false;
 bool lanWantHost = true;   // which button opened the picker
 uint16_t squadMask = 0xFFFF;   // everything, until the player says otherwise
 uint8_t pickPage = 0;
+static BattleLineup lineup;
 #define PICK_PER_PAGE 6
 #define PICK_CELL_W 150
 #define PICK_CELL_H 74
 #define PICK_X(i) (78 + ((i) % 2) * (PICK_CELL_W + 10))
 #define PICK_Y(i) (86 + ((i) / 2) * (PICK_CELL_H + 6))
 #define PICK_GO_Y 350
-// BACK beside FIGHT on the team-select screen. There was no way out of it but a
-// swipe, which is invisible -- the same complaint as everywhere else.
-#define PICK_BTN_W 155
+#define PICK_BTN_W 100
 #define PICK_BTN_H UI_TAP_MIN
-#define PICK_BACK_X (233 - PICK_BTN_W - 7)
-#define PICK_GO_X (233 + 7)
+#define PICK_BACK_X 75
+#define PICK_ORDER_X 183
+#define PICK_GO_X 289
+#define PICK_GO_W 108
+static_assert(PICK_PER_PAGE == TRAINER_TEAM_MAX, "Adjust team grid for the battle limit");
 bool playerOpen = false;
 // One badge page per gym region, then the medals. Three ladders will not fit on
 // one page, and the page you are on IS the region -- no extra control needed,
@@ -1941,6 +1944,15 @@ void handleSerial() {
                     pet.ivSpe, pet.ivHp);
     }
     Serial.println("DONE");
+  } else if (line == "TEAMCHECK") {
+    BattleLineup sample;
+    sample.toggleEdit();
+    sample.selectPosition(0);
+    sample.selectPosition(5);
+    Serial.printf("teamcheck lead=%u last=%u slots=%u pick=%u edit=%u size=%u current=%u switch=%u\n",
+                  sample.sources[0]+1, sample.sources[5]+1, TRAINER_TEAM_MAX, pickOpen, lineup.editing,
+                  battleOpen ? btlSquadN : 0, battleOpen ? btlSquadAt+1 : 0, battleOpen && btlMenu == 2);
+    Serial.println("DONE");
   } else if (line == "HALLCHECK") {
     BattleProgress test;
     for (int i = 0; i < 3; ++i) test.finish(Match::Trainer, true, 1, 0);
@@ -2580,7 +2592,11 @@ void onSwipeV(int dir) {
   }
   if (battleOpen) return;   // no swiping out of a fight
   if (tourOpen) { tourLeaveIfIdle(); return; }   // swiping up leaves the Stadium between events
-  if (pickOpen) { pickOpen = false; return; }
+  if (pickOpen) {
+    if (lineup.editing) lineup.toggleEdit();
+    else pickOpen = false;
+    return;
+  }
   if (lanOpen) {
     if (lan.trading && lan.live() && !lan.trade.canLeave()) return;
     lanLeave(); lanOpen = false; return;
@@ -2970,6 +2986,7 @@ void onSwipe(int dir) {
   }
   if (battleOpen) return;   // no swiping out of a fight
   if (pickOpen) {   // horizontal pages the candidates, as everywhere else
+    if (lineup.editing) { lineup.toggleEdit(); return; }
     uint8_t pages = (pickCandidates() + PICK_PER_PAGE - 1) / PICK_PER_PAGE;
     if (!pages) pages = 1;
     int p = (int)pickPage + (dir > 0 ? -1 : 1);
@@ -7602,31 +7619,32 @@ static void btlCommitResult(bool won) {
   if (partyChanged) party.save();
 }
 
-static void buildSquad(uint8_t maxLvl, uint8_t maxCount, uint16_t mask) {
-  btlSquadN = 0;
-  btlSquadAt = 0;
+static void buildSquad(uint8_t maxLvl, uint8_t maxCount, TeamSource source) {
+  const bool usePicker = source != TeamSource::Default;
+  const bool friendly = source == TeamSource::Link;
+  btlSquadN = btlSquadAt = 0;
   btlPetIn = false;
   if (maxCount > TRAINER_TEAM_MAX) maxCount = TRAINER_TEAM_MAX;
-  if (!pet.isEgg() && btlSquadN < maxCount && (mask & 1) && pet.hpPct > 0) {   // a fainted one sits out
-    Pet tmp = pet;                       // a copy: the real pet is untouched
-    if (maxLvl && tmp.level() > maxLvl)
-      tmp.setLevel(maxLvl);
-    combatantFromPet(btlSquad[btlSquadN], tmp);
-    btlApplyHp(btlSquad[btlSquadN], pet.hpPct);
-    btlSquadSrc[btlSquadN] = 0;
-    btlSquadHp0[btlSquadN] = btlSquad[btlSquadN].hp;
-    btlSquadN++;
-    btlPetIn = true;      // the training reward goes to whoever fought for it
-  }
-  for (int i = 0; i < PARTY_SLOTS && btlSquadN < maxCount; i++) {
-    if (party.slots[i].empty() || !(mask & (1 << (i + 1))) || party.hpPct[i] == 0) continue;
-    PartyMon m = party.slots[i];
-    if (maxLvl && m.level > maxLvl) m.level = maxLvl;
-    combatantFromParty(btlSquad[btlSquadN], m);
-    btlApplyHp(btlSquad[btlSquadN], party.hpPct[i]);
-    btlSquadSrc[btlSquadN] = (uint8_t)(i + 1);
-    btlSquadHp0[btlSquadN] = btlSquad[btlSquadN].hp;
-    btlSquadN++;
+  for (uint8_t pos = 0; pos < BattleLineup::size && btlSquadN < maxCount; ++pos) {
+    const uint8_t src = usePicker ? lineup.sources[pos] : pos;
+    if (usePicker && !(squadMask & (1 << src))) continue;
+    Combatant &c = btlSquad[btlSquadN];
+    if (!src) {
+      if (pet.isEgg() || (!friendly && !pet.hpPct)) continue;
+      Pet tmp = pet;
+      if (maxLvl && tmp.level() > maxLvl) tmp.setLevel(maxLvl);
+      combatantFromPet(c, tmp);
+      if (!friendly) btlApplyHp(c, pet.hpPct);
+      btlPetIn = true;
+    } else {
+      PartyMon m = party.slots[src-1];
+      if (m.empty() || (!friendly && !party.hpPct[src-1])) continue;
+      if (maxLvl && m.level > maxLvl) m.level = maxLvl;
+      combatantFromParty(c, m);
+      if (!friendly) btlApplyHp(c, party.hpPct[src-1]);
+    }
+    btlSquadSrc[btlSquadN] = src;
+    btlSquadHp0[btlSquadN++] = c.hp;
   }
   if (btlSquadN) btlYou = btlSquad[0];
 }
@@ -7692,7 +7710,7 @@ void startTrainerBattle(uint8_t idx, bool hard) {
   // BOTH ladders cap your level to the leader's best. Without it a L73 team
   // walks every trainer at 100% and the type chart never matters. Hard adds the
   // size cap on top, plus a smarter AI and better opposing IVs.
-  buildSquad(top, hard ? tr.count : TRAINER_TEAM_MAX, squadMask);
+  buildSquad(top, hard ? tr.count : TRAINER_TEAM_MAX, TeamSource::Gym);
   if (!btlSquadN) {
     if (!fitToFight()) { sfxPlay(SFX_DENY); fpShowToast(S_NEEDS_CENTER, UI_BAR_WARN); }
     return;
@@ -7727,7 +7745,7 @@ static bool startBattleAs(int16_t dex, uint8_t lvl, bool shiny, const uint8_t *i
   hall::prize = 0;
   if (pet.isEgg() || pet.ceremony != CER_NONE) return false;
   if (dex < 1 || dex > DEX_COUNT) return false;
-  buildSquad(0, TRAINER_TEAM_MAX, 0xFFFF);
+  buildSquad(0, TRAINER_TEAM_MAX, TeamSource::Default);
   if (!btlSquadN) return false;
   btlHard = false;
   btlTrainer = -1;    // not a gym fight, even straight after one
@@ -8459,6 +8477,43 @@ static void btlDrawMoves() {
   }
 }
 
+static bool teamCellHit(uint8_t i, int x, int y) {
+  return x >= PICK_X(i) && x < PICK_X(i) + PICK_CELL_W &&
+         y >= PICK_Y(i) && y < PICK_Y(i) + PICK_CELL_H;
+}
+
+static void teamButton(int x, int w, const char *label, uint16_t fill, bool enabled) {
+  pressPaint.rect(x, PICK_GO_Y, w, PICK_BTN_H, 12, enabled ? fill : 0xDEFB, enabled);
+  gfx->drawRoundRect(x, PICK_GO_Y, w, PICK_BTN_H, 12, UI_INK);
+  uiTextFit(UIF_SMALL, x + w/2, PICK_GO_Y + 28, label, enabled ? UI_INK : 0x8410, 1, w-10);
+}
+
+static void teamTypes(int x, int y, int16_t dex) {
+  const auto &d = DEX_TBL[dex];
+  const bool dual = d.type2 != T_NONE;
+  int first = 138;
+  if (dual) {
+    int a = uiTextWidth(UIF_TINY, typeName(d.type1));
+    int b = uiTextWidth(UIF_TINY, typeName(d.type2));
+    first = 68 + (a-b)/2;
+  }
+  for (int i = 0; i < (dual ? 2 : 1); ++i) {
+    uint8_t t = i ? d.type2 : d.type1;
+    int tx = x + 6 + (i ? first+2 : 0);
+    int w = i ? 136-first : first;
+    const char *name = typeName(t);
+    gfx->fillRoundRect(tx, y+51, w, 18, 5, typeColor(t));
+    uint16_t ink = typeColorIsLight(t) ? UI_INK : UI_WHITE;
+    if (uiTextWidth(UIF_TINY,name) <= w-2) uiText(UIF_TINY, tx+w/2, y+65, name, ink, 1);
+    else {
+      gfx->setTextSize(1);
+      gfx->setTextColor(ink);
+      gfx->setCursor(tx+w/2-3*cjkCols(name),y+56);
+      gfx->print(name);
+    }
+  }
+}
+
 void renderBattle() {
   if (btlWinUntil) { renderWin(); return; }
   if (btlMenu == 5) {                     // waiting for a swing: no ball is spent if it never comes
@@ -9104,13 +9159,36 @@ uint8_t pickCandidates() {
 // "everything", which with a live pet plus six banked is seven against a cap of
 // six -- so the screen opened already invalid.
 void pickDefault(uint8_t cap) {
+  lineup = BattleLineup();
+  pickPage = 0;
   squadMask = 0;
   uint8_t taken = 0;
   for (uint8_t n = 0; n <= PARTY_SLOTS && taken < cap; n++)
     if (pickExists(n)) { squadMask |= (1 << n); taken++; }
 }
 
-static void drawPickCell(uint8_t n, int x, int y, uint8_t capLvl) {
+static int8_t pickPosition(uint8_t cell) {
+  uint8_t skip = pickPage * PICK_PER_PAGE + cell;
+  for (uint8_t pos = 0; pos < BattleLineup::size; ++pos) {
+    uint8_t n = lineup.sources[pos];
+    if (!pickExists(n) || (lineup.editing && !(squadMask & (1 << n)))) continue;
+    if (!skip) return pos;
+    --skip;
+  }
+  return -1;
+}
+
+static uint8_t pickNumber(uint8_t pos) {
+  uint8_t rank = 0;
+  for (int i = 0; i <= pos; ++i) {
+    uint8_t n = lineup.sources[i];
+    if ((squadMask & (1 << n)) && pickExists(n)) ++rank;
+  }
+  return rank;
+}
+
+static void drawPickCell(uint8_t pos, int x, int y, uint8_t capLvl) {
+  uint8_t n = lineup.sources[pos];
   bool on = (squadMask & (1 << n)) != 0;
   int16_t dex; uint16_t lvl; const char *nm; bool shiny;
   if (n == 0) {
@@ -9122,28 +9200,20 @@ static void drawPickCell(uint8_t n, int x, int y, uint8_t capLvl) {
     nm = m.nick[0] ? m.nick : speciesName(dex);
   }
   if (capLvl && lvl > capLvl) lvl = capLvl;   // show the level it will FIGHT at
-  pressPaint.rect(x, y, PICK_CELL_W, PICK_CELL_H, 10, on ? UI_BG_DAY : UI_TRACK_TEXT);
+  pressPaint.rect(x, y, PICK_CELL_W, PICK_CELL_H, 10, lineup.first == pos ? UI_BAR_WARN : on ? UI_WHITE : 0xDEFB);
   gfx->drawRoundRect(x, y, PICK_CELL_W, PICK_CELL_H, 10, on ? UI_INK : 0x8410);
   const uint8_t *th = thumbs.get(dex);
-  if (th) drawThumb(th, x - 12, y - 6, 2, !on);
-  uint16_t tc = on ? UI_INK : 0x8410;
-  uiTextFit(UIF_TINY, x + 54, y + 18, nm, tc, 0, PICK_CELL_W - 54 - 6);
+  if (th) drawThumb(th, x - 18, y - 16, 1, false);
+  drawBattleLine(UIF_TINY, x + 41, y + 19, nm, PICK_CELL_W - 45, false);
   char l[16];
   snprintf(l, sizeof(l), "Lv.%u%s", (unsigned)lvl, shiny ? " *" : "");
-  uiText(UIF_TINY, x + 54, y + 35, l, tc, 0);
-  // its typing is the whole reason you are on this screen
-  const DexEntry &d = DEX_TBL[dex];
-  uint16_t ac = on ? d.accent : 0x8410;
-  uiText(UIF_TINY, x + 54, y + 52, typeName(d.type1), ac, 0);
-  if (d.type2 != T_NONE)
-    uiText(UIF_TINY, x + 54, y + 69, typeName(d.type2), ac, 0);
-  if (on) {                       // a tick in a green disc
-    int cx = x + PICK_CELL_W - 18, cy = y + 30;     // beside the level line, clear of the name
-    gfx->fillCircle(cx, cy, 10, UI_BAR_OK);
-    gfx->drawLine(cx - 5, cy, cx - 2, cy + 4, UI_BG_DAY);
-    gfx->drawLine(cx - 5, cy + 1, cx - 2, cy + 5, UI_BG_DAY);
-    gfx->drawLine(cx - 2, cy + 4, cx + 5, cy - 4, UI_BG_DAY);
-    gfx->drawLine(cx - 2, cy + 5, cx + 5, cy - 3, UI_BG_DAY);
+  uiText(UIF_TINY, x + 41, y + 40, l, UI_INK, 0);
+  teamTypes(x,y,dex);
+  if (on) {
+    const int cx = x + PICK_CELL_W - 16, cy = y + 35;
+    gfx->fillCircle(cx, cy, 11, UI_INK);
+    char digit[] = {char('0' + pickNumber(pos)), 0};
+    uiText(UIF_TINY, cx, cy + 5, digit, UI_WHITE, 1);
   }
 }
 
@@ -9180,21 +9250,22 @@ void renderPick() {
       if (t.team[k].level > top) top = t.team[k].level;
     snprintf(head, sizeof(head), "%s  Lv.%u x%u", gymLabel(gymRegion, pickTrainer), top, t.count);
   }
-  bool face = pickTrainer != PICK_LAN && drawGymPortrait(gymRegion, pickTrainer, 126, 39, 1);
-  uiTextFit(UIF_SMALL, face ? CX + 19 : CX, 54, head, UI_INK, 1, face ? 165 : 260);
-  char sub[28];
-  snprintf(sub, sizeof(sub), T(S_PICK_FMT), pickChosen(), cap);
-  uiTextFit(UIF_TINY, face ? CX + 19 : CX, 78, sub, pickChosen() > cap ? UI_BAR_BAD : UI_TRACK_TEXT, 1, face ? 165 : 280);
-
-  uint8_t seen = 0, drawn = 0;
-  for (uint8_t n = 0; n <= PARTY_SLOTS; n++) {
-    if (!pickExists(n)) continue;
-    if (seen++ < pickPage * PICK_PER_PAGE) continue;
-    if (drawn >= PICK_PER_PAGE) break;
-    drawPickCell(n, PICK_X(drawn), PICK_Y(drawn), top);
-    drawn++;
+  if (lineup.editing) {
+    uiTextFit(UIF_SMALL, CX, 53, hall::text(hall::Order), UI_INK, 1, 245);
+    uiTextFit(UIF_TINY, CX, 76, hall::text(lineup.first < 0 ? hall::ChoosePair : hall::ChooseNext), UI_INK, 1, 295);
+  } else {
+    bool face = pickTrainer != PICK_LAN && drawGymPortrait(gymRegion, pickTrainer, 126, 39, 1);
+    uiTextFit(UIF_SMALL, face ? CX + 19 : CX, 54, head, UI_INK, 1, face ? 165 : 260);
+    char sub[48];
+    snprintf(sub, sizeof(sub), T(S_PICK_FMT), pickChosen(), cap);
+    uiTextFit(UIF_TINY, face ? CX + 19 : CX, 78, sub, pickChosen() > cap ? UI_BAR_BAD : UI_INK, 1, face ? 165 : 280);
   }
-  uint8_t pages = (pickCandidates() + PICK_PER_PAGE - 1) / PICK_PER_PAGE;
+  for (uint8_t i = 0; i < PICK_PER_PAGE; ++i) {
+    int8_t pos = pickPosition(i);
+    if (pos < 0) break;
+    drawPickCell(pos, PICK_X(i), PICK_Y(i), top);
+  }
+  uint8_t pages = lineup.editing ? 1 : (pickCandidates() + PICK_PER_PAGE - 1) / PICK_PER_PAGE;
   if (!pages) pages = 1;
   for (uint8_t i = 0; i < pages && pages > 1; i++) {
     int dx = CX - (pages - 1) * 13 + i * 26;
@@ -9202,55 +9273,47 @@ void renderPick() {
     else gfx->drawCircle(dx, 332, 4, UI_INK);
   }
 
-  bool ok = pickChosen() > 0 && pickChosen() <= cap;
-  pressPaint.rect(PICK_BACK_X, PICK_GO_Y, PICK_BTN_W, PICK_BTN_H, 12, UI_TRACK_TEXT);
-  gfx->drawRoundRect(PICK_BACK_X, PICK_GO_Y, PICK_BTN_W, PICK_BTN_H, 12, UI_INK);
-  uiTextFit(UIF_SMALL, PICK_BACK_X + PICK_BTN_W / 2, PICK_GO_Y + 28, T(S_BACK), UI_INK, 1,
-            PICK_BTN_W - 12);
-  pressPaint.rect(PICK_GO_X, PICK_GO_Y, PICK_BTN_W, PICK_BTN_H, 12,
-                     ok ? UI_BAR_OK : UI_TRACK_TEXT, ok);
-  gfx->drawRoundRect(PICK_GO_X, PICK_GO_Y, PICK_BTN_W, PICK_BTN_H, 12, UI_INK);
-  uiTextFit(UIF_SMALL, PICK_GO_X + PICK_BTN_W / 2, PICK_GO_Y + 28, T(S_FIGHT),
-            ok ? UI_BG_DAY : 0x8410, 1, PICK_BTN_W - 12);
+  const uint8_t count = pickChosen();
+  const bool ok = count && count <= cap;
+  if (lineup.editing) {
+    teamButton(143, 180, T(S_DONE), UI_BAR_OK, true);
+  } else {
+    teamButton(PICK_BACK_X, PICK_BTN_W, T(S_EV_BACK), UI_WHITE, true);
+    teamButton(PICK_ORDER_X, PICK_BTN_W, hall::text(hall::Order), UI_BAR_WARN, ok && count > 1);
+    teamButton(PICK_GO_X, PICK_GO_W, T(S_FIGHT), UI_BAR_OK, ok);
+  }
   gfx->flush();
 }
 
 void pickTap(int16_t x, int16_t y) {
-  if (y >= PICK_GO_Y && y <= PICK_GO_Y + PICK_BTN_H &&
-      x >= PICK_BACK_X && x <= PICK_BACK_X + PICK_BTN_W) {   // BACK
-    sfxPlay(SFX_TAP);
-    pickOpen = false;
-    if (pickTrainer == PICK_LAN) { lanOpen = true; }
-    else { gymOpen = true; }
-    return;
-  }
-  if (y >= PICK_GO_Y && y <= PICK_GO_Y + PICK_BTN_H &&
-      x >= PICK_GO_X && x <= PICK_GO_X + PICK_BTN_W) {
-    uint8_t cap = squadCap(pickTrainer, pickHard);
-    if (pickChosen() == 0 || pickChosen() > cap) return;   // GO stays inert
-    sfxPlay(SFX_TAP);
-    pickOpen = false;
-    if (pickTrainer == PICK_LAN) {
-      // The squad is chosen BEFORE the radio comes up, so what gets offered to
-      // the peer is what the player picked -- lanOffer() builds lan.mine from
-      // squadMask, and the fight is then rebuilt from lan.mine rather than from
-      // the party (see startLinkBattle).
-      lanOffer(lanWantHost);
-      lanOpen = true;
-      return;
+  if (y >= PICK_GO_Y && y < PICK_GO_Y + PICK_BTN_H) {
+    if (lineup.editing) {
+      if (x < 143 || x >= 323) return;
+      lineup.toggleEdit();
+    } else if (x >= PICK_BACK_X && x < PICK_BACK_X + PICK_BTN_W) {
+      pickOpen = false;
+      if (pickTrainer == PICK_LAN) lanOpen = true;
+      else gymOpen = true;
+    } else {
+      if (!pickChosen() || pickChosen() > squadCap(pickTrainer, pickHard)) return;
+      if (x >= PICK_ORDER_X && x < PICK_ORDER_X + PICK_BTN_W && pickChosen() > 1) {
+        lineup.toggleEdit();
+        pickPage = 0;
+      } else if (x >= PICK_GO_X && x < PICK_GO_X + PICK_GO_W) {
+        pickOpen = false;
+        if (pickTrainer == PICK_LAN) { lanOffer(lanWantHost); lanOpen = true; }
+        else startTrainerBattle(pickTrainer, pickHard);
+      } else return;
     }
-    startTrainerBattle(pickTrainer, pickHard);
+    sfxPlay(SFX_TAP);
     return;
   }
-  uint8_t seen = 0, drawn = 0;
-  for (uint8_t n = 0; n <= PARTY_SLOTS; n++) {
-    if (!pickExists(n)) continue;
-    if (seen++ < pickPage * PICK_PER_PAGE) continue;
-    if (drawn >= PICK_PER_PAGE) break;
-    int cx0 = PICK_X(drawn), cy0 = PICK_Y(drawn);
-    drawn++;
-    if (x < cx0 || x > cx0 + PICK_CELL_W || y < cy0 || y > cy0 + PICK_CELL_H) continue;
-    squadMask ^= (1 << n);
+  for (uint8_t i = 0; i < PICK_PER_PAGE; ++i) {
+    if (!teamCellHit(i,x,y)) continue;
+    int8_t pos = pickPosition(i);
+    if (pos < 0) return;
+    if (lineup.editing) lineup.selectPosition(pos);
+    else squadMask ^= 1 << lineup.sources[pos];
     sfxPlay(SFX_TAP);
     return;
   }
@@ -9355,7 +9418,7 @@ static void lanOffer(bool host) {
   // failed radio skipped the squad entirely and left nothing to inspect.
   lan.begin(host, pet.trainerName);
   snprintf(lan.peerName, sizeof(lan.peerName), "%s", pet.trainerName);
-  buildSquad(0, TRAINER_TEAM_MAX, squadMask);
+  buildSquad(0, TRAINER_TEAM_MAX, TeamSource::Link);
   for (uint8_t i = 0; i < btlSquadN; i++) {
     LinkMon m;
     linkMonFrom(m, btlSquad[i]);

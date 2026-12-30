@@ -4,7 +4,7 @@
 
 namespace hall {
 enum Page : uint8_t { Closed, Menu, Trainers, Tower, Cup, Streak, Practice, Encounter };
-enum Label : uint8_t { Battles, Wild, Spar, Rivals, Spire, Series, Tournament, Daily, Best, Safe, Grass, Round, RegionHint, Rule, Challenge, Lost, Final, Scout, Ranger, Ace, Count };
+enum Label : uint8_t { Battles, Wild, Spar, Rivals, Spire, Series, Tournament, Daily, Best, Safe, Grass, Round, RegionHint, Rule, Challenge, Lost, Final, Scout, Ranger, Ace, Order, ChoosePair, ChooseNext, Active, Count };
 static const char *const words[Count][LANG_COUNT] = {
   {"Combates","Battles","Combats","Kämpfe","Lotte","Batalhas","对战","배틀","バトル"},
   {"Salvaje","Wild","Sauvage","Wild","Selvatico","Selvagem","野生对战","야생 배틀","野生バトル"},
@@ -25,7 +25,11 @@ static const char *const words[Count][LANG_COUNT] = {
   {"Final","Final","Finale","Finale","Finale","Final","决赛","결승","決勝"},
   {"Explorador","Scout","Éclaireur","Pfadfinder","Esploratore","Explorador","侦察员","정찰대원","スカウト"},
   {"Guardabosques","Ranger","Ranger","Ranger","Guardaboschi","Guarda","巡护员","레인저","レンジャー"},
-  {"Veterano","Ace","Topdresseur","Ass-Trainer","Fantallenatore","Veterano","精英训练家","엘리트 트레이너","エリートトレーナー"}
+  {"Veterano","Ace","Topdresseur","Ass-Trainer","Fantallenatore","Veterano","精英训练家","엘리트 트레이너","エリートトレーナー"},
+  {"Orden","Order","Ordre","Reihe","Ordine","Ordem","顺序","순서","順番"},
+  {"Toca dos para intercambiar","Tap two to swap places","Touchez deux pour permuter","Zwei zum Tauschen antippen","Tocca due per scambiarli","Toque em dois para trocar","点选两只交换顺序","두 마리를 눌러 순서 교환","2匹をタップして入れ替え"},
+  {"Elige el segundo","Tap the second member","Choisissez le second","Zweites wählen","Scegli il secondo","Escolha o segundo","请选择第二只","바꿀 상대를 선택","入れ替える相手を選択"},
+  {"En combate","In battle","En jeu","Im Kampf","In campo","Em campo","出战中","전투 중","バトル中"}
 };
 inline const char *text(Label label) { return words[label][gLang]; }
 inline Page page = Closed;
