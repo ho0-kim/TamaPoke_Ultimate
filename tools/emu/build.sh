@@ -18,17 +18,12 @@ fi
 # The Arduino build generates function prototypes for the .ino automatically;
 # a plain g++ build does not, and the sketch calls plenty of functions before
 # defining them. Regenerated every build so it can never go stale.
-python3 genproto.py "$ROOT/TamaPoke.ino"
-
-# .ino is C++ but g++ will not compile that extension
-{ echo '#include "proto.h"'; cat "$ROOT/TamaPoke.ino"; } > sketch.cpp
-
 source "$HERE/sources.sh"
+prepareSketch
 g++ "${CXXFLAGS_COMMON[@]}" \
   $(sdl2-config --cflags) \
   -o tamapoke-emu \
-  sketch.cpp wavout.cpp "${CORE[@]}" \
-  host_impl.cpp font.cpp clock.cpp main_sdl.cpp \
+  "${EMU_SOURCES[@]}" \
   $(sdl2-config --libs)
 
 echo "built: $HERE/tamapoke-emu"

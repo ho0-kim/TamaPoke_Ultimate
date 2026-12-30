@@ -76,6 +76,11 @@ The two references establish the QMI8658 axis orientation. Ultimate implements i
 
 ## Bundled software and fonts
 
+The Windows emulator bundles [SDL 2.32.10](https://github.com/libsdl-org/SDL/releases/tag/release-2.32.10)
+under the zlib license. Its original notice is in `licenses/SDL2.txt` in the ZIP.
+The UI uses [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka)
+under the [SIL Open Font License](third_party/fredoka/OFL.txt).
+
 - The 2.06-inch board uses Xk_w’s Arduino_DriveBus 1.0.1 from the
   [Waveshare example at 3de8684](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-2.06/tree/3de8684cc3b27a8b6aa920157ecf399287528181/examples/arduino/libraries/Arduino_DriveBus).
   The [library](third_party/Arduino_DriveBus) includes its [GPLv3 license](third_party/Arduino_DriveBus/LICENSE).

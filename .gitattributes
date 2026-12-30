@@ -1,3 +1,5 @@
 # Preserve upstream distribution bytes, including script integrity and CSV checksums.
 third_party/** -text linguist-vendored
 web/vendor/** -text linguist-vendored
+tools/emu/*.sh text eol=lf
+tools/emu/Play.bat text eol=crlf
