@@ -73,7 +73,7 @@
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
 extern PaintedScene gPainted;   // the painted picture on screen (drawPainted)
 
-#define FW_VERSION "1.18.1-ultimate"
+#define FW_VERSION "1.19.0-ultimate"
 #include "mina.h"
 #include "mina_tiles.h"
 #define PET_CRY_GAP_MS 6000  // minimum time between cries from petting
@@ -8127,7 +8127,7 @@ static void btlResolve(uint8_t yourMove) {
   // Someone went down. The replacement is NOT swapped in here -- that made the
   // change instant and read as a jump cut. Flag it, let the sprite drop out of
   // frame, and swap when the player dismisses the message.
-  if (btlFoe.fainted() && btlLink && btlFoeAt + 1 < btlFoeSquadN) {
+  if (btlFoe.fainted() && btlLink && nextReserve(btlFoeSquad, btlFoeSquadN, btlFoeAt) >= 0) {
     btlFaintUntil[1] = millis() + BTL_FAINT_MS;
     btlSwapWho = 1;
     return;
@@ -8138,7 +8138,7 @@ static void btlResolve(uint8_t yourMove) {
     btlSwapWho = 1;
     return;
   }
-  if (btlYou.fainted() && btlSquadAt + 1 < btlSquadN) {
+  if (btlYou.fainted() && nextReserve(btlSquad, btlSquadN, btlSquadAt) >= 0) {
     btlFaintUntil[0] = millis() + BTL_FAINT_MS;
     btlSwapWho = 0;
     return;
@@ -8514,11 +8514,52 @@ static void teamTypes(int x, int y, int16_t dex) {
   }
 }
 
+static void drawSwitchTeam() {
+  gfx->fillScreen(RGB565_BLACK);
+  fillPageBg(UI_BG_DAY);
+  uiTextFit(UIF_SMALL, CX, 52, T(S_BTL_SWITCH), UI_INK, 1, 236);
+  char line[80];
+  snprintf(line, sizeof(line), "%s  %s", hall::text(hall::Active), battleName(btlYou));
+  uiTextFit(UIF_TINY, CX, 74, line, UI_INK, 1, 290);
+  for (uint8_t i = 0; i < btlSquadN; ++i) {
+    const bool active = i == btlSquadAt;
+    const Combatant &m = active ? btlYou : btlSquad[i];
+    const bool usable = !active && !m.fainted();
+    const int x = PICK_X(i), y = PICK_Y(i);
+    const uint16_t fill = active ? lerp565(UI_BAR_OK, UI_WHITE, 5, 8) : usable ? UI_WHITE : 0xDEFB;
+    pressPaint.rect(x, y, PICK_CELL_W, PICK_CELL_H, 10, fill, usable);
+    gfx->drawRoundRect(x, y, PICK_CELL_W, PICK_CELL_H, 10, active ? UI_BAR_OK : UI_INK);
+    gfx->fillCircle(x+15, y+15, 10, active ? UI_BAR_OK : UI_INK);
+    char digit[] = {char('1' + i), 0};
+    uiText(UIF_TINY, x+15, y+20, digit, UI_WHITE, 1);
+    drawBattleLine(UIF_TINY, x+30, y+19, battleName(m), 115, false);
+    snprintf(line, sizeof(line), "Lv.%u", m.level);
+    uiText(UIF_TINY, x+7, y+38, line, UI_INK, 0);
+    snprintf(line, sizeof(line), "%u/%u", m.hp, m.maxHp);
+    uiTextFit(UIF_TINY, x+143, y+38, line, m.fainted() ? UI_BAR_BAD : UI_INK, 2, 80);
+    gfx->fillRoundRect(x+7, y+42, 136, 5, 2, UI_TRACK_TEXT);
+    if (m.hp && m.maxHp) {
+      int w = 1 + 135 * m.hp / m.maxHp;
+      gfx->fillRoundRect(x+7, y+42, w, 5, 2, m.hp * 4 <= m.maxHp ? UI_BAR_BAD : UI_BAR_OK);
+    }
+    teamTypes(x, y, m.dex);
+  }
+  teamButton(143, 180, T(S_EV_BACK), UI_WHITE, true);
+}
+
 void renderBattle() {
   if (btlWinUntil) { renderWin(); return; }
   if (btlMenu == 5) {                     // waiting for a swing: no ball is spent if it never comes
     if (gMotion.takeSwing()) btlThrowWith(btlSwingKind, (uint8_t)random(100));
     else if (timeUp(millis(), btlSwingUntil)) btlMenu = 4;
+  }
+  bool lanWait = btlLink && !btlOver &&
+                 (btlLinkHost ? (btlMyAct && !lan.hasPeerAct())
+                              : (lan.state == LINK_WAITING));
+  if (btlMenu == 2 && !btlMsgCount && !lanWait) {
+    drawSwitchTeam();
+    gfx->flush();
+    return;
   }
   btlEaseBars();
   gfx->fillScreen(RGB565_BLACK);
@@ -8535,9 +8576,6 @@ void renderBattle() {
   // Waiting on the other device. Without this the screen is identical to the
   // one where it is your turn, so a tap that has been sent and a tap that was
   // never registered look exactly the same.
-  bool lanWait = btlLink && !btlOver &&
-                 (btlLinkHost ? (btlMyAct && !lan.hasPeerAct())
-                              : (lan.state == LINK_WAITING));
   if (lanWait && !btlMsgCount) {
     gfx->fillRoundRect(BTL_GRID_X, BTL_GRID_Y, 328, BTL_CELL_H * 2 + 14, 12, UI_WHITE);
     gfx->drawRoundRect(BTL_GRID_X, BTL_GRID_Y, 328, BTL_CELL_H * 2 + 14, 12, UI_INK);
@@ -8630,26 +8668,6 @@ void renderBattle() {
       gfx->drawRoundRect(x, y, BTL_CELL_W, BTL_CELL_H, 10, UI_INK);
       uiTextFit(UIF_SMALL, x + BTL_CELL_W / 2, y + 28, yn[i], UI_INK, 1, BTL_CELL_W - 12);
     }
-  } else if (btlMenu == 2) {
-    drawBtlBack();
-    // who to bring on instead; the current one and anything fainted is inert
-    const char *sn[4]; int sw[4]; int snN = 0;
-    for (uint8_t i = 0; i < btlSquadN && i < 4; i++) {
-      sn[snN] = battleName(i == btlSquadAt ? btlYou : btlSquad[i]); sw[snN++] = BTL_CELL_W - 20;
-    }
-    const UiFont &swFont = uiFitAll(UIF_SMALL, sn, sw, snN);   // one size for every name in the grid
-    for (uint8_t i = 0; i < btlSquadN && i < 4; i++) {
-      int x = BTL_CELL_X(i), y = BTL_CELL_Y(i);
-      const Combatant &m = (i == btlSquadAt) ? btlYou : btlSquad[i];
-      bool usable = (i != btlSquadAt) && !m.fainted();
-      pressPaint.paint(x, y, BTL_CELL_W, BTL_CELL_H, 10, usable ? UI_BG_DAY : UI_TRACK_TEXT, usable && btlCellHit(i, pressPaint.x, pressPaint.y));
-      gfx->drawRoundRect(x, y, BTL_CELL_W, BTL_CELL_H, 10, usable ? UI_INK : 0x8410);
-      uint16_t tc = usable ? UI_INK : 0x8410;
-      uiText(swFont, x + 10, y + 19, battleName(m), tc, 0);
-      char hp[20];
-      snprintf(hp, sizeof(hp), "%u/%u", m.hp, m.maxHp);
-      uiText(UIF_TINY, x + 10, y + 38, hp, tc, 0);
-    }
   } else {
     btlDrawMoves();
   }
@@ -8661,10 +8679,8 @@ static void btlDoSwap() {
   uint32_t now = millis();
   if (btlSwapWho == 1 && btlLink) {
     btlFoeSquad[btlFoeAt] = btlFoe;
-    // the next one still standing, not simply the next index
-    uint8_t nxt = btlFoeAt;
-    while (++nxt < btlFoeSquadN && btlFoeSquad[nxt].fainted()) {}
-    if (nxt >= btlFoeSquadN) { btlSwapWho = -1; return; }
+    int8_t nxt = nextReserve(btlFoeSquad, btlFoeSquadN, btlFoeAt);
+    if (nxt < 0) { btlSwapWho = -1; return; }
     btlFoeAt = nxt;
     btlFoe = btlFoeSquad[btlFoeAt];
     btlHpShown[1] = btlFoe.hp;
@@ -8685,7 +8701,9 @@ static void btlDoSwap() {
     btlSay(T(S_BTL_SENDS), btlTrainer >= 0 ? gymLabel(btlRegion, btlTrainer) : hall::text(hall::Challenge), battleName(btlFoe));
   } else if (btlSwapWho == 0) {
     btlSquad[btlSquadAt] = btlYou;     // remember how battered it was
-    btlSquadAt++;
+    int8_t nxt = nextReserve(btlSquad, btlSquadN, btlSquadAt);
+    if (nxt < 0) { btlSwapWho = -1; return; }
+    btlSquadAt = nxt;
     btlYou = btlSquad[btlSquadAt];
     btlHpShown[0] = btlYou.hp;
     btlSyncSprite(0, btlYou);
@@ -8699,7 +8717,7 @@ static void btlDoSwap() {
 // Switching spends your turn: the opponent still acts. That is what stops it
 // being a free look at the matchup every round.
 static void btlSwitchTo(uint8_t i) {
-  if (i >= btlSquadN || i == btlSquadAt) return;
+  if (i >= btlSquadN || i == btlSquadAt || btlSquad[i].fainted()) return;
   btlYou.charging = 0;
   btlSquad[btlSquadAt] = btlYou;
   btlSquadAt = i;
@@ -8852,9 +8870,13 @@ void battleTap(int16_t x, int16_t y) {
     return;
   }
   if (btlMenu == 2) {
-    if (btlBackTap(x, y)) return;
-    for (uint8_t i = 0; i < btlSquadN && i < 4; i++) {
-      if (!btlCellHit(i, x, y)) continue;
+    if (x >= 143 && x < 323 && y >= PICK_GO_Y && y < PICK_GO_Y + PICK_BTN_H) {
+      btlMenu = 0;
+      sfxPlay(SFX_TAP);
+      return;
+    }
+    for (uint8_t i = 0; i < btlSquadN; i++) {
+      if (!teamCellHit(i, x, y)) continue;
       const Combatant &m = (i == btlSquadAt) ? btlYou : btlSquad[i];
       if (i == btlSquadAt || m.fainted()) { sfxPlay(SFX_DENY); return; }
       sfxPlay(SFX_TAP);
@@ -8875,7 +8897,6 @@ void battleTap(int16_t x, int16_t y) {
       btlSwitchTo(i);
       return;
     }
-    btlMenu = 0;      // anywhere else backs out
     return;
   }
   int slot = -1;
