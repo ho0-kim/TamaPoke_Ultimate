@@ -12,6 +12,7 @@
 #include "../../gbsynth.h"
 #include "../../music.h"
 #include "../../cry.h"
+#include "host_file.h"
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
@@ -23,7 +24,7 @@ static void put32(FILE *f, uint32_t v) { fwrite(&v, 4, 1, f); }
 static void put16(FILE *f, uint16_t v) { fwrite(&v, 2, 1, f); }
 
 static void writeWav(const char *path, const std::vector<int16_t> &s) {
-  FILE *f = fopen(path, "wb");
+  FILE *f = hostOpen(path, "wb");
   if (!f) { fprintf(stderr, "cannot write %s\n", path); return; }
   uint32_t bytes = (uint32_t)(s.size() * 2);
   fwrite("RIFF", 1, 4, f); put32(f, 36 + bytes); fwrite("WAVE", 1, 4, f);

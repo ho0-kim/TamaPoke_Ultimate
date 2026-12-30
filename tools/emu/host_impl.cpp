@@ -1,6 +1,7 @@
 // Host versions of the three hardware modules. The sprite loader is the real
 // TPK2/TPTH parser, just reading from a directory instead of the SD card.
 #include "Arduino.h"
+#include "host_file.h"
 #include "sdmon.h"
 #include "rtcbat.h"
 #include "imu.h"
@@ -27,8 +28,8 @@ SdThumbs thumbs;
 
 static uint8_t *slurp(const std::string &path, uint32_t *size, uint32_t limit = UINT32_MAX,
                       const std::string &fallback = {}) {
-  FILE *f = fopen(path.c_str(), "rb");
-  if (!f && !fallback.empty()) f = fopen(fallback.c_str(), "rb");
+  FILE *f = hostOpen(path.c_str(), "rb");
+  if (!f && !fallback.empty()) f = hostOpen(fallback.c_str(), "rb");
   if (!f) return nullptr;
   fseek(f, 0, SEEK_END);
   long n = ftell(f);
@@ -53,7 +54,7 @@ static std::string spritePath(int16_t dex, bool shiny, bool mega) {
 
 bool megaArtOnCard(int16_t dex) {
   if (!sdReady || !megaHas(dex)) return false;
-  FILE *f = fopen(spritePath(dex, false, true).c_str(), "rb");
+  FILE *f = hostOpen(spritePath(dex, false, true).c_str(), "rb");
   if (!f) return false;
   fclose(f);
   return true;

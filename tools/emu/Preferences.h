@@ -15,7 +15,7 @@ typedef std::map<std::string, std::vector<uint8_t>> NvsStore;
 // segfaulted every test linking the sketch.
 inline NvsStore &nvs() { static NvsStore *s = new NvsStore; return *s; }
 void nvsLoad(const char *path);
-void nvsSave(const char *path);
+bool nvsSave(const char *path);
 
 class Preferences {
 public:

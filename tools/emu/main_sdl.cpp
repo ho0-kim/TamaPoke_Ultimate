@@ -1,7 +1,9 @@
 // TamaPoke desktop emulator: runs the real sketch, draws the real framebuffer,
 // and feeds mouse clicks in as touch events. Serial commands come from stdin.
 #include "rtcbat.h"
-#include <SDL.h>   // sdl2-config puts the SDL2 dir on the include path
+#include <SDL.h>
+#include "host_file.h"
+#include "sdmon.h"
 #include "Arduino.h"
 #include "Arduino_GFX_Library.h"
 #include "Preferences.h"
@@ -10,12 +12,14 @@
 #include "battle.h"
 #include "i18n.h"
 #include "battle_hall.h"
-#include "i18n.h"
 #include <chrono>
+#include <thread>
 #include <string>
+#ifndef _WIN32
 #include <deque>
 #include <unistd.h>
 #include <sys/select.h>
+#endif
 
 // --- Arduino runtime globals ---
 uint32_t g_seed = 0xC0FFEE;
@@ -29,6 +33,12 @@ volatile bool g_touchDown = false;
 void FakeESP::restart() { Serial.println("emu: ESP.restart() -> exiting"); exit(0); }
 
 // --- stdin-backed serial ---
+#ifdef _WIN32
+// The double-clickable Windows GUI has no terminal.
+static void pumpStdin() {}
+int FakeSerial::available() { return 0; }
+String FakeSerial::readStringUntil(char) { return String(""); }
+#else
 static std::deque<std::string> g_lines;
 static std::string g_partial;
 static void pumpStdin() {
@@ -106,10 +116,11 @@ String FakeSerial::readStringUntil(char) {
   g_lines.pop_front();
   return s;
 }
+#endif
 
 // --- NVS persistence ---
 void nvsLoad(const char *path) {
-  FILE *f = fopen(path, "rb");
+  FILE *f = hostOpen(path, "rb");
   if (!f) return;
   uint32_t n = 0;
   if (fread(&n, 4, 1, f) != 1) { fclose(f); return; }
@@ -125,9 +136,9 @@ void nvsLoad(const char *path) {
   }
   fclose(f);
 }
-void nvsSave(const char *path) {
-  FILE *f = fopen(path, "wb");
-  if (!f) return;
+bool nvsSave(const char *path) {
+  FILE *f = hostOpen(path, "wb");
+  if (!f) return false;
   uint32_t n = nvs().size();
   fwrite(&n, 4, 1, f);
   for (auto &kv : nvs()) {
@@ -135,7 +146,8 @@ void nvsSave(const char *path) {
     fwrite(&kl, 4, 1, f); fwrite(kv.first.data(), 1, kl, f);
     fwrite(&vl, 4, 1, f); if (vl) fwrite(kv.second.data(), 1, vl, f);
   }
-  fclose(f);
+  bool ok = !ferror(f);
+  return fclose(f) == 0 && ok;
 }
 
 // the sketch
@@ -188,7 +200,7 @@ extern uint8_t cardPage;
 // PPM (no image library needed); convert with `sips -s format png`.
 static void writePPM(const char *path) {
   const uint16_t *fb = gfx->buffer();
-  FILE *f = fopen(path, "wb");
+  FILE *f = hostOpen(path, "wb");
   if (!f) { fprintf(stderr, "cannot write %s\n", path); return; }
   fprintf(f, "P6\n%d %d\n255\n", PANEL, PANEL);
   for (int i = 0; i < PANEL * PANEL; i++) {
@@ -356,10 +368,10 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   else if (!strncmp(screen, "eat", 3) && screen[3] >= '0' && screen[3] <= '3') {   // eatN_MS: item N, MS in
     onTap(134, 393);                              // open the picker...
     onTap(101 + (screen[3] - '0') * 66 + 30, 320);                           // ...and pick the item
-    usleep((screen[4] == '_' ? atoi(screen + 5) : 0) * 1000);
+    std::this_thread::sleep_for(std::chrono::milliseconds(screen[4] == '_' ? atoi(screen + 5) : 0));
   }
   else if (!strcmp(screen, "sleep")) { pet.sleeping = true; }
-  else if (!strcmp(screen, "heart")) { pet.caress(); usleep(650000); }   // mid-float
+  else if (!strcmp(screen, "heart")) { pet.caress(); std::this_thread::sleep_for(std::chrono::milliseconds(650)); }
   else if (!strcmp(screen, "bath") || !strcmp(screen, "bathpop")) {
     startBath();
     bathUntil = millis() + (screen[4] ? 400 : 1700);   // mid-foam, or mid-pop
@@ -566,10 +578,29 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   return 0;
 }
 
+static int emuError(const char *message) {
+  fprintf(stderr, "emu: %s\n", message);
+#ifdef _WIN32
+  SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "TamaPoke Ultimate", message, nullptr);
+#endif
+  return 1;
+}
+
 int main(int argc, char **argv) {
   int scale = 2;
+  bool smokeTest = false;
+#ifdef _WIN32
+  char *base = SDL_GetBasePath();
+  if (!base) return emuError(SDL_GetError());
+  const std::string folder(base);
+  SDL_free(base);
+  emuSetSpriteDir((folder + "mons").c_str());
+  const std::string defaultSave = folder + "tamapoke.nvs";
+  const char *save = defaultSave.c_str();
+#else
   g_argv = argv;
   const char *save = "tamapoke.nvs";
+#endif
   const char *shot = nullptr, *shotOut = "shot.ppm";
   const char *wav = nullptr, *demo = nullptr;
   int shotLvl = 0, shotIv = -1, shotDex = 6;
@@ -588,31 +619,51 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "--hour") && i + 1 < argc) g_shotHour = atoi(argv[++i]);
     else if (!strcmp(argv[i], "--steps") && i + 1 < argc) g_shotSteps = atoi(argv[++i]);
     else if (!strcmp(argv[i], "--sprites") && i + 1 < argc) emuSetSpriteDir(argv[++i]);
-    else if (!strcmp(argv[i], "--wipe")) { remove(save); }
+    else if (!strcmp(argv[i], "--smoke-test")) smokeTest = true;
+    else if (!strcmp(argv[i], "--wipe")) {
+#ifdef _WIN32
+      _wremove(std::filesystem::u8path(save).c_str());
+#else
+      remove(save);
+#endif
+    }
   }
   // Audio preview: no SDL, no board -- just a file you can listen to.
   if (wav) return wavMain(wav, demo);
   if (shot) return shotMode(shot, shotOut, shotLvl, shotIv, shotDex);   // headless: no SDL at all
+#ifndef _WIN32
   g_crashFile = std::string(save) + ".crash";
   crashRestore();     // a simulated panic left its breadcrumb here
+#endif
   nvsLoad(save);
 
-  if (SDL_Init(SDL_INIT_VIDEO) != 0) { fprintf(stderr, "SDL: %s\n", SDL_GetError()); return 1; }
+  if (SDL_Init(SDL_INIT_VIDEO) != 0) return emuError(SDL_GetError());
   SDL_Window *win = SDL_CreateWindow("TamaPoke Ultimate", SDL_WINDOWPOS_CENTERED,
                                      SDL_WINDOWPOS_CENTERED, PANEL * scale, PANEL * scale,
                                      SDL_WINDOW_ALLOW_HIGHDPI);
+  if (!win) return emuError(SDL_GetError());
   SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+  if (!ren) ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
+  if (!ren) return emuError(SDL_GetError());
   SDL_Texture *tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_RGB888,
                                        SDL_TEXTUREACCESS_STREAMING, PANEL, PANEL);
+  if (!tex) return emuError(SDL_GetError());
 
   printf("TamaPoke emulator — click to touch, drag to swipe, hold 3s to release.\n");
+#ifndef _WIN32
   printf("Type serial commands here (STATS, IV 31 31 31 31, EGG 150 1, LVL 73, WIPE...)\n");
+#endif
   printf("Time scale x%u (suspended while you touch). Ctrl-C or close the window to quit.\n\n",
          emuTimeScale());
 
   setup();
   if (g_shotLang >= 0) setLang((Lang)g_shotLang);
 
+  if (smokeTest) {
+    PmdMon probe;
+    if (!thumbs.loaded || !probe.load(DEX_COUNT, false)) return emuError("Cannot load bundled sprites.");
+    probe.unload();
+  }
   bool run = true;
   std::vector<uint32_t> px(PANEL * PANEL);
   while (run) {
@@ -650,14 +701,15 @@ int main(int argc, char **argv) {
           if (dx * dx + dy * dy > 233 * 233) { r /= 4; g /= 4; b /= 4; }
           px[y * PANEL + x] = (r << 16) | (g << 8) | b;
         }
-      SDL_UpdateTexture(tex, nullptr, px.data(), PANEL * 4);
-      SDL_RenderCopy(ren, tex, nullptr, nullptr);
+      if (SDL_UpdateTexture(tex, nullptr, px.data(), PANEL * 4) ||
+          SDL_RenderCopy(ren, tex, nullptr, nullptr)) return emuError(SDL_GetError());
       SDL_RenderPresent(ren);
+      if (smokeTest) run = false;
     }
     SDL_Delay(5);
   }
 
-  nvsSave(save);
+  if (!nvsSave(save)) return emuError("Cannot save progress. Check folder permissions and free space.");
   printf("\nemu: state saved to %s\n", save);
   SDL_DestroyTexture(tex);
   SDL_DestroyRenderer(ren);
