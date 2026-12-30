@@ -257,6 +257,18 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   }
   cardOpen = galleryOpen = clockOpen = kbOpen = false;
   menuOpen = partyOpen = partyPick = trainOpen = movePickOpen = false;
+  if (!strcmp(screen,"evobag") || !strcmp(screen,"evotool")) {
+    extern bool bagOpen;
+    extern int8_t bagCat;
+    extern uint8_t catListPage;
+    pet.evoBag = {};
+    for (int item : {32,32,33,36,39}) pet.evoBag.add(item);
+    bagOpen = true;
+    bagCat = -1;
+    catListPage = 2;
+    onTap(233,215);
+    if (!strcmp(screen,"evotool")) onTap(233,148);
+  }
   if (!strncmp(screen,"journey",7)) {
     extern bool mapOpen;
     extern uint8_t mapPage;
