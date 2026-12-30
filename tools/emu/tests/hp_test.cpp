@@ -7,6 +7,7 @@
 #include "party.h"
 #include "moves.h"
 #include "battle.h"
+#include "battle_team.h"
 #include "save.h"
 #include <chrono>
 #include <thread>
@@ -193,10 +194,10 @@ static void battleMenuTests() {
   ck(btlYou.ppUsed[0] == 1 && btlFoe.ppUsed[0] == 2, "both fighters spend PP on an exchange");
   btlMsgCount = 0;
   btlSquad[1] = btlYou; btlSquad[1].ppUsed[0] = 0; btlSquadN = 2;
-  battleTap(150, 345); battleTap(320, 295);
+  battleTap(150, 345); battleTap(320, 120);
   ck(btlSquadAt == 1 && !btlYou.ppUsed[0], "a replacement has independent PP");
   btlMsgCount = 0;
-  battleTap(150, 345); battleTap(150, 295);
+  battleTap(150, 345); battleTap(150, 120);
   ck(!btlSquadAt && btlYou.ppUsed[0] == 1, "switching back preserves PP");
   btlMsgCount = 0;
   for (int i = 0; i < MOVE_SLOTS; ++i) btlYou.ppUsed[i] = MOVE_TBL[btlYou.moves[i]].pp;
@@ -336,13 +337,88 @@ static void fightTests() {
   btlMenu = 0;
   battleTap(69 + 60 + 168, 274 + 20 + 52 - 52 + 52);   // POKEMON (the switch menu)
   btlMenu = 2;
-  battleTap(69 + 168 + 60, 274 + 20);                  // the second one
+  battleTap(310, 120);                  // the second one
   btlMsgCount = 0;
   ck(btlSquadAt == 1, "she switched");
   btlYou.hp = (uint16_t)(btlYou.maxHp * 20 / 100);
   runAway();
   ck(pet.hpPct >= 59 && pet.hpPct <= 61 && party.hpPct[0] >= 19 && party.hpPct[0] <= 21, "both keep their own damage");
   closeBattle();
+}
+
+static void lineupTests() {
+  extern bool pickOpen, pickHard;
+  extern uint8_t pickPage;
+  extern int8_t btlSwapWho;
+  void pickDefault(uint8_t);
+  void onTap(int16_t,int16_t);
+  void onSwipe(int);
+  void render();
+  extern Arduino_Canvas *gfx;
+  readyBall();
+  int ids[] = {9, 6, 143, 94, 131, 3};
+  for (int i = 0; i < 6; ++i) party.replaceAt(i,mon(ids[i],40));
+  gymRegion = 0; pickTrainer = 0; pickHard = false; pickOpen = true;
+  pickDefault(6);
+  onTap(310,280);
+  onSwipe(-1);
+  ck(pickPage == 1, "seventh candidate is on page two");
+  onTap(150,120);
+  onTap(233,370);
+  ck(!pickPage && pickOpen, "order shows only selected members across both pages");
+  onTap(150,120); onTap(150,120);
+  onTap(150,120); onTap(310,280);
+  gfx->frameReady = false; render();
+  ck(gfx->frameReady, "ordered lineup reaches the panel");
+  onTap(233,370);
+  onTap(340,370);
+  ck(battleOpen && btlSquadN == 6 && btlSquad[0].dex == 3 && btlSquad[5].dex == 1,
+     "swap across pages changes the lead and puts the partner last");
+  ck(btlSquad[1].dex == 9 && btlSquad[4].dex == 94 && btlYou.level == 14 && btlPetIn,
+     "order preserves other positions, level cap and partner participation");
+  btlMsgCount = 0;
+  btlYou.hp = btlYou.maxHp / 2;
+  btlYou.ppUsed[0] = 1;
+  btlFoe = Combatant();
+  btlFoe.dex = 6; btlFoe.moves[0] = MV_GROWL;
+  btlFoe.hp = btlFoe.maxHp = 500;
+  battleTap(150,345);
+  gfx->frameReady = false; render();
+  ck(gfx->frameReady && btlMenu == 2, "switch panel flushes six slots");
+  battleTap(150,120);
+  btlSquad[2].hp = 0;
+  battleTap(150,200);
+  battleTap(233,200);
+  ck(btlSquadAt == 0 && btlMenu == 2 && !btlFoe.ppUsed[0], "active, fainted and gap taps spend no turn");
+  battleTap(233,370);
+  ck(!btlMenu && !btlFoe.ppUsed[0], "closing switch list costs no PP");
+  battleTap(150,345); battleTap(150,280);
+  ck(btlSquadAt == 4 && btlYou.dex == 94 && btlSquad[0].ppUsed[0] == 1, "slot five selectable and lead PP retained");
+  btlMsgCount = 0;
+  battleTap(150,345); battleTap(310,280);
+  ck(btlSquadAt == 5 && btlYou.dex == 1, "slot six selectable");
+  btlMsgCount = 0;
+  btlYou.hp = 1;
+  btlYou.ailment = AIL_POISON;
+  btlYou.moves[0] = MV_GROWL;
+  battleTap(150,295); battleTap(150,285);
+  ck(!btlOver && btlSwapWho == 0 && btlYou.fainted(), "last slot fainting does not end the battle");
+  for (int i=0; i<8 && btlMsgCount; ++i) battleTap(233,310);
+  ck(btlSquadAt == 0 && btlYou.dex == 3 && btlYou.ppUsed[0] == 1, "return to earlier reserve with its PP");
+  for (int i=1; i<6; ++i) btlSquad[i].hp = 0;
+  ck(nextReserve(btlSquad,6,0) < 0, "no reserve when only the active fighter remains");
+  btlSquad[3].hp = 5;
+  ck(nextReserve(btlSquad,6,0) == 3, "skip multiple fainted reserves");
+  runAway();
+  ck(pet.hpPct == 0 && party.hpPct[5] >= 48 && party.hpPct[5] <= 51 && party.hpPct[4] == 100,
+     "damage saved to original sources, excluded member untouched");
+  closeBattle();
+  readyBall();
+  party.add(mon(9,12));
+  startWildBattle();
+  ck(btlYou.dex == 1 && btlSquadN == 2, "wild lineup ignores previous order");
+  closeBattle();
+  pickDefault(6);
 }
 
 static void saveTests() {
@@ -375,6 +451,7 @@ int main() {
   party.begin();
   battleMenuTests();
   fightTests();
+  lineupTests();
   saveTests();
   if (bad) { printf("FAILURES: %d\n", bad); return 1; }
   printf("hp test passed\n");

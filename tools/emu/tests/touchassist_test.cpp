@@ -273,9 +273,9 @@ int main() {
   hold(232,323);
   ck(btlMenu==0 && highlightedCell(69,326) && !highlightedCell(237,326),"battle gap highlights only the matching switch cell");
   lift(232,323);
-  hold(150,295);
-  ck(btlMenu==2 && !highlightedCell(69,274),"active member cannot be selected for switching");
-  lift(150,295);
+  hold(150,120);
+  ck(btlMenu==2 && !highlightedCell(78,86),"active member cannot be selected for switching");
+  lift(150,120);
   battleOpen=false; btlMenu=0;
   pet.relearnFromLevel(); pet.lastLearnLevel=0; pet.learnQCount=0;
   pet.checkLearnGates();

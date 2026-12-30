@@ -103,7 +103,7 @@ int main(){
   btlMenu = 2;                       // the POKEMON list
   uint8_t was = btlSquadAt;
   sent = 0;
-  battleTap(69 + 168 + 10, 286 + 10);   // cell 1 of the switch grid
+  battleTap(310, 120);   // cell 1 of the switch grid
   ck(btlSquadAt==was, "the guest does not switch locally");
   ck(sent==1 && lastPkt[0]==LM_ACT, "it sends the request instead");
   ck(LINK_ACT_IS_SWITCH(lastPkt[3]) && LINK_ACT_SLOT(lastPkt[3])==1,
@@ -186,11 +186,15 @@ int main(){
     // keep only the live pet and party slot 1 (bits 0 and 2)
     squadMask = (1 << 0) | (1 << 2);
     ck(pickChosen()==2, "two chosen");
+    pickTap(233,370);
+    pickTap(150,120); pickTap(310,120);
+    pickTap(233,370);
+    party.hpPct[1] = 0;
     lan.begin(true,"T");
     pickTap(300, 366);                    // FIGHT (right of BACK now)
     ck(!pickOpen && lanOpen, "confirming the team opens the LAN screen");
     ck(lan.mineN==2, "and offers exactly what was chosen, not the whole party");
-    ck(lan.mine[1].dex==35, "including the right party member");
+    ck(lan.mine[0].dex==35 && lan.mine[1].dex==pet.speciesId, "LAN advertises the chosen order regardless of stored HP");
     // the emulator has no radio, so the offer cannot go anywhere -- but the
     // squad must still have been built, which is the half that matters here
     ck(lan.state==LINK_REFUSED, "with no radio it says so rather than hanging");
