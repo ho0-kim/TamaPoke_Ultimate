@@ -1,5 +1,6 @@
 """Capture the round firmware display with disposable emulator saves."""
 from pathlib import Path
+from gen_species_names import LANGS as LANGS_BY_ID
 import struct
 import subprocess
 import tempfile
@@ -32,7 +33,7 @@ def png(ppm):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         ppm = Path(tmp) / 'panel.ppm'
-        for index, lang in enumerate('es en fr de it pt zh ko'.split()):
+        for index, lang in enumerate([key.lower() for key in LANGS_BY_ID]):
             directory = ROOT / 'web/screens' / lang
             directory.mkdir(parents=True, exist_ok=True)
             for shot in ('main starter progress bath menu train passport dig guide gallery '

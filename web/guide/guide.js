@@ -38,7 +38,7 @@ function tableFor(p, section, moves) {
   const table = el('table');
   if (moves) {
     const head = table.createTHead().insertRow();
-    for (const label of [t('@MOVES'),t('Type|타입|属性|Tipo|Type|Typ|Tipo|Tipo'),t('Power|위력|威力|Potencia|Puissance|Stärke|Potenza|Poder'),'PP'])
+    for (const label of [t('@MOVES'),t('Type|타입|属性|Tipo|Type|Typ|Tipo|Tipo|タイプ'),t('Power|위력|威力|Potencia|Puissance|Stärke|Potenza|Poder|威力'),'PP'])
       head.append(el('th',label));
     const filter = el('input');
     filter.type = 'search';

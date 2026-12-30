@@ -72,4 +72,11 @@ test('USB and phone editors use the same renderer and show untrusted SSIDs as te
   assert.equal(password.value,'');
   assert.equal(phone.children.length,1);
 
+  navigator.language='ja-JP';
+  const japanese = new Element();
+  panel.mount(japanese,async()=>({revision:1,state:0,profiles:[],scan:[]}),true);
+  await tick();
+  for (const text of ['設定を終了','周辺を検索','準備完了','＋ ネットワークを追加'])
+    assert.ok(japanese.all().some(el=>el.textContent===text),text);
+
 });

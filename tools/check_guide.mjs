@@ -7,7 +7,7 @@ const site = 'https://ho0-kim.github.io/TamaPoke_Ultimate/';
 for (const file of ['index.html', 'guide/index.html']) assert(read(file).includes('site.js'), file);
 const scripts = ['game.js','site.js','guide/reference.js','guide/dex.js','guide/book.js','status.js'];
 const source = scripts.map(name=>read(name)).join('\n');
-for (const lang of ['en','es','fr','de','it','pt','zh','ko']) {
+for (const lang of ['en','es','fr','de','it','pt','zh','ko','ja']) {
   const context = vm.createContext({
     URL, location:{href:site+'guide/?lang='+lang},navigator:{language:'en'},
     document:{body:{id:'guide'}, documentElement:{}}
@@ -60,10 +60,15 @@ for (const lang of ['en','es','fr','de','it','pt','zh','ko']) {
     }
   }
   assert.equal(branches,485);
+  if(lang==='ja'){
+    assert.equal(speciesName(25),'ピカチュウ');
+    assert.equal(speciesName(1025),'モモワロウ');
+    assert.match(api.localStatus('Connected. Choose a sprite pack.'),/接続/);
+  }
   if(lang==='ko'){
     assert.equal(speciesName(133),'이브이');
     assert.match(condition(reference.species[57][4][0]),/분노의주먹 × 20/);
     assert.match(api.localStatus('Connected. Choose a sprite pack.'),/연결/);
   }
 }
-console.log('8 languages · 1,025 species · 485 branches · 101 moves · 36 games');
+console.log('9 languages · 1,025 species · 485 branches · 101 moves · 36 games');

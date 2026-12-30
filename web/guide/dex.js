@@ -48,7 +48,8 @@ function renderDex() {
     const [,kinds,stats,learn,branches] = reference.species[n];
     details.append(el('h2',speciesName(n)+' · '+kinds.map(typeName).join(' / ')));
     const measures = el('div',null,'stats');
-    ['HP','ATK','DEF','SPE','SpA','SpD'].forEach((tag,i)=>{
+    const labels = lang==='ja' ? ['HP','攻撃','防御','素早さ','特攻','特防'] : ['HP','ATK','DEF','SPE','SpA','SpD'];
+    labels.forEach((tag,i)=>{
       const cell = el('span',tag);
       cell.append(el('strong',stats[i]));
       measures.append(cell);
@@ -65,7 +66,7 @@ function renderDex() {
       row.append(button,el('span',condition(rule)));
       details.append(row);
     }
-    details.append(el('h3',t('Incoming damage|받는 피해|受到的伤害|Daño recibido|Dégâts reçus|Erlittener Schaden|Danno subito|Dano recebido')));
+    details.append(el('h3',t('Incoming damage|받는 피해|受到的伤害|Daño recibido|Dégâts reçus|Erlittener Schaden|Danno subito|Dano recebido|受けるダメージ')));
     const fx = new Map();
     reference.effects.forEach((row,i)=>{
       const mult = kinds.reduce((x,k)=>x*row[k]/10,1);

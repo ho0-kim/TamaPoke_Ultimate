@@ -11,7 +11,7 @@ from evolution_data import ITEMS, RULES
 from gen_species_names import LANGS as LANGS_BY_ID
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGS = 'es en fr de it pt zh ko'.split()
+LANGS = [key.lower() for key in LANGS_BY_ID]
 
 
 def source(file):

@@ -23,7 +23,10 @@ button:hover,button:focus{background:#ddf4ec}
 <p id="info">2.4 GHz · Setup ends after 5 minutes. Rejoin the setup network if your phone switches networks during a test.</p>
 <main id="wifi"></main><script>
 """ + editor + """
-if(navigator.language.startsWith('ko')){
+if(navigator.language.startsWith('ja')){
+  document.documentElement.lang='ja';
+  document.querySelector('#info').textContent='2.4 GHz · 5分後に設定を終了します。接続テスト中にスマホが別のネットワークに切り替わった場合は、設定用Wi-Fiに接続し直してください。';
+}else if(navigator.language.startsWith('ko')){
   document.documentElement.lang='ko';
   document.querySelector('#info').textContent='2.4 GHz · 5분 뒤 자동 종료됩니다. 테스트 중 연결이 끊기면 임시 Wi-Fi에 다시 연결하세요.';
 }
