@@ -8,6 +8,11 @@ from MuMuu with Fun Pack trips, stadium events, and the gym road. The new passpo
 were written for Ultimate. The existing care, party, box and battle code comes through the
 socquique and DylanPDao lineage described below.
 
+The two travel modes and their shared atlas were inspired by the idea of daily
+travel in [MuMuu](https://github.com/Mu-Muu/TamaPoke). Ultimate generates the 201
+stops locally using its own terrain palettes, landmark designs and names.
+No external travel map files are required.
+
 The excavation logic in mina.cpp and mina.h and the additional field guide data are adapted from
 foulusama37/TamaPoke 9424e31 (Precious Edition). Its MIT notice is in LICENSE-Precious.
 The new tile definitions and rewards use Ultimate's inventory. The extra guide records are

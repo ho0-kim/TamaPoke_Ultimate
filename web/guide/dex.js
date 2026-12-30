@@ -17,7 +17,16 @@ function condition(rule) {
     Walk:'@EV_WALK', Wins:'@EV_WINS', Critical:'@EV_CRIT', Damage:'@EV_DAMAGE',
     Recoil:'@EV_RECOIL', Invert:'@EV_INVERT', Spin:'@EV_SPIN', Trip:'@EV_TRIP', Coins:'@COINS'
   };
-  if (task==='Trade') {
+  if (task==='Trip') {
+    const places = {
+      863:'Ridge|산등성이|山脊|Sierra|Crête|Kamm|Cresta|Serra|尾根',
+      980:'Marsh|습지|湿地|Pantano|Marais|Moor|Palude|Brejo|湿地',
+      864:'Cove|포구|海角|Cala|Crique|Lagune|Cala|Enseada|入り江',
+      964:'Bay|해안|海湾|Bahía|Baie|Bucht|Baia|Baía|湾'
+    };
+    terms.push(t('Short trip|단기 여행|短途旅行|Excursión|Excursion|Ausflug|Gita|Passeio|短期旅行')+
+      ' / '+t(places[rule[0]])+' '+t('Stamp|스탬프|印章|Sello|Tampon|Stempel|Timbro|Selo|スタンプ'));
+  } else if (task==='Trade') {
     const npc = '@EV_NPC'+(held?'':' + '+pick(reference.items[item]));
     terms.push(npc+' / @EV_LINK'+(count?' + '+speciesName(count):''));
   } else if (task==='Ally') terms.push('@EV_TEAM + '+speciesName(count));

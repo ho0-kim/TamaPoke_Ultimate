@@ -257,6 +257,33 @@ static int shotMode(const char *screen, const char *out, int lvl, int iv, int de
   }
   cardOpen = galleryOpen = clockOpen = kbOpen = false;
   menuOpen = partyOpen = partyPick = trainOpen = movePickOpen = false;
+  if (!strncmp(screen,"journey",7)) {
+    extern bool mapOpen;
+    extern uint8_t mapPage;
+    mapOpen = true;
+    mapPage = 2;
+    onTap(155,154);
+    if (strcmp(screen,"journey")) {
+      onTap(233,232);
+      if (!pet.itinerary.longTrip()) return 1;
+      pet.itinerary = {};
+      pet.itinerary.arrive(journey::Tour, pet.lastSeenEpoch, 511, 0);
+      for (int i = 1; i < 13; ++i) {
+        int id = journey::index(0,i);
+        pet.itinerary.visited.add(id);
+        if (i%3) pet.itinerary.stamps.add(id);
+      }
+      if (!strcmp(screen,"journeyshort")) {
+        pet.itinerary.mode=journey::Short;
+        pet.jobKind=JOB_TRIP;
+        pet.jobUntil=pet.lastSeenEpoch+2142;
+      }
+      if (!strcmp(screen,"journeyquest") || !strcmp(screen,"journeymap") || !strcmp(screen,"journeycard"))
+        onTap(355,285);
+      if (!strcmp(screen,"journeymap") || !strcmp(screen,"journeycard")) onTap(157,346);
+      if (!strcmp(screen,"journeycard")) onTap(232,318);
+    }
+  }
   if (!strcmp(screen, "passport") || !strcmp(screen, "dig") || !strcmp(screen, "guide")) {
     extern bool stepsOpen;
     void stepsTap(int16_t, int16_t);
