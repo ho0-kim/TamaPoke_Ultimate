@@ -1416,6 +1416,7 @@ void loop() {
   handleSerial();
   ensureMon();
   audioSetQuiet(soundQuietNow(now));
+  audioSetRhythmActive(fpOpen && fpGame == MINI_SONG && !screenOff);
 
   // A sprite pack can arrive long after the card was mounted: the web installer
   // streams it over PUT into the FIRMWARE THAT IS ALREADY RUNNING. gRegionArt was
@@ -2261,6 +2262,11 @@ void handleSerial() {
                   weatherFresh(millis()), sources[w.place.source], w.hours, w.days,
                   weatherCity(w.place)[0] != 0, weatherPage);
     Serial.println("DONE");
+#ifdef ARDUINO_ARCH_ESP32
+  } else if (line == "RHYTHMCHECK") {
+    audioRhythmStatus();
+    Serial.println("DONE");
+#endif
   } else if (line == "WALKSTATUS") {
     Serial.printf("WALK at=%d,%d goal=%d,%d scale=%d requests=%u arrived=%u picture=%d\n",
                   walker.x,walker.y,walker.targetX,walker.targetY,walker.percent(),

@@ -4,6 +4,7 @@
 #include "music.h"
 #include "pin_config.h"
 #include <Arduino.h>
+#include <atomic>
 #include <Wire.h>
 #include <ESP_I2S.h>
 #include <Preferences.h>
@@ -21,7 +22,8 @@
 
 static I2SClass i2s;
 static bool gReady = false;
-static bool gOn = true;
+static std::atomic<bool> gOn{true}, gQuiet{false}, rhythmActive{false};
+static std::atomic<uint32_t> warmBeats{0};
 static QueueHandle_t gQ = nullptr;
 static QueueHandle_t gCryQ = nullptr;   // dex numbers; a cry needs 16 bits, an effect id does not
 
@@ -115,12 +117,16 @@ static const Note N_NEED[] = { {880, 90}, {0, 70}, {880, 90} };
 // a pickaxe on rock: a hard noise strike, then a short metallic ring that dies at once
 static const Note N_PICK[] = { {200, 24}, {2300, 22}, {1500, 70} };
 
-static const SfxDef SFX[SFX_COUNT] = {
+static const Note N_BEAT[] = {{1047, 135}};
+
+static const SfxDef SFX[] = {
   {N_TAP, 1}, {N_EAT, 3}, {N_PLAY, 2}, {N_HEART, 2}, {N_HATCH, 4},
   {N_EVOLVE, 5}, {N_MEDAL, 5}, {N_DENY, 2}, {N_BYE, 3}, {N_LEVEL, 2},
   {N_HIT, 2}, {N_BEAM, 3}, {N_STATUS, 3}, {N_SUPER, 3}, {N_FAINT, 4},
   {N_VICTORY, 6}, {N_THUNDER, 3}, {N_HEAL, 10}, {N_NEED, 3}, {N_PICK, 3},
+  {N_BEAT, 1},
 };
+static_assert(sizeof(SFX) / sizeof(SFX[0]) == SFX_COUNT, "Provide one effect per Sfx");
 
 // A loop, not a one-shot: the task walks it and starts over.
 static const Note M_BATTLE[] = {
@@ -232,17 +238,29 @@ static void playTone(uint16_t f, uint16_t ms) {
   }
 }
 
-// Renders `ms` of audio and pushes it to the codec. Everything sounds through
-// here now -- there is no separate "play a tone" path any more, which is what
-// lets music keep going while an effect cuts across it.
-static void pump(uint32_t ms) {
+static uint32_t beatRequests = 0, beatQueued = 0;
+static std::atomic<uint32_t> beatWritten{0}, beatPeak{0};
+
+static void pump(uint32_t ms, bool beat = false) {
+  bool complete = true;
+  uint32_t peak = 0;
   uint32_t left = (uint32_t)((uint64_t)ms * GB_RATE / 1000);
   while (left) {
     size_t n = left > 256 ? 256 : left;
     gSyn.render(mono, n, gVol);
     for (size_t i = 0; i < n; i++) { buf[i * 2] = mono[i]; buf[i * 2 + 1] = mono[i]; }
-    i2s.write((uint8_t *)buf, n * 4);
+    if (beat) {
+      for (size_t i = 0; i < n; ++i) {
+        uint32_t level = abs((int)mono[i]);
+        if (level > peak) peak = level;
+      }
+    }
+    if (i2s.write((uint8_t *)buf, n * 4) != n * 4) complete = false;
     left -= n;
+  }
+  if (beat) {
+    beatPeak = peak;
+    if (complete && peak) ++beatWritten;
   }
 }
 
@@ -260,6 +278,10 @@ static void audioTask(void *) {
     bool wantAudio = (m != MUS_NONE) || gSyn.busy();
     if (!gOn || !gReady) { gSyn.allOff(); m = MUS_NONE; wantAudio = false; }
 
+    // Keep the NS4150B settled from the countdown through the gaps between notes.
+    bool holdAmp = rhythmActive && gOn && gReady && !gQuiet && gVol;
+    if (holdAmp && !ampOn) { digitalWrite(PA, HIGH); ampOn = true; }
+
     // A cry is played like an effect: it takes all three voices until it ends.
     int16_t cryDex;
     if (xQueueReceive(gCryQ, &cryDex, 0) == pdTRUE) {
@@ -276,11 +298,11 @@ static void audioTask(void *) {
       continue;
     }
 
-    // An effect always wins the melody voice. With three voices a cue that
-    // mixed politely underneath would just be mud; cutting through is both
-    // simpler and the right priority.
-    if (xQueueReceive(gQ, &id, wantAudio ? 0 : pdMS_TO_TICKS(40)) == pdTRUE) {
+    // ESP_I2S buffers 6 × 240 stereo frames (90 ms at 16 kHz) before the DAC.
+    const TickType_t wait = wantAudio ? 0 : pdMS_TO_TICKS(ampOn && !holdAmp ? 100 : 40);
+    if (xQueueReceive(gQ, &id, wait) == pdTRUE) {
       if (gOn && gReady && id < SFX_COUNT) {
+        if (id == SFX_BEAT && ampOn) ++warmBeats;
         if (!ampOn) { digitalWrite(PA, HIGH); delay(6); ampOn = true; }
         const SfxDef &d = SFX[id];
         for (uint8_t i = 0; i < d.len; i++) {
@@ -292,23 +314,23 @@ static void audioTask(void *) {
             gSyn.noise(13, -1, 2, d.n[i].ms, (uint16_t)(4 + i * 4));
           else if (id == SFX_PICK)
             { if (i == 0) gSyn.noise(14, -1, 1, d.n[i].ms, 3); else gSyn.note(0, f, 2, 15, -1, 1, d.n[i].ms); }
+          else if (id == SFX_BEAT)
+            gSyn.note(0, f, 2, 15, -1, 2, d.n[i].ms);
           else if (f)
             gSyn.note(0, f, 1, 14, -1, 4, d.n[i].ms);
           else
             gSyn.silence(0);
-          pump(d.n[i].ms);
+          pump(d.n[i].ms, id == SFX_BEAT);
         }
       }
       continue;
     }
 
     if (m == MUS_NONE) {
-      // Every pass here renders or leads to a wait: with the synth quiet, the
-      // queue read above blocks for 40 ms on the next pass.
       uint32_t tail = gbQuietStep(gSyn, playing != MUS_NONE, tailMs);
       playing = MUS_NONE; mi1 = mi2 = 0; at1 = at2 = clock = 0;
       if (tail) { pump(tail); continue; }
-      if (ampOn) { digitalWrite(PA, LOW); ampOn = false; }
+      if (ampOn && !holdAmp) { digitalWrite(PA, LOW); ampOn = false; }
       continue;
     }
 
@@ -399,11 +421,24 @@ void audioBegin() {
   sfxPlay(SFX_HATCH);  // boot jingle (confirms it sounds)
 }
 
-static volatile bool gQuiet = false;
 void audioSetQuiet(bool on) { gQuiet = on; }
 
 void sfxPlay(uint8_t id) {
-  if (gReady && gOn && !gQuiet && gQ) xQueueSend(gQ, &id, 0);  // dropped if the queue is full
+  if (id == SFX_BEAT) ++beatRequests;
+  if (!gReady || !gOn || gQuiet || !gQ) return;
+  if (id == SFX_BEAT) {
+    if (xQueueSendToFront(gQ, &id, 0) == pdTRUE) ++beatQueued;
+  } else xQueueSend(gQ, &id, 0);
+}
+
+void audioSetRhythmActive(bool active) {
+  if (active != rhythmActive) rhythmActive = active;
+}
+
+void audioRhythmStatus() {
+  Serial.printf("RHYTHM ready=%d on=%d quiet=%d volume=%u requested=%u queued=%u written=%u peak=%u active=%d warm=%u\n",
+                gReady, gOn.load(), gQuiet.load(), gVol, beatRequests, beatQueued,
+                beatWritten.load(), beatPeak.load(), rhythmActive.load(), warmBeats.load());
 }
 
 void audioCry(int16_t dex) {

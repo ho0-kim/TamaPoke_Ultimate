@@ -25,6 +25,7 @@ enum Sfx : uint8_t {
   SFX_HEAL,     // the Pokemon Center's machine (an original jingle)
   SFX_NEED,     // a need is very low
   SFX_PICK,     // a pickaxe striking rock (the Mine)
+  SFX_BEAT,
   SFX_COUNT
 };
 
@@ -44,6 +45,8 @@ void audioSetVolume(uint8_t v);   // 0..100, RAM only: cheap enough to call whil
 void audioSaveVolume();           // persist it (NVS), once the drag ends
 uint8_t audioVolume();
 
+void audioSetRhythmActive(bool active);
+void audioRhythmStatus();
 void audioBegin();          // init ES8311 + I2S + amplifier + audio task
 void sfxPlay(uint8_t id);   // queues an effect (does not block the loop)
 // Queues a species' cry. Silent for a species with none (everything past Kanto),

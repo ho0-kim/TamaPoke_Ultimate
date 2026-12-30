@@ -142,6 +142,8 @@ uint8_t g_emuLastSfx = 255; int g_emuSfxCount = 0;
 void sfxPlay(uint8_t id) { g_emuLastSfx = id; g_emuSfxCount++; }
 
 void audioSetQuiet(bool) {}
+bool g_emuRhythmActive = false;
+void audioSetRhythmActive(bool active) { g_emuRhythmActive = active; }
 // remembers the last request so tests can see which creature was asked to cry
 int16_t g_emuLastCry = 0; int g_emuCryCount = 0;
 void audioCry(int16_t dex) { g_emuLastCry = dex; g_emuCryCount++; }
