@@ -1,0 +1,65 @@
+name: Windows emulator
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install LLVM-MinGW in the runner's temporary directory
+        shell: pwsh
+        run: |
+          $toolchain = 'llvm-mingw-20251104-ucrt-x86_64'
+          $zip = Join-Path $env:RUNNER_TEMP "$toolchain.zip"
+          Invoke-WebRequest "https://github.com/mstorsjo/llvm-mingw/releases/download/20251104/$toolchain.zip" -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '171b298f46fa4b5653dc7b01cc5e709caca645991be8e1b0724466c4a282a1ac') {
+            throw 'LLVM-MinGW checksum mismatch'
+          }
+          tar.exe -xf $zip -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'Cannot extract LLVM-MinGW' }
+          "$env:RUNNER_TEMP\$toolchain\bin" >> $env:GITHUB_PATH
+      - name: Build and package Windows x64
+        shell: bash
+        env:
+          PYTHON: python
+          PYTHONUTF8: '1'
+        run: bash tools/emu/build_windows.sh
+      - name: Check English startup, sprite loading and save persistence
+        run: python tools/emu/tests/windows_package.py build/TamaPoke-Ultimate-Windows.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: build/TamaPoke-Ultimate-Windows.zip
+          archive: false
+          if-no-files-found: error
+
+  attach:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: TamaPoke-Ultimate-Windows.zip
+          skip-decompress: true
+      - name: Attach the tested ZIP to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" TamaPoke-Ultimate-Windows.zip --repo "$GITHUB_REPOSITORY"
