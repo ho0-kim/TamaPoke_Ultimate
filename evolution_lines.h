@@ -1,6 +1,7 @@
 #pragma once
 #include "pet.h"
 #include "i18n.h"
+#include "journey_text.h"
 
 struct RuleLines {
   struct Entry { char label[100]; bool met; };
@@ -71,6 +72,11 @@ inline RuleLines::RuleLines(const Pet &pet, const EvolutionRule &r, bool compact
       case EvoTask::Fairy:
         if (compact) { label = T(S_EV_FAIRY); break; }
         snprintf(text, sizeof(text), "%s (%s)", T(S_EV_FAIRY), moveName(MV_DAZZLE_GLEAM)); break;
+      case EvoTask::Trip:
+        if (compact) { label = T(S_EV_TRIP); break; }
+        snprintf(text,sizeof(text),"%s / %s %s",journey::word(journey::DayTrip),
+                 journey::word(journey::Names + journey::evolutionSite(r.target)), journey::word(journey::Stamp));
+        break;
       case EvoTask::Rain: label = T(S_EV_RAIN); break;
       case EvoTask::Space: label = T(S_EV_SPACE); break;
       case EvoTask::Dark: case EvoTask::Ally:

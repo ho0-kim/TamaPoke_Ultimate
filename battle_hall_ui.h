@@ -14,7 +14,7 @@ uint8_t habitat() {
     const uint8_t route[] = {T_BUG, T_FLYING, T_ROCK, T_GHOST};
     return route[pet.advRoute % 4];
   }
-  return T_NONE;
+  return pet.itinerary.longTrip() ? journey::type(pet.itinerary.place) : uint8_t(T_NONE);
 }
 
 uint8_t affinity(uint8_t wx, unsigned hour, uint8_t place, unsigned roll) {
@@ -37,7 +37,14 @@ static bool fits(int16_t d) {
 
 int16_t pick(uint8_t tier) {
   const uint32_t now = millis();
-  favored = affinity(weatherFresh(now) ? weatherLast().kind : WX_NONE,
+  uint8_t wx = weatherFresh(now) ? weatherLast().kind : WX_NONE;
+  if (pet.itinerary.longTrip() && !wildArea()) {
+    const auto id = pet.itinerary.place;
+    if (terrain == T_NONE) terrain = journey::type(id);
+    const auto sky = journey::sky(id,pet.lastSeenEpoch);
+    wx = sky == journey::Rain ? WX_RAIN : sky == journey::Snow ? WX_SNOW : WX_NONE;
+  }
+  favored = affinity(wx,
                      pet.lastSeenEpoch / 3600 % 24, terrain, random(100));
   terrain = T_NONE;
   if (favored != T_NONE) {

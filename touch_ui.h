@@ -9,7 +9,7 @@ enum AssistPage : uint8_t {
 static uint8_t assistPage() {
   // onTap routes a battle before any card still open underneath it.
   // Never snap a battle or squad selection to another screen's buttons.
-  if (battleOpen || pickOpen || lanOpen || gymOpen) return AS_NONE;
+  if (journey::page || battleOpen || pickOpen || lanOpen || gymOpen) return AS_NONE;
   if (alarmRinging || gStandbyOn || confirmUntil || choiceUntil || releaseConfirm ||
       tripCallAsk || hatAdjust || feedMenuUntil || pet.ceremony || shopOpen || bagOpen)
     return AS_NONE;

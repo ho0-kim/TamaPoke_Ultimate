@@ -64,6 +64,19 @@
 #include "steps.h"
 #include "i18n.h"
 #include "battle_hall.h"
+#include "journey_text.h"
+void render();
+namespace journey {
+enum Page : uint8_t { Closed, Menu, Map, Card };
+inline Page page = Closed;
+inline int zone = 0, card = 0;
+void render();
+void tap(int x, int y);
+static void turn(int step);
+static void homeArt();
+static void controls();
+static bool mainTap(int x,int y);
+}
 #include "logo.h"
 #include "uifont.h"
 #include "audio.h"
@@ -73,7 +86,7 @@
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
 extern PaintedScene gPainted;   // the painted picture on screen (drawPainted)
 
-#define FW_VERSION "1.19.0-ultimate"
+#define FW_VERSION "1.20.0-ultimate"
 #include "mina.h"
 #include "mina_tiles.h"
 #define PET_CRY_GAP_MS 6000  // minimum time between cries from petting
@@ -427,8 +440,10 @@ uint8_t mapPage = 0;         // the map has three pages of places
 bool tripCallAsk = false;    // "call it back?" is showing over the sign
 bool centerHpOnly = false;   // the Center healed her Pokemon but the rest costs coins
 bool fitToFight();           // somebody who is not fainted
-#define TRIP_CALL_W 170
-#define TRIP_CALL_H 48
+#define TRIP_CALL_W 111
+#define TRIP_RECALL_X 49
+#define TRIP_ATLAS_X 306
+#define TRIP_CALL_H 44
 #define TRIP_CALL_Y 266
 uint8_t arcadeView = 0;      // 1 the prize counter, 2 the weekly records (phase 26)
 uint8_t boardPage = 0;
@@ -2243,6 +2258,21 @@ void handleSerial() {
                   weatherFresh(millis()), sources[w.place.source], w.hours, w.days,
                   weatherCity(w.place)[0] != 0, weatherPage);
     Serial.println("DONE");
+  } else if (line == "TRAVELCHECK") {
+    journey::State probe;
+    unsigned visits = 0;
+    for (unsigned i=0; i<journey::total; ++i) {
+      if (!probe.arrive(journey::Tour, 86400, 511, i) || !probe.stamps.add(probe.place)) break;
+      char label[64];
+      journey::name(label,sizeof(label),probe.place);
+      if (!label[0] || journey::souvenir(probe.place) > EVO_ITEM_COUNT) break;
+      visits++;
+    }
+    probe.mode = journey::Returning;
+    bool back = probe.advance(86400+25200,511) && !probe.away();
+    Serial.printf("TRAVEL visits=%u valid=%d return=%d active=%u page=%d stamps=%d\n",
+      visits, probe.valid() && pet.itinerary.valid(), back, pet.itinerary.mode, journey::page, pet.itinerary.stamps.count());
+    Serial.println("DONE");
   } else if (line == "HEALTH") {
     Serial.printf("up=%lus heap=%u min=%u sd=%d mon=%d\n",
                   (unsigned long)(millis() / 1000), ESP.getFreeHeap(),
@@ -2574,6 +2604,7 @@ void handleTouch() {
 void openClock();  // prototype
 
 void onSwipeV(int dir) {
+  if (journey::page) { journey::page=journey::Closed; return; }
   if (hall::page) { hall::page = hall::Closed; return; }
   if (choiceKind) { closeChoice(); return; }
   if (weatherPage) { weatherPage = 0; return; }
@@ -2961,6 +2992,7 @@ void partyTap(int16_t x, int16_t y) {
 static bool moveGuidePage(int step);
 
 void onSwipe(int dir) {
+  if (journey::page) { journey::turn(-dir); return; }
   if (choiceKind == CH_BRANCH && !timeUp(millis(), choiceUntil) && moveGuidePage(-dir)) return;
   if (choiceKind) { closeChoice(); return; }
   if (weatherPage) { weatherMove(dir); return; }
@@ -3124,6 +3156,7 @@ void onTap(int16_t x, int16_t y) {
   if (alarmRinging) { alarmRinging = false; audioMusic(MUS_NONE); sfxPlay(SFX_TAP); return; }
   if (choiceKind) { choiceTap(x,y); return; }
   if (weatherPage) { weatherTap(x,y); return; }
+  if (journey::page) { journey::tap(x,y); return; }
   if (hall::page) { hall::tap(x, y); return; }
   if (hall::intercept(x, y)) return;
   // mid-shower, a finger pops the bubbles
@@ -3135,7 +3168,10 @@ void onTap(int16_t x, int16_t y) {
     if (x >= 118 && x <= 218 && y >= 252 && y <= 304) { sfxPlay(SFX_TAP); pet.callBackTrip(); }      // YES
     return;                                                 // NO, or anywhere else: it stays away
   }
-  if (uiCurrentScreen() == SCR_MAIN && pet.onTrip() && abs(x - CX) <= TRIP_CALL_W / 2 && y >= TRIP_CALL_Y && y <= TRIP_CALL_Y + TRIP_CALL_H) {
+  if (uiCurrentScreen() == SCR_MAIN && journey::mainTap(x,y)) return;
+  if (uiCurrentScreen() == SCR_MAIN && pet.onTrip() &&
+      (pet.itinerary.away() ? (x>=TRIP_RECALL_X && x<TRIP_RECALL_X+TRIP_CALL_W) : abs(x-CX)<=TRIP_CALL_W/2) &&
+      y >= TRIP_CALL_Y && y < TRIP_CALL_Y + TRIP_CALL_H) {
     sfxPlay(SFX_TAP);
     tripCallAsk = true;
     return;
@@ -5410,7 +5446,7 @@ RTC_NOINIT_ATTR uint32_t gCrumbHeap;
 
 // Which screen is on the panel RIGHT NOW, in the same order render() tests.
 uint8_t uiCurrentScreen() {
-  if (weatherPage || hall::page) return SCR_MENU;
+  if (weatherPage || hall::page || journey::page) return SCR_MENU;
   if (pet.awaitingStarter()) return starterRegionDone ? SCR_STARTER : SCR_REGION;
   if (galleryOpen) return galleryPick ? SCR_DEXPICK : SCR_GALLERY;
   if (movePickOpen) return SCR_MOVEPICK;
@@ -5540,6 +5576,9 @@ void render() {
   if (gStandbyOn) { renderStandby(); return; }
   if (weatherPage && (pet.awaitingStarter() || pet.ceremony || pet.hasLearnOffer() || pet.isEgg())) weatherPage = 0;
   if (weatherPage) { renderWeather(); return; }
+  if (journey::page && (pet.awaitingStarter() || pet.ceremony || pet.hasLearnOffer() || pet.tripTale))
+    journey::page = journey::Closed;
+  if (journey::page) { journey::render(); gfx->flush(); return; }
   if (hall::page && (pet.awaitingStarter() || pet.ceremony || pet.hasLearnOffer())) hall::page = hall::Closed;
   if (hall::page) { hall::render(); gfx->flush(); return; }
   if (pet.awaitingStarter()) {  // first game: region, then starter
@@ -5703,7 +5742,12 @@ void render() {
   gNight = Pet::sceneNight(h);   // by the clock only: a creature asleep at noon sleeps in daylight
   // drawScene covers the full 466x466: no fillScreen(BLACK) beforehand so
   // that an overlapping DMA flush never captures half-painted black (anti-flicker)
-  if (pet.sceneryPick == SCENERY_ROOM && !pet.ceremony) drawRoom(gNight);
+  const bool touring = pet.itinerary.away() && !pet.ceremony;
+  if (touring) {
+    gOnPainting = true;
+    gDarkBg = gNight;
+    journey::homeArt();
+  } else if (pet.sceneryPick == SCENERY_ROOM && !pet.ceremony) drawRoom(gNight);
   else {
     // The region's landscape (SD) behind the companion, in the mood of the hour; the drawn scene when
     // there is none (an egg, a bought scenery, a card without the scenery pack).
@@ -5785,22 +5829,27 @@ void render() {
     char name[36];
     const char *base = pet.nick[0] ? pet.nick : speciesName(pet.speciesId);
     snprintf(name, sizeof(name), T(S_NAME_FMT), pet.shiny ? "*" : "", base, pet.level());
-    drawHeader(name, gNight || gDarkBg ? UI_INK_NIGHT : nameOnSky(d.accent), statusMsg());
+    char destination[64];
+    if (touring) journey::name(destination,sizeof(destination),pet.itinerary.place);
+    drawHeader(name, gNight || gDarkBg ? UI_INK_NIGHT : nameOnSky(d.accent), touring ? destination : statusMsg());
     { WView v(WTOP_DY); drawStreakBadge(); }
     drawTopBar();
-    drawDecor();
+    if (!touring) drawDecor();
     drawPet();
     drawEatFood();
     drawBath();
     drawBathDuck();
     drawShine();
-    drawWeather();
-    drawEvents();
-    drawSeasonDecor();
+    if (!touring) {
+      drawWeather();
+      drawEvents();
+      drawSeasonDecor();
+    }
     if (!confirmUntil && !feedMenuUntil && !pet.ceremony) drawWeatherButton();
     drawPoops();
     drawSweep();
     drawLightsOff();
+    if (touring && !confirmUntil && !feedMenuUntil && !pet.evolving()) journey::controls();
     { WView v(WTOP_DY); const bool dk = gDarkBg; gDarkBg = false; drawStepPlate(); gDarkBg = dk; }   // a white plate: the day ink
 #ifdef TP_WATCH_LAYOUT
     if (!pet.ceremony && !confirmUntil && !pet.awaitingStarter()) drawGymDial(inkColor());   // over the scenery, which hid it
@@ -7599,6 +7648,7 @@ bool fitToFight() {
 // Friendly fights over the radio never change anyone's health.
 static void btlCommitResult(bool won) {
   if (btlLink || !btlSquadN || hall::mode == Match::Practice) return;
+  if (won && btlWild && pet.itinerary.note(journey::WildWin)) pet.saveNow();
   hall::finish(won);
   if (btlSquadAt < btlSquadN) btlSquad[btlSquadAt] = btlYou;
   bool petChanged = false, partyChanged = false;
@@ -11196,7 +11246,7 @@ void behNext() {
   int r = random(100);
   if (r < 35 && (pmd.has(PMD_WALKL) || pmd.has(PMD_WALKR))) {
     beh.mode = 1;  // walk
-    beh.targetX = 180 + random(106);   // narrower: the creature is wider now
+    beh.targetX = pet.itinerary.away() ? 208 + random(51) : 180 + random(106);   // narrower: the creature is wider now
     beh.until = now + 15000;
   } else if (r < 60) {
     // random gesture among the available ones
@@ -11231,7 +11281,11 @@ static void drawMegaAura(int cx, int ground, uint32_t now) {
 }
 
 void drawPetPMD() {
-  if (pet.atWork()) { drawAwaySign(); return; }
+  if (pet.atWork() && !pet.itinerary.away()) { drawAwaySign(); return; }
+  if (pet.itinerary.away()) {
+    beh.x = max(208.0f, min(258.0f, beh.x));
+    beh.targetX = max(208.0f, min(258.0f, beh.targetX));
+  }
   uint32_t now = millis();
 
   if (pet.evolving()) {
@@ -14648,7 +14702,11 @@ void mapMenuTap(int16_t x, int16_t y) {
   mapOpen = false;
   if (pl == PLACE_HALL) { hall::enter(hall::Menu); return; }
   if (pl == PLACE_GRASS) { hall::terrain = T_NONE; startWildBattle(); return; }
-  if (pl == PLACE_TRIP) { startTripFromMap(); return; }
+  if (pl == PLACE_TRIP) {
+    journey::zone = pet.itinerary.away() ? journey::region(pet.itinerary.place) : 0;
+    journey::page = journey::Menu;
+    return;
+  }
   if (pl == PLACE_STADIUM) { openStadium(); return; }
   if (pl == PLACE_ARCADE) { if (!fpBlockedBySick()) trainOpen = true; return; }   // the arcade is the games menu
   schoolReset();
@@ -19864,3 +19922,4 @@ void sweepOldTimers(uint32_t now) {
 #include "touch_ui.h"
 
 #include "battle_hall_ui.h"
+#include "journey_ui.h"

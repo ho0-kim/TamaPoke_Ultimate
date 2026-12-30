@@ -252,9 +252,20 @@ static void flowTests() {
   mapOpen = true;
   lastInteract = millis();
   click(233 - 152 + 74, 76 + 52 + 26);   // the first tile on page 3
-  ck(pet.onTrip(), "the Trip tile sends it off");
+  ck(!pet.onTrip() && !mapOpen, "the Trip tile opens the route picker without spending a trip");
+  click(233,161);
+  ck(pet.onTrip(), "short trip sends it off");
   ck(!mapOpen, "and closes the map");
-  ck(fpToastUntil != 0 && fpToastText[0] != 0, "and says so");
+  ck(fpToastUntil != 0 && fpToastText[0] != 0, "departure names the destination");
+  fpToastUntil=0;
+  click(98,200);
+  ck(pet.itinerary.stamps.has(pet.itinerary.place), "tap the short trip landmark");
+  fpToastUntil=0;
+  click(356,286);
+  click(231,315);
+  click(234,373);
+  click(230,365);
+  ck(pet.onTrip() && !tripCallAsk, "atlas and postcard round trip does not recall the companion");
   mapPage = 0;
 
   ck(fpBlockedBySick(), "games are blocked while it is away");
@@ -262,13 +273,13 @@ static void flowTests() {
   fpToastUntil = 0; pumpMs(60);
 
   lastInteract = millis();
-  click(233, 266 + 24);                  // Call back
+  click(105, 266 + 20);                  // Call back
   ck(tripCallAsk && pet.onTrip(), "Call back asks first");
   lastInteract = millis();
   click(298, 278);                       // NO
   ck(!tripCallAsk && pet.onTrip(), "NO leaves it away");
   lastInteract = millis();
-  click(233, 266 + 24);
+  click(105, 266 + 20);
   lastInteract = millis();
   click(168, 278);                       // YES
   ck(!pet.onTrip() && !tripCallAsk && pet.tripTale == TALE_NONE, "YES brings it home, with no story");
@@ -342,6 +353,110 @@ static void countdownTests() {
   ck(pet.passport.progress == 500, "the next minute cannot pay the trip twice");
 }
 
+static void tourTouchTests() {
+  rtcSetEpoch(D0);
+  pet.lastSeenEpoch = D0;
+  pet.tripTale=0;
+  pet.jobKind=JOB_NONE;
+  pet.itinerary={};
+  pet.sleeping=false;
+  pet.sickness=SICK_NONE;
+  while (pet.hasLearnOffer()) pet.declineLearn();
+  mapPage=2;
+  mapOpen=true;
+  lastInteract=millis();
+  click(155,154);
+  click(233,230);
+  ck(pet.itinerary.longTrip() && !pet.atWork(), "the second choice opens a long journey");
+  fpToastUntil=0;
+  click(98,200);
+  ck(pet.itinerary.stamps.count()==1, "touch the landmark on the long trip");
+  fpToastUntil=0;
+  click(356,286);
+  click(233,298);
+  ck(pet.itinerary.mode==journey::Returning, "book the next 07:00 return");
+  click(233,298);
+  ck(pet.itinerary.mode==journey::Tour, "the same button cancels the booking");
+  click(294,350);
+  pet.itinerary.home();
+  pet.saveNow();
+}
+
+static void atlasTests() {
+  using namespace journey;
+  State route;
+  bool combinations[Terrains][18] = {};
+  bool unique = true;
+  for (int n=0; n<total; ++n) {
+    unique &= route.arrive(Tour,D0,511,0);
+    const int id = route.place;
+    if (id >= total) { unique=false; break; }
+    unique &= !combinations[terrain(id)][motif(id)] && route.stamps.add(id);
+    combinations[terrain(id)][motif(id)] = true;
+    unique &= route.valid() && route.visited.has(id);
+  }
+  ck(unique && route.stamps.count()==201, "all 201 distinct terrain and landmark pairs before any repeat");
+  for (int r=0; r<regions; ++r) {
+    State one;
+    for (int i=0; i<size(r); ++i) one.arrive(Tour,D0,1<<r,81*i);
+    ck(one.visited.count()==size(r) && one.visited.count(r)==size(r), "one enabled region never leaks");
+  }
+  State empty;
+  ck(!empty.arrive(Tour,D0,0,0) && !empty.away(), "no maps without an active region");
+  empty.mode=Tour; empty.place=total;
+  ck(!empty.valid(), "reject an out-of-range saved location");
+  Pet p;
+  fresh(p);
+  p.itinerary={};
+  p.lastSeenEpoch = 20001*DAY + 7*3600 - 1;
+  ck(p.startTour(0) && !p.atWork() && !p.startTrip(1) && !p.startJob(JOB_POST),
+     "long trips leave care open but exclude jobs and short trips");
+  ck(p.itinerary.place==0 && p.eggWeight(7)>p.eggWeight(4), "bay favors water eggs");
+  ck(p.stampPlace() && !p.stampPlace() && !p.claimPlace(), "one stamp per site, incomplete quest");
+  p.fishCatch();
+  ck(p.claimPlace() && p.hasEvoItem(souvenir(0)) && !p.claimPlace(), "a catch and stamp pay the local item once");
+  Pet q;
+  q.begin();
+  ck(q.itinerary.longTrip() && q.itinerary.completed.has(0) && !q.claimPlace(), "restart preserves quest and stamp");
+  q.lastSeenEpoch = 20001*DAY + 7*3600;
+  q.finishTripIfDue();
+  const auto stop = q.itinerary.place;
+  q.finishTripIfDue();
+  ck(stop!=0 && stop==q.itinerary.place && q.itinerary.visited.count()==2, "07:00 advances exactly one stop");
+  q.lastSeenEpoch -= 60;
+  q.finishTripIfDue();
+  ck(q.itinerary.place==stop, "backwards clock never moves to another stop");
+  q.lastSeenEpoch += 60;
+  ck(q.toggleReturn() && q.toggleReturn() && q.itinerary.mode==Tour, "can undo a return request");
+  q.toggleReturn();
+  q.lastSeenEpoch += 3*DAY;
+  q.finishTripIfDue();
+  ck(!q.itinerary.away() && q.itinerary.visited.count()==2 && !q.tripTale, "offline return without phantom rewards");
+  q.itinerary={};
+  q.startTour(9);
+  q.feedBerry(0);
+  ck(q.itinerary.activity && !q.claimPlace() && q.stampPlace() && q.claimPlace(), "meal before the stamp counts");
+  q.itinerary={};
+  q.itinerary.arrive(Tour,D0,511,0);
+  const auto &rule = EVOLUTION_RULES[EVO_OFFSETS[963]];
+  q.evoAction = 0;
+  ck(!q.taskReady(rule) && q.stampPlace() && q.taskReady(rule), "bay stamp meets the travel route for #963");
+  q.itinerary.home();
+  ck(!q.taskReady(rule), "site shortcut ends at home");
+  q.itinerary={};
+  for (int i=0; i<5; ++i) {
+    q.itinerary.arrive(Short,D0,1,i*9);
+    q.stampPlace();
+  }
+  ck(q.wildBalls[2]==1, "every fifth stamp adds an Ultra Ball");
+  q.itinerary.home();
+  q.saveNow();
+  nvs().erase("journey");
+  Pet old;
+  old.begin();
+  ck(old.itinerary.valid() && !old.itinerary.away() && !old.itinerary.visited.count(), "missing travel data starts at home");
+}
+
 int main() {
   storyTests();
   limitTests();
@@ -354,7 +469,9 @@ int main() {
   if (pet.awaitingStarter()) { printf("FAIL: no starter\n"); return 1; }
   pumpMs(120);
   flowTests();
+  tourTouchTests();
   countdownTests();
+  atlasTests();
   if (bad) { printf("FAILURES: %d\n", bad); return 1; }
   printf("trip test passed\n");
   return 0;
