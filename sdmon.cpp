@@ -487,20 +487,24 @@ const uint16_t *SceneryBg::get(uint8_t r, uint8_t v) {
 
 bool PaintedScene::load(uint8_t k, bool atNight) {
   const bool hab = picIsHabitat(k);
-  if (!hab) atNight = false;                         // the Terror sceneries are night already
+  if (k >= PIC_BIO_FIRST+PIC_BIO_COUNT) return false;
+  const uint64_t bit = uint64_t(1) << k;
+  if (!hab && !picIsBiome(k)) atNight = false;                         // the Terror sceneries are night already
   if (id == (int8_t)k && night == atNight) return true;
-  if (missing == (int8_t)k) return false;          // looked already: not on the card
+  if (missing & bit) return false;          // looked already: not on the card
   unload();
-  auto fail = [&](File *f) { if (f) f->close(); unload(); missing = (int8_t)k; return false; };
-  if (!sdReady) { missing = (int8_t)k; return false; }
+  auto fail = [&](File *f) { if (f) f->close(); unload(); missing |= bit; return false; };
+  if (!sdReady) { missing |= bit; return false; }
   char path[28];
-  if (hab) snprintf(path, sizeof(path), "/mons/hab%02u.bin", (unsigned)picFile(k));
+  if (picIsBiome(k)) snprintf(path, sizeof(path), "/mons/bio%u.bin", unsigned(k-PIC_BIO_FIRST));
+  else if (hab) snprintf(path, sizeof(path), "/mons/hab%02u.bin", (unsigned)picFile(k));
   else snprintf(path, sizeof(path), "/mons/scn%02u.bin", (unsigned)picFile(k));
   File f = openArtwork(path);
   if (!f) return fail(nullptr);
   uint8_t hd[10];
   if (f.read(hd, 10) != 10 || memcmp(hd, "TSCN", 4)) return fail(&f);   // (the pixels below are read with retries)
   uint16_t ww = hd[4] | (hd[5] << 8), hh = hd[6] | (hd[7] << 8), nr = hd[8] | (hd[9] << 8);
+  if (picIsBiome(k) && !validBiomeFile(ww,hh,nr,f.size())) return fail(&f);
   if (!ww || !hh || ww > 480 || hh > 520 || nr > 4000) return fail(&f);
   px = (uint16_t *)ps_malloc((size_t)ww * hh * 2);
   runs = nr ? (SceneRun *)ps_malloc((size_t)nr * sizeof(SceneRun)) : nullptr;
@@ -515,7 +519,7 @@ bool PaintedScene::load(uint8_t k, bool atNight) {
       px[i] = (uint16_t)(((r * 2 / 5 + 1) << 11) | ((g * 2 / 5 + 3) << 5) | (b / 2 + 6));
     }
   }
-  w = ww; h = hh; nRuns = nr; id = (int8_t)k; missing = -1; night = atNight;
+  w = ww; h = hh; nRuns = nr; id = (int8_t)k; night = atNight;
   return true;
 }
 
@@ -526,4 +530,4 @@ void PaintedScene::unload() {
   id = -1;
 }
 
-void PaintedScene::forget() { missing = -1; }   // a pack was just sent: look on the card again
+void PaintedScene::forget() { missing = 0; unload(); }   // a pack was just sent: look on the card again

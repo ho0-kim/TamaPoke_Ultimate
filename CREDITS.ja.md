@@ -2,6 +2,12 @@
 
 [English](CREDITS.md) · [日本語のトップページ](README.ja.md)
 
+ホームでの散歩と遠近感、自然環境の演出、背景パックの構成は
+[botero50 Fun Pack 1.71](https://github.com/botero50/TamaPoke/commit/6d8c81d)
+を参考にしました。コードの MIT 表記は [LICENSE](LICENSE) にあります。
+既存の生息地36枚と特別な背景12枚に、[独自の描画プログラム](tools/biome_art.py)
+で制作した風景7枚を追加しました。Fun Pack の元の PNG は収録していません。
+
 短期旅行と長期旅行、共通の旅の図鑑は、[MuMuu](https://github.com/Mu-Muu/TamaPoke) の毎日旅をする仕組みから着想を得ました。Ultimate 独自の地形、色、ランドマークと地名を組み合わせて 201 の旅先を生成します。追加の地図ファイルは不要です。
 
 この文書は出典と変更内容を日本語で説明します。リンク先のライセンス本文と著作権表示もあわせてお読みください。

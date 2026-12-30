@@ -39,6 +39,7 @@ def check(folder, firmware):
         zones.write_bytes(expected)
     run(sys.executable, "tools/check_installer.py")
     run(sys.executable, "tools/unpack_sd.py")
+    run(sys.executable, "tools/pack_habitats.py", "--check")
     run(sys.executable, "tools/pack_shinies.py", "--check")
     run(sys.executable, "tools/pack_restored.py", "--check")
     run(sys.executable, "tools/gen_gym_portraits.py", "--check")

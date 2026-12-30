@@ -256,21 +256,26 @@ uint16_t *albumBuffer() { static std::vector<uint16_t> b(ALBUM_W * ALBUM_W); ret
 // Looked for next to the sprites first, then in build/habitats (tools/pack_habitats.py).
 bool PaintedScene::load(uint8_t k, bool atNight) {
   const bool hab = picIsHabitat(k);
-  if (!hab) atNight = false;
+  if (k >= PIC_BIO_FIRST+PIC_BIO_COUNT) return false;
+  const uint64_t bit = uint64_t(1) << k;
+  if (!hab && !picIsBiome(k)) atNight = false;
   if (id == (int8_t)k && night == atNight) return true;
-  if (missing == (int8_t)k) return false;
+  if (missing & bit) return false;
   unload();
   char name[20];
-  snprintf(name, sizeof(name), "%s%02u.bin", hab ? "hab" : "scn", (unsigned)picFile(k));
+  if (picIsBiome(k)) snprintf(name, sizeof(name), "bio%u.bin", unsigned(k-PIC_BIO_FIRST));
+  else snprintf(name, sizeof(name), "%s%02u.bin", hab ? "hab" : "scn", (unsigned)picFile(k));
   uint32_t size = 0;
   uint8_t *b = slurp(g_spriteDir + "/" + name, &size);
-  if (!b) b = slurp(g_spriteDir + "/../../../build/habitats/" + name, &size);
-  if (!b || size < 10 || memcmp(b, "TSCN", 4)) { if (b) free(b); missing = (int8_t)k; return false; }
+
+  if (!b || size < 10 || memcmp(b, "TSCN", 4)) { if (b) free(b); missing |= bit; return false; }
   const uint16_t ww = b[4] | (b[5] << 8), hh = b[6] | (b[7] << 8), nr = b[8] | (b[9] << 8);
   const size_t rb = (size_t)nr * sizeof(SceneRun), pb = (size_t)ww * hh * 2;
-  if (size < 10 + rb + pb) { free(b); missing = (int8_t)k; return false; }
+  if (!ww || !hh || ww > 480 || hh > 520 || nr > 4000 ||
+      (picIsBiome(k) && !validBiomeFile(ww,hh,nr,size)) || size < 10 + rb + pb) { free(b); missing |= bit; return false; }
   runs = nr ? (SceneRun *)malloc(rb) : nullptr;
   px = (uint16_t *)malloc(pb);
+  if (!px || (nr && !runs)) { free(b); unload(); missing |= bit; return false; }
   if (nr) memcpy(runs, b + 10, rb);
   memcpy(px, b + 10 + rb, pb);
   free(b);
@@ -279,7 +284,7 @@ bool PaintedScene::load(uint8_t k, bool atNight) {
       const uint16_t c = px[i], r = (c >> 11) & 31, g = (c >> 5) & 63, bl = c & 31;
       px[i] = (uint16_t)(((r * 2 / 5 + 1) << 11) | ((g * 2 / 5 + 3) << 5) | (bl / 2 + 6));
     }
-  w = ww; h = hh; nRuns = nr; id = (int8_t)k; missing = -1; night = atNight;
+  w = ww; h = hh; nRuns = nr; id = (int8_t)k; night = atNight;
   return true;
 }
 void PaintedScene::unload() {
@@ -287,7 +292,7 @@ void PaintedScene::unload() {
   if (runs) free(runs);
   px = nullptr; runs = nullptr; w = h = nRuns = 0; id = -1;
 }
-void PaintedScene::forget() { missing = -1; }
+void PaintedScene::forget() { missing = 0; unload(); }
 
 // ---------- the region landscape (the real one is in sdmon.cpp, reading the SD card) ----------
 SceneryBg gScenery;

@@ -8,6 +8,14 @@ from MuMuu with Fun Pack trips, stadium events, and the gym road. The new passpo
 were written for Ultimate. The existing care, party, box and battle code comes through the
 socquique and DylanPDao lineage described below.
 
+The home walking range, depth scaling, biome effects and SD layout build on
+[botero50 Fun Pack 1.71](https://github.com/botero50/TamaPoke/commit/6d8c81d)
+and its [55-picture pack layout](https://github.com/botero50/TamaPoke/commit/38252fe).
+The firmware and tooling retain the MIT notices in [LICENSE](LICENSE).
+Ultimate keeps its existing 36 habitats and 12 special scenes. Its seven new
+landscapes are drawn from scratch by [biome_art.py](tools/biome_art.py).
+The source PNGs from Fun Pack are not included.
+
 The two travel modes and their shared atlas were inspired by the idea of daily
 travel in [MuMuu](https://github.com/Mu-Muu/TamaPoke). Ultimate generates the 201
 stops locally using its own terrain palettes, landmark designs and names.

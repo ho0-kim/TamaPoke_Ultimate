@@ -1744,7 +1744,7 @@ void handleSerial() {
     Serial.println("DONE");
   } else if (line.startsWith("BIOME ")) {
     int n = line.substring(6).toInt();
-    if (n >= 0 && n < BIOME_COUNT) {
+    if (n >= -1 && n < BIOME_COUNT) {
       gBiomeOverride = (int8_t)n;
       Serial.printf("biome %d\n", n);
     }
@@ -5073,8 +5073,15 @@ static void drawXmas(bool home, uint32_t now) {
 // (the caller falls back).
 static const uint16_t HABITAT_FX[HABITAT_COUNT] = HABITAT_FX_TABLE;
 
+static_assert(BIOME_COUNT == PIC_BIO_COUNT, "Keep scene effects and biome pack in sync");
+static constexpr uint16_t biomeFx[BIOME_COUNT] = {
+  HFX_SWAY | HFX_PETALS | HFX_BIRDS, HFX_GLINT | HFX_SAND | HFX_BIRDS,
+  HFX_SWAY | HFX_LEAVES | HFX_FIREFLIES, HFX_EMBERS | HFX_DUST,
+  HFX_SWAY | HFX_BIRDS | HFX_DUST, HFX_SNOW | HFX_GLINT, HFX_FIREFLIES | HFX_DUST
+};
+
 static bool drawPainted(uint8_t k, uint32_t now) {
-  if (picIsHabitat(k)) {                          // a creature's own habitat: a daylight picture, dimmed at night
+  if (picIsHabitat(k) || picIsBiome(k)) {                          // a creature's own habitat: a daylight picture, dimmed at night
     if (!gPainted.load(k, gNight)) return false;
     {   // a dark place (the deep sea, a cave) reads in the night ink, like a terror scenery
       static uint8_t darkK = 0xFF; static bool darkNight = false, dark = false;
@@ -5088,10 +5095,11 @@ static bool drawPainted(uint8_t k, uint32_t now) {
         dark = n && sum / n < 1150;  // darker than about 115 of 255
         darkK = k; darkNight = gNight;
       }
-      gDarkBg = dark;
+      gDarkBg = dark || (picIsBiome(k) && k-PIC_BIO_FIRST == BIOME_VOLCANO);
     }
     // alive: wind, water and a few particles (habfx.h); still when the battery is low
-    const uint16_t fx = powerFxAllowed(gPowerLevel) ? HABITAT_FX[k - HABITAT_FIRST] : 0;
+    const uint16_t ambient = picIsBiome(k) ? biomeFx[k-PIC_BIO_FIRST] : HABITAT_FX[k-HABITAT_FIRST];
+    const uint16_t fx = powerFxAllowed(gPowerLevel) ? ambient : 0;
     hfxPicture(gPainted.px, gPainted.w, gPainted.h, fx, now);
     if (fx) hfxParticles(gPainted.px, gPainted.w, gPainted.h, fx, now);
     return true;
@@ -5267,7 +5275,8 @@ void drawSkyWeather(uint32_t now) {
     for (int k = 0; k < 9; k++)                                          // and drifts on the ground
       gfx->fillCircle(20 + k * 54, HORIZON + 38 + (k % 3) * 14, 4 + (int)(snowDepth * 10), UI_WHITE);
   }
-  if (wx == WX_NONE) return;
+  if (wx == WX_NONE || gPowerLevel == PL_CRITICAL) return;
+  if (!powerFxAllowed(gPowerLevel)) now -= now % 700;
   if (wx == WX_FOG) {                // pale mist drifting slowly across
     uint16_t mist = gNight ? C565(0x4c, 0x52, 0x60) : C565(0xec, 0xf0, 0xf4);
     for (int b = 0; b < 4; b++) {
@@ -5771,8 +5780,6 @@ void render() {
       else if (pet.sceneryPick < 0 && ownPlaceShown())
         painted = drawPainted(HABITAT_OF[pet.speciesId], millis());   // where it lives
     }
-    gOnPainting = painted;
-    if (!painted && gPainted.px) gPainted.unload();   // 434 KB of PSRAM back
     if (!painted && !pet.isEgg() && pet.sceneryPick < 0 && gBiomeOverride < 0) {
       const uint8_t rg = regionOfDex(pet.speciesId);
       if (rg < SCN_REGIONS) {
@@ -5781,6 +5788,10 @@ void render() {
         landRegion = rg;
       }
     }
+    if (!painted && !land && (gBiomeOverride >= 0 || pet.sceneryPick < SCENERY_PAINTED))
+      painted = drawPainted(PIC_BIO_FIRST + sceneBiome(), millis());
+    gOnPainting = painted;
+    if (!painted && gPainted.px) gPainted.unload();
     if (painted) {
       gfx->fillRect(0, SCN_OUT_H, 466, 466 - SCN_OUT_H, gNight ? UI_BG_NIGHT : UI_BG_DAY);
       drawSkyWeather(millis());

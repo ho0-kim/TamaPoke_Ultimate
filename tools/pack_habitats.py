@@ -1,37 +1,36 @@
 #!/usr/bin/env python3
-"""The painted pictures (habitats and spooky sceneries) as one SD pack.
-
-    python tools/pack_habitats.py --from <TamaAnimal>/build
-
-They were painted for Tamanimals (the owner's own project, same engine; see
-tools/gen/habitats.py and hd_scenes.py there). They hold no creatures. This copies
-habNN.bin and scnNN.bin to build/habitats/ and writes web/sprites-habitats.pak,
-which the installer sends to /mons/ on the card.
-"""
+"""Keep the original 48 packed scenes and rebuild the seven Ultimate landscapes."""
 import argparse
-import glob
-import os
-import shutil
+from pathlib import Path
+import tempfile
 
+from biome_art import Landscape
 from pack_bundle import write_pak
+import unpack_sd
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'build', 'habitats')
-PAK = os.path.join(HERE, '..', 'web', 'sprites-habitats.pak')
+PACK = Path(__file__).resolve().parents[1] / 'web/sprites-habitats.pak'
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--from', dest='src', required=True, help='the build folder of Tamanimals')
-    a = ap.parse_args()
-    os.makedirs(OUT, exist_ok=True)
-    found = (glob.glob(os.path.join(a.src, 'habitats', 'hab[0-9][0-9].bin'))
-             + glob.glob(os.path.join(a.src, 'scenes', 'scn[0-9][0-9].bin')))
-    if len(found) != 48:
-        raise SystemExit('expected 36 habitats and 12 sceneries, found %d files' % len(found))
-    files = sorted(shutil.copy(f, OUT) for f in found)
-    write_pak(PAK, files)
-    print('%d pictures, %d bytes' % (len(files), os.path.getsize(PAK)))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        unpack_sd.unpack(PACK, root)
+        files = [root / f'{prefix}{i:02}.bin' for prefix, n in [('hab',36), ('scn',12)] for i in range(n)]
+        for i in range(7):
+            path = root / f'bio{i}.bin'
+            path.write_bytes(Landscape(i).encode())
+            files.append(path)
+        result = root / PACK.name
+        write_pak(result,files)
+        if args.check:
+            if PACK.read_bytes() != result.read_bytes():
+                raise SystemExit('Rebuild the 55 backgrounds with python3 tools/pack_habitats.py')
+        else:
+            PACK.write_bytes(result.read_bytes())
+        print(f'{len(files)} pictures, {result.stat().st_size} bytes')
 
 
 if __name__ == '__main__':
