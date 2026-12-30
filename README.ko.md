@@ -1,6 +1,6 @@
 # TamaPoke Ultimate
 
-[English](README.md) · **한국어** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
+[English](README.md) · **한국어** · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
 > **TamaPoke Ultimate는 포켓몬 팬들이 만든 비공식·비상업적 프로젝트입니다.**
 
@@ -10,7 +10,7 @@
 
 <img src="web/screens/ko/main.png" width="23%" alt="홈"> <img src="web/screens/ko/passport.png" width="23%" alt="여행 기록"> <img src="web/screens/ko/btlmoves.png" width="23%" alt="배틀"> <img src="web/screens/ko/gallery.png" width="23%" alt="도감">
 
-**포켓몬 1,025종 · 9개 지역 · 미니게임 36종 · 8개 언어**
+**포켓몬 1,025종 · 9개 지역 · 미니게임 36종 · 9개 언어**
 
 ## 바로 시작하기
 

@@ -1,5 +1,7 @@
 # TamaPoke desktop emulator
 
+[日本語](README.ja.md)
+
 Runs the **real firmware** on your computer, in a window you can click.
 
 Requires SDL2. Run these commands from the project root.
@@ -64,7 +66,7 @@ sips -s format png "$d/shot.ppm" --out "$d/shot.png"  # macOS
 `clock` (or `clock0`…`clock4` for the first five settings pages), `menu`, `party`, `partyfull`, `egg`, `starter`. `--lvl`, `--iv` and
 `--dex` set up the pet first.
 
-Run `bash tools/make_screens.sh` to capture all eight locales into `web/screens/`.
+Run `bash tools/make_screens.sh` to capture all nine locales into `web/screens/`.
 The guide uses additional scenes including `outings`, `wallet`, `gifts`, `experience`, `evolution` and `stadium`.
 
 ## How it works

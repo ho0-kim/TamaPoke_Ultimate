@@ -1,5 +1,7 @@
 # Build and verification
 
+[日本語](BUILD.ja.md)
+
 Run commands from the repository root. Use Arduino CLI and Python 3. The first installation of the ESP32 core and libraries requires internet access. The build script prepares an Arduino sketch under `build/` for each board.
 
 ## Firmware
@@ -60,4 +62,4 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 On pushes to `main`, the [Pages workflow](../.github/workflows/pages.yml) checks the installer and guide, extracts the packs and publishes only `web/`. Keep site links relative to support the project subdirectory.
 
 - `python3 tools/gen_guide.py` rebuilds the device labels, region names, minigames, moves, learnsets and evolution references. Run it after changing the corresponding firmware tables or the labels referenced by the site.
-- `bash tools/make_screens.sh` captures all eight languages with disposable emulator saves. It requires SDL2.
+- `bash tools/make_screens.sh` captures all nine languages with disposable emulator saves. It requires SDL2.

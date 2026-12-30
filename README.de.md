@@ -1,6 +1,6 @@
 # TamaPoke Ultimate
 
-[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Italiano](README.it.md) · [Português](README.pt.md)
+[English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Italiano](README.it.md) · [Português](README.pt.md)
 
 > **TamaPoke Ultimate ist ein inoffizielles, nicht kommerzielles Pokémon-Fanprojekt.**
 
@@ -10,7 +10,7 @@ Brüte beim Frühstück dein erstes Ei aus. Sammle beim Mittagsspaziergang ein G
 
 <img src="web/screens/de/main.png" width="23%" alt="Start"> <img src="web/screens/de/passport.png" width="23%" alt="Reisepass"> <img src="web/screens/de/btlmoves.png" width="23%" alt="Kampf"> <img src="web/screens/de/gallery.png" width="23%" alt="Pokédex">
 
-**1.025 Pokémon · 9 Regionen · 36 Minispiele · 8 Sprachen**
+**1.025 Pokémon · 9 Regionen · 36 Minispiele · 9 Sprachen**
 
 ## Losspielen
 

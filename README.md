@@ -1,6 +1,6 @@
 # TamaPoke Ultimate
 
-**English** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
+**English** · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
 > **TamaPoke Ultimate is an unofficial, non-commercial Pokémon fan project.**
 
@@ -10,7 +10,7 @@ Hatch your first egg over breakfast. Take a walk at lunch to earn a dig ticket. 
 
 <img src="web/screens/en/main.png" width="23%" alt="Home"> <img src="web/screens/en/passport.png" width="23%" alt="Travel log"> <img src="web/screens/en/btlmoves.png" width="23%" alt="Battle"> <img src="web/screens/en/gallery.png" width="23%" alt="Pokédex">
 
-**1,025 Pokémon · 9 regions · 36 minigames · 8 languages**
+**1,025 Pokémon · 9 regions · 36 minigames · 9 languages**
 
 ## Start playing
 

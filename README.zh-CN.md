@@ -1,6 +1,6 @@
 # TamaPoke Ultimate
 
-[English](README.md) · [한국어](README.ko.md) · **简体中文** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
+[English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · **简体中文** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
 > **TamaPoke Ultimate 是由宝可梦爱好者制作的非官方、非商业性项目。**
 
@@ -10,7 +10,7 @@
 
 <img src="web/screens/zh/main.png" width="23%" alt="主页"> <img src="web/screens/zh/passport.png" width="23%" alt="旅行记录"> <img src="web/screens/zh/btlmoves.png" width="23%" alt="对战"> <img src="web/screens/zh/gallery.png" width="23%" alt="图鉴">
 
-**1,025 种宝可梦 · 9 个地区 · 36 款小游戏 · 8 种语言**
+**1,025 种宝可梦 · 9 个地区 · 36 款小游戏 · 9 种语言**
 
 ## 开始游戏
 

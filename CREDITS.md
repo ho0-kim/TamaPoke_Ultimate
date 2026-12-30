@@ -1,5 +1,7 @@
 # TamaPoke Ultimate
 
+[日本語](CREDITS.ja.md)
+
 The starting tree is botero50/TamaPoke 0b189ad (Fun Pack 1.70). Its original credits follow.
 The expedition passport connects ShadowEnemyx-style walking goals and the travel book concept
 from MuMuu with Fun Pack trips, stadium events, and the gym road. The new passport and guide UI
@@ -68,7 +70,7 @@ The two references establish the QMI8658 axis orientation. Ultimate implements i
   [ESP Web Tools 10.4.0](https://www.npmjs.com/package/esp-web-tools/v/10.4.0)
   by the ESPHome maintainers. See the [Apache 2.0 license](web/vendor/esp-web-tools@10.4.0/LICENSE).
 - The [Fusion Pixel Font 2026.09.25 release](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.09.25)
-  provides the 12 px Korean and Simplified Chinese monospaced BDF files.
+  provides the 12 px monospaced BDF files used for Korean, Simplified Chinese and Japanese.
   [Font files and notices](third_party/fusion-pixel) include the OFL and upstream licenses.
 
 ## Localized species names
@@ -117,7 +119,7 @@ translations by move identifier, including Struggle for the fallback attack.
   when weather sharing is enabled and no recent GPS fix is available.
 - The offline city index is adapted from [GeoNames cities15000](https://www.geonames.org/export/)
   under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The generator filters
-  cities, rounds coordinates and selects English and Korean names. It reads
+  cities, rounds coordinates and selects Latin, Korean and Japanese labels. It reads
   `third_party/geonames/cities15000.zip` by default. To refresh the snapshot, run
 
   ```sh

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="42" viewBox="0 0 158 42">
+  <title>インストール</title>
+  <rect width="158" height="42" rx="10" fill="#125d35"/>
+  <path transform="translate(13 9)" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="#ffffff" stroke-width="158" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="93" y="26" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="15" font-weight="700">インストール</text>
+</svg>

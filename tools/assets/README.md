@@ -1,5 +1,7 @@
 # TamaPoke Ultimate graphics and packs
 
+[日本語](README.ja.md)
+
 The installer includes twelve `web/sprites-*.pak` files. Run these commands from the repository root to prepare the emulator's local copy and verify the restored sprites and color variants.
 
 ```sh

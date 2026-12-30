@@ -1,6 +1,6 @@
 # TamaPoke Ultimate
 
-[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · **Português**
+[English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · **Português**
 
 > **TamaPoke Ultimate é um projeto não oficial e sem fins comerciais criado por fãs de Pokémon.**
 
@@ -10,7 +10,7 @@ Choque o primeiro ovo no café da manhã. Caminhe ao meio-dia para ganhar um bil
 
 <img src="web/screens/pt/main.png" width="23%" alt="Início"> <img src="web/screens/pt/passport.png" width="23%" alt="Passaporte"> <img src="web/screens/pt/btlmoves.png" width="23%" alt="Batalha"> <img src="web/screens/pt/gallery.png" width="23%" alt="Pokédex">
 
-**1.025 Pokémon · 9 regiões · 36 minijogos · 8 idiomas**
+**1.025 Pokémon · 9 regiões · 36 minijogos · 9 idiomas**
 
 ## Comece a jogar
 
