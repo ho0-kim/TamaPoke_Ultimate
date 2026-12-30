@@ -24,6 +24,8 @@ Dans Chrome ou Edge, choisissez la carte et installez une région sur microSD FA
 
 ## Essayer sur ordinateur
 
+Windows x64 · Téléchargez **TamaPoke-Ultimate-Windows.zip** depuis [Releases](https://github.com/ho0-kim/TamaPoke_Ultimate/releases) ou [Actions](https://github.com/ho0-kim/TamaPoke_Ultimate/actions/workflows/windows.yml), extrayez tout et ouvrez `TamaPoke.exe`.
+
 macOS · `brew install sdl2` → [Play.command](Play.command)
 
 Linux · `libsdl2-dev` · [SDL2 Émulateur](tools/emu/README.md) · [Compilation et tests](docs/BUILD.md)

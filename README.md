@@ -24,6 +24,8 @@ On desktop Chrome or Edge, choose the board and install at least one region on a
 
 ## Try it on your computer
 
+Windows x64 · Extract **TamaPoke-Ultimate-Windows.zip** from [Releases](https://github.com/ho0-kim/TamaPoke_Ultimate/releases) or [Actions](https://github.com/ho0-kim/TamaPoke_Ultimate/actions/workflows/windows.yml), then open `TamaPoke.exe`.
+
 macOS · `brew install sdl2` → [Play.command](Play.command)
 
 Linux · `libsdl2-dev` · [SDL2 Emulator](tools/emu/README.md) · [Build & test](docs/BUILD.md)

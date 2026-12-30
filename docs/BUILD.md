@@ -23,6 +23,28 @@ bash tools/build_web.sh 206
 
 Both commands update installer files under `web/`. They leave the connected board untouched.
 
+## Windows emulator
+
+For Windows x64, use Git Bash, Python 3 and the UCRT x86_64 archive from
+[LLVM-MinGW 20251104](https://github.com/mstorsjo/llvm-mingw/releases/tag/20251104).
+Add the extracted `bin` directory to PATH. From the project root run
+
+```bash
+PYTHON=python bash tools/emu/build_windows.sh
+python tools/emu/tests/windows_package.py build/TamaPoke-Ultimate-Windows.zip
+```
+
+The build verifies the SDL2 download, compiles the GUI, checks the installer
+packs and creates a ZIP with fresh graphics. Cross-builds use the matching
+LLVM-MinGW archive for the host and `python3` by default. The package test
+can run under Wine on a non-Windows host.
+
+The [Windows emulator workflow](../.github/workflows/windows.yml) runs on
+pushes to main, pull requests targeting main, `v*` tags, manual dispatch and
+published releases. It tests the extracted ZIP on Windows before uploading
+it as an artifact. Only a published release triggers the attachment step.
+It leaves existing release assets in place.
+
 ## Tests
 
 - Run `python3 tools/unpack_sd.py` to extract the bundled packs, then `HOST_ONLY=1 bash tools/emu/tests/run.sh` for the host suites. Add `passport` to focus on travel, excavation and the field guide. The emulator requires SDL2.

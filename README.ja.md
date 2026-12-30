@@ -26,6 +26,8 @@
 
 ## パソコンで試す
 
+Windows x64 では、[リリース](https://github.com/ho0-kim/TamaPoke_Ultimate/releases) または [Actions](https://github.com/ho0-kim/TamaPoke_Ultimate/actions/workflows/windows.yml) から **TamaPoke-Ultimate-Windows.zip** を入手し、すべて展開して `TamaPoke.exe` を開きます。
+
 macOS では `brew install sdl2` を実行してから [Play.command](Play.command) を開きます。
 
 Linux では `libsdl2-dev` をインストールします。[エミュレーターの使い方](tools/emu/README.ja.md) · [ビルドとテスト](docs/BUILD.ja.md) · [画像とパック](tools/assets/README.ja.md)

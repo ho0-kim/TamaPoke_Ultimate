@@ -4,6 +4,9 @@ import vm from 'node:vm';
 
 const read = name => readFileSync(new URL('../web/'+name, import.meta.url),'utf8');
 const site = 'https://ho0-kim.github.io/TamaPoke_Ultimate/';
+const repo = 'https://github.com/ho0-kim/TamaPoke_Ultimate/';
+const windowsLinks = [repo+'releases', repo+'actions/workflows/windows.yml'];
+assert(existsSync(new URL('../.github/workflows/windows.yml', import.meta.url)));
 for (const file of ['index.html', 'guide/index.html']) assert(read(file).includes('site.js'), file);
 const scripts = ['game.js','site.js','guide/reference.js','guide/dex.js','guide/book.js','status.js'];
 const source = scripts.map(name=>read(name)).join('\n');
@@ -38,16 +41,18 @@ for (const lang of ['en','es','fr','de','it','pt','zh','ko','ja']) {
     const icon = read('../'+path).match(/<path\b[^>]*>/)?.[0];
     assert.match(icon ?? '', /\bstroke-width="2"/, 'Restore the 2px icon stroke in '+path);
   }
-  const required = new Set([site+'?lang='+lang, guide, ...['evolution','dex','moves'].map(id=>guide+'#'+id)]);
+  const required = new Set([...windowsLinks, site+'?lang='+lang, guide, ...['evolution','dex','moves'].map(id=>guide+'#'+id)]);
   for(const link of readme.matchAll(/(?:src="|\]\()([^")]+)[")]/g)){
-    if(link[1].startsWith(site)) {
+    if(windowsLinks.includes(link[1])) {
+      required.delete(link[1]);
+    } else if(link[1].startsWith(site)) {
       const url = new URL(link[1]);
       required.delete(url.href);
       assert.equal(url.searchParams.get('lang'),lang);
       if(url.hash)assert(chapters.some(c=>'#'+c.id===url.hash));
     } else assert(existsSync(new URL('../'+link[1],import.meta.url)), link[1]);
   }
-  assert.deepEqual([...required], [], 'Missing Pages links for '+lang);
+  assert.deepEqual([...required], [], 'Missing README links for '+lang);
   assert.equal(reference.species.length,1026);
   assert.equal(reference.species[133][4].length,8);
   assert.equal(game.games.flatMap(g=>g[1]).length,36);

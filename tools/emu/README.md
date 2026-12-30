@@ -4,6 +4,19 @@
 
 Runs the **real firmware** on your computer, in a window you can click.
 
+## Windows x64
+
+Download **TamaPoke-Ultimate-Windows.zip** from [Releases](https://github.com/ho0-kim/TamaPoke_Ultimate/releases)
+or the artifacts of a successful [Windows emulator run](https://github.com/ho0-kim/TamaPoke_Ultimate/actions/workflows/windows.yml).
+Extract everything to a writable folder and double-click `TamaPoke.exe`.
+Keep `SDL2.dll` and `mons/` beside it. The game saves to `tamapoke.nvs` in
+that folder on normal exit. Copy the save into a new installation before playing.
+New games start in English. Use `.\Play.bat --scale 1` in PowerShell for a smaller window.
+The GUI build has no serial terminal. See [Build and verification](../../docs/BUILD.md#windows-emulator)
+to build the ZIP yourself.
+
+## macOS and Linux
+
 Requires SDL2. Run these commands from the project root.
 
 ```bash
@@ -34,7 +47,7 @@ tearing, PSRAM pressure, audio and battery all only exist on the board.
 | **Click** | touch |
 | **Drag** | swipe (gestures resolve on release, as on the device) |
 | **Hold 3 s** on the pet | the release dialog |
-| **Type in the terminal** | the serial console — `STATS`, `IV 31 31 31 31`, `EGG 150 1`, `PARTY`, `LVL 73`, `WIPE`… |
+| **Type in the terminal** (macOS and Linux) | the serial console — `STATS`, `IV 31 31 31 31`, `EGG 150 1`, `PARTY`, `LVL 73`, `WIPE`… |
 | **Esc** or close the window | quit (state is saved) |
 
 Pixels outside the round bezel are **dimmed**, not hidden: the framebuffer is
@@ -47,9 +60,9 @@ clipped on real hardware.
 |---|---|
 | `--scale N` | window zoom (default 2) |
 | `--fast N` | run the clock N× faster — `--fast 60` turns an in-game minute into a second, so three days take about 72 minutes. The speed-up is **suspended while you are touching the panel**: the firmware times taps and swipes off the same `millis()`, so scaling it during a gesture would shrink the tap window (`dt < 1500`) to `1500/N` real ms and make the screen unclickable |
-| `--save FILE` | where to persist NVS (default `tamapoke.nvs` in the cwd) |
+| `--save FILE` | override `tamapoke.nvs` (beside the Windows executable or in the current directory on macOS and Linux) |
 | `--wipe` | delete the save first |
-| `--sprites DIR` | sprite directory (defaults to `tools/sdcard/mons`) |
+| `--sprites DIR` | override `mons` beside the Windows executable or `tools/sdcard/mons` on macOS and Linux |
 
 ### Headless captures
 

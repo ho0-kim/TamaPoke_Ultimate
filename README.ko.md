@@ -24,6 +24,8 @@ Waveshare ESP32-S3-Touch-AMOLED **1.75″ / 1.75-G** · 2.06″ (β)
 
 ## 컴퓨터에서 체험하기
 
+Windows x64 · [릴리스](https://github.com/ho0-kim/TamaPoke_Ultimate/releases) 또는 [Actions](https://github.com/ho0-kim/TamaPoke_Ultimate/actions/workflows/windows.yml)에서 **TamaPoke-Ultimate-Windows.zip**을 받아 전체 압축을 풀고 `TamaPoke.exe`를 실행하세요. 기본 언어는 영어이며 설정에서 한국어를 선택할 수 있습니다.
+
 macOS · `brew install sdl2` → [Play.command](Play.command)
 
 Linux · `libsdl2-dev` · [SDL2 에뮬레이터](tools/emu/README.md) · [빌드와 검사](docs/BUILD.md)

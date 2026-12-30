@@ -2,7 +2,11 @@
 
 [English](README.md) · [日本語のトップページ](../../README.ja.md)
 
-本体と同じファームウェアをパソコンのウィンドウで操作できます。SDL2 を用意し、リポジトリのルートで実行してください。
+本体と同じファームウェアをパソコンのウィンドウで操作できます。
+
+Windows x64 では [配布用 ZIP](https://github.com/ho0-kim/TamaPoke_Ultimate/releases) を書き込み可能なフォルダーにすべて展開し、`TamaPoke.exe` を開きます。同じフォルダーの `mons` と `SDL2.dll` が必要です。終了時に作成される `tamapoke.nvs` は更新前にバックアップしてください。シリアルコマンドは macOS と Linux で使えます。
+
+macOS と Linux では SDL2 を用意し、リポジトリのルートで実行してください。
 
 ```sh
 brew install sdl2
@@ -36,9 +40,9 @@ Debian 系 Linux では最初のコマンドの代わりに `sudo apt install li
 | `--scale N` | 表示倍率。初期値は2 |
 | `--fast N` | 時計を N 倍速にします。60ならゲーム内の1分が実時間の1秒です。タッチ中はタップやスワイプの判定を保つため等速に戻ります |
 | `--lang 8` | 日本語で起動します。言語番号は0から順にスペイン語、英語、フランス語、ドイツ語、イタリア語、ポルトガル語、簡体字中国語、韓国語、日本語です |
-| `--save FILE` | セーブ先。初期値は作業フォルダーの `tamapoke.nvs` |
+| `--save FILE` | セーブ先。初期値は Windows では実行ファイルと同じフォルダー、それ以外では作業フォルダーの `tamapoke.nvs` |
 | `--wipe` | 起動前にセーブを削除 |
-| `--sprites DIR` | 画像の場所。初期値は `tools/sdcard/mons` |
+| `--sprites DIR` | 画像の場所。初期値は Windows では実行ファイルと同じ場所の `mons`、それ以外では `tools/sdcard/mons` |
 
 ### 画面を開かずに撮影する
 

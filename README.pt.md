@@ -24,6 +24,8 @@ Escolha a placa no Chrome ou Edge e instale uma região no cartão FAT32. Faça 
 
 ## Jogue no computador
 
+Windows x64 · Baixe **TamaPoke-Ultimate-Windows.zip** em [Releases](https://github.com/ho0-kim/TamaPoke_Ultimate/releases) ou [Actions](https://github.com/ho0-kim/TamaPoke_Ultimate/actions/workflows/windows.yml), extraia tudo e abra `TamaPoke.exe`.
+
 macOS · `brew install sdl2` → [Play.command](Play.command)
 
 Linux · `libsdl2-dev` · [SDL2 Emulador](tools/emu/README.md) · [Compilar e testar](docs/BUILD.md)
