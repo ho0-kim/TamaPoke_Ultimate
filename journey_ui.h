@@ -119,7 +119,7 @@ static void menu() {
   snprintf(line,sizeof(line),"%s  /  %s",guideRegionName(region(id)),typeName(type(id)));
   uiTextFit(UIF_SMALL,CX,134,line,sea,1,270);
   if (a.longTrip()) {
-    const char *goal = task(id)==CatchFish ? T(S_FISH) : task(id)==Meal ? T(S_MIS_FEED) : word(Win);
+    const char *goal = task(id)==CatchFish ? T(S_FISH) : task(id)==Meal ? T(S_FOOD_TITLE) : word(Win);
     snprintf(line,sizeof(line),"%s %d/1   %s %d/1",word(Stamp),a.stamps.has(id),goal,a.activity || a.completed.has(id));
     uiTextFit(UIF_SMALL,CX,163,line,UI_INK,1,285);
     const bool ready = a.activity && a.stamps.has(id) && !a.completed.has(id);
@@ -191,7 +191,10 @@ void tap(int x, int y) {
   else if (a.longTrip()) {
     if (hit(90,174,286) && pet.claimPlace()) {
       sfxPlay(SFX_MEDAL);
-      say(EVO_ITEMS[souvenir(a.place)-1][gLang]);
+      char msg[80];
+      uint8_t item = souvenir(a.place);
+      snprintf(msg,sizeof(msg),"%s  x%u",EVO_ITEMS[item-1][gLang],pet.evoBag.count(item));
+      say(msg);
     } else if (hit(90,276,286)) pet.toggleReturn();
     else if (hit(90,225,139)) {
       hall::terrain=type(a.place);

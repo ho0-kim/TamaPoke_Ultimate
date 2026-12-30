@@ -2258,6 +2258,15 @@ void handleSerial() {
                   weatherFresh(millis()), sources[w.place.source], w.hours, w.days,
                   weatherCity(w.place)[0] != 0, weatherPage);
     Serial.println("DONE");
+  } else if (line == "BAGCHECK") {
+    unsigned owned = 0, total = 0;
+    for (unsigned i=1; i<=EVO_ITEM_COUNT; ++i) {
+      owned += pet.hasEvoItem(i);
+      total += pet.evoBag.count(i);
+    }
+    Serial.printf("BAG kinds=%u total=%u sun=%u held=%u open=%d category=%d\n",
+                  owned,total,pet.evoBag.count(32),pet.evoEquipped,bagOpen,bagCat);
+    Serial.println("DONE");
   } else if (line == "TRAVELCHECK") {
     journey::State probe;
     unsigned visits = 0;
@@ -13511,10 +13520,13 @@ static void catUse(uint8_t c, uint8_t id) {
   else pet.placeDecor(id);
 }
 
+#include "evolution_bag_ui.h"
+
 #define CATL_PER_PAGE 4                             // the round screen cuts a fifth row
 #define CATL_PAGES ((CAT_COUNT + CATL_PER_PAGE - 1) / CATL_PER_PAGE)
 #define CATL_ROW_Y(i) (PANEL_Y + 62 + (i) * 56)
 #define CATL_ROW_H 50
+static_assert(CAT_COUNT < CATL_PAGES * CATL_PER_PAGE, "Give the extra bag category a new page");
 static void drawCatList(StrId title) {
   drawPanelBase();
   uiTextFit(UIF_MID, CX, PANEL_Y + 34, T(title), UI_INK, 1, PANEL_W - 80);
@@ -13522,12 +13534,17 @@ static void drawCatList(StrId title) {
   if (catListPage >= CATL_PAGES) catListPage = 0;
   for (int r = 0; r < CATL_PER_PAGE; r++) {
     int c = catListPage * CATL_PER_PAGE + r;
-    if (c >= CAT_COUNT) break;
+    bool evolution = title == S_BAG && c == CAT_COUNT;
+    if (c >= CAT_COUNT && !evolution) break;
     int y = CATL_ROW_Y(r);
     pressPaint.rect(PANEL_X + 14, y, PANEL_W - 28, CATL_ROW_H, 12, UI_BG_DAY);
     gfx->drawRoundRect(PANEL_X + 14, y, PANEL_W - 28, CATL_ROW_H, 12, UI_INK);
-    drawMap(ICON[c], 16, PANEL_X + 24, y + (CATL_ROW_H - 32) / 2, 2, false);
-    uiTextFit(UIF_SMALL, PANEL_X + 66, uiMidY(UIF_SMALL, y, CATL_ROW_H), T(CAT_NAME[c]), UI_INK, 0, 230);
+    if (evolution) {
+      int cx = PANEL_X+40;
+      gfx->fillTriangle(cx-16,y+23,cx,y+8,cx+16,y+23,guideBlue);
+      gfx->fillTriangle(cx-16,y+24,cx,y+42,cx+16,y+24,guideMet);
+    } else drawMap(ICON[c], 16, PANEL_X + 24, y + (CATL_ROW_H - 32) / 2, 2, false);
+    uiTextFit(UIF_SMALL, PANEL_X + 66, uiMidY(UIF_SMALL, y, CATL_ROW_H), evolution ? evoBagUI::title[gLang] : T(CAT_NAME[c]), UI_INK, 0, 230);
   }
   drawPageNav(catListPage, CATL_PAGES);
   drawFpToast();
@@ -13540,7 +13557,7 @@ static int catListHit(int16_t x, int16_t y) {
   if (x < PANEL_X + 14 || x > PANEL_X + PANEL_W - 14) return -1;
   for (int r = 0; r < CATL_PER_PAGE; r++) {
     int c = catListPage * CATL_PER_PAGE + r;
-    if (c < CAT_COUNT && y >= CATL_ROW_Y(r) && y <= CATL_ROW_Y(r) + CATL_ROW_H) return c;
+    if ((c < CAT_COUNT || (bagOpen && c == CAT_COUNT)) && y >= CATL_ROW_Y(r) && y <= CATL_ROW_Y(r) + CATL_ROW_H) return c;
   }
   return -1;
 }
@@ -13671,6 +13688,7 @@ static_assert(BAG_MAX - 2 <= 128, "Widen signed bag item IDs before adding more 
 
 void renderBag() {
   if (bagCat < 0) { drawCatList(S_BAG); return; }
+  if (bagCat == CAT_COUNT) { evoBagUI::draw(); return; }
   uint8_t c = (uint8_t)bagCat;
   drawPanelBase();
   uiTextFit(UIF_MID, CX, PANEL_Y + 34, T(CAT_NAME[c]), UI_INK, 1, PANEL_W - 80);
@@ -13701,6 +13719,7 @@ void renderBag() {
 }
 
 void bagTap(int16_t x, int16_t y) {
+  if (bagCat == CAT_COUNT) { evoBagUI::tap(x,y); return; }
   if (bagCat < 0) {
     int i = catListHit(x, y);            // the arrows first: a near miss turns the page
     if (i == -2) return;
@@ -13708,6 +13727,7 @@ void bagTap(int16_t x, int16_t y) {
     if (i < 0) return;
     sfxPlay(SFX_TAP);
     bagCat = (int8_t)i; bagPage = 0;
+    evoBagUI::selectItem(0);
     return;
   }
   uint8_t c = (uint8_t)bagCat;
@@ -13732,6 +13752,14 @@ bool shopSwipe(int dir) {
   if (shopOpen && shopCat >= 0 && shopConfirm < 0) {
     uint8_t pages = catPages((uint8_t)shopCat);
     shopPage = (uint8_t)((shopPage + pages + step) % pages);
+    return true;
+  }
+  if (bagOpen && bagCat < 0) {
+    catListPage = (catListPage + CATL_PAGES + step) % CATL_PAGES;
+    return true;
+  }
+  if (bagOpen && bagCat == CAT_COUNT) {
+    evoBagUI::turn(step);
     return true;
   }
   if (bagOpen && bagCat >= 0) {

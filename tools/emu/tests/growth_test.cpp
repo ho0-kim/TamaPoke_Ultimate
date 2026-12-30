@@ -416,9 +416,51 @@ static void boxTests() {
   check(!pet.boxForEgg() && pet.speciesId == 1, "a full box never discards the partner");
 }
 
+static void evolutionBagTests() {
+  extern bool bagOpen;
+  extern int8_t bagCat;
+  extern uint8_t catListPage, bagPage;
+  raiseAt(191,24);
+  pet.evoBag = {};
+  pet.coins = 0;
+  cardOpen = false;
+  choiceKind = 0;
+  bagOpen = true;
+  bagCat = -1;
+  catListPage = 0;
+  onSwipe(1);
+  onTap(233,215);
+  check(bagOpen && catListPage==2 && bagCat==9,"right swipe from first bag page opens the last categories");
+  screen("empty evolution bag");
+  onTap(233,148);
+  pet.evoBag.add(32);
+  pet.evoBag.add(32);
+  pet.evoBag.add(39);
+  onTap(233,199);
+  onTap(230,300);
+  check(!pet.evoEquipped && pet.evoBag.count(39)==1,"incompatible item stays in the bag");
+  onTap(230,350);
+  onTap(233,148);
+  screen("sun stone first three paths");
+  onSwipe(-1);
+  screen("sun stone remaining paths");
+  onTap(230,300);
+  check(pet.evoEquipped==32 && pet.evoBag.count(32)==2 && !pet.coins,"equip directly without spending");
+  onTap(230,300);
+  check(!pet.evoEquipped && pet.evoBag.count(32)==2,"take back without losing or duplicating");
+  onTap(230,300);
+  onTap(230,350);
+  onTap(230,350);
+  check(bagCat==-1 && pet.evolveTo(192) && pet.evoBag.count(32)==1 && !pet.evoEquipped,
+        "back twice and evolve consumes one stone");
+  bagOpen=false;
+  pet.evoBag = {};
+}
+
 int main() {
   setup();
   setLang(LANG_KO);
+  evolutionBagTests();
   decisionTests();
   homeExperienceTests();
   experienceScreenTests();
